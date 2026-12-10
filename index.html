@@ -1,122 +1,45 @@
 <!DOCTYPE html>
 <html lang="mn">
-<style>
-  /* 1. Ар талын үндсэн фон (Facebook Dark Mode) */
-  body, html {
-    background-color: #131921 !important; /* Amazon-ы гүн хар хөх/хар дэвсгэр */
-    color: #E4E6EB !important;
-  }
-
-  /* 2. Дээд цэс (Amazon Navbar шиг гүн хар) */
-  header, nav {
-    background-color: #0F1111 !important;
-    border-bottom: 1px solid #232F3E !important;
-  }
-
-  /* 3. Бүх хайрцаг, цонхнууд */
-  div, section, footer, aside, article, .modal-content {
-    background-color: #1D2228 !important;
-    color: #E4E6EB !important;
-    border-color: #30363D !important;
-  }
-
-  /* 4. Зарын карт (Amazon Product Card шиг цэгцтэй, хүрээтэй, дээр нь очиход тодорно) */
-  .card, .box, .service-card, [class*="card"] {
-    background-color: #242526 !important;
-    border: 1px solid #3E4042 !important;
-    border-radius: 10px !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
-    transition: transform 0.2s ease, border-color 0.2s ease !important;
-  }
-
-  .card:hover, .box:hover, .service-card:hover {
-    transform: translateY(-3px) !important;
-    border-color: #FF9900 !important; /* Amazon-ы улбар шар хүрээ */
-  }
-
-  /* 5. Бичвэр болон Гарчиг */
-  h1, h2, h3, h4, h5, h6, p, span, a, label, li, td, th {
-    color: #E4E6EB !important;
-  }
-
-  /* 6. Бичих нүд ба Хайлтын хэсэг (Amazon Search шиг) */
-  input, select, textarea {
-    background-color: #2C2F33 !important;
-    color: #FFFFFF !important;
-    border: 1px solid #4E4F50 !important;
-    border-radius: 8px !important;
-  }
-
-  input:focus, select:focus, textarea:focus {
-    border-color: #FF9900 !important;
-    outline: none !important;
-  }
-
-  /* 7. Товчлуурууд (Amazon-ы алдарт алтлаг шар/улбар шар өнгө) */
-  button, .btn {
-    background: linear-gradient(to bottom, #FFD814, #F7CA00) !important;
-    color: #0F1111 !important; /* Шар товч дээр хар бичиг тод харагдана */
-    font-weight: 700 !important;
-    border: 1px solid #FCD200 !important;
-    border-radius: 20px !important;
-    cursor: pointer !important;
-  }
-
-  button:hover, .btn:hover {
-    background: #F7CA00 !important;
-  }
-
-  /* 8. Хиймэл дагуулын газрын зургийг эвдэхгүй хэвээр үлдээх */
-  .leaflet-container, .leaflet-container div {
-    background-color: transparent !important;
-  }
-</style>
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Oirhon.mn - Үйлчилгээний Нэгдсэн Платформ</title>
-    <!-- Leaflet Газрын зургийн сан (Хиймэл дагуулын зурагт зориулав) -->
     <link rel="stylesheet" href="https://unpkg.com" />
-    <!-- Google Fonts & Icons -->
     <link href="https://googleapis.com" rel="stylesheet">
     <link rel="stylesheet" href="https://cloudflare.com">
     <style>
         :root {
-            --bg-main: #18191A;       /* Facebook Dark Mode үндсэн хар дэвсгэр */
-            --bg-card: #242526;       /* Карт болон цонхны саарал дэвсгэр */
-            --bg-hover: #3A3B3C;      /* Дээр нь очих үеийн өнгө */
-            --text-primary: #E4E6EB;  /* Тод цагаан бичиг */
-            --text-secondary: #B0B3B8;/* Бүдэг саарал туслах бичиг */
-            --accent-blue: #2D88FF;   /* Тод цэнхэр товчлуур */
-            --accent-green: #31A24C;  /* Сул цаг болон баталгаажсан өнгө */
-            --border-color: #3E4042;  /* Хүрээний шугам */
+            --bg-main: #18191A;
+            --bg-card: #242526;
+            --bg-input: #3A3B3C;
+            --text-white: #E4E6EB;
+            --text-gray: #B0B3B8;
+            --fb-blue: #2D88FF;
+            --amazon-orange: #FF9900;
+            --amazon-yellow: #FFD814;
+            --green-slot: #31A24C;
+            --border: #3E4042;
         }
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: 'Inter', sans-serif;
         }
-
         body {
             background-color: var(--bg-main);
-            color: var(--text-primary);
+            color: var(--text-white);
             line-height: 1.5;
         }
-
-        /* Дээд цэс (Navbar) */
         header {
             background-color: var(--bg-card);
-            border-bottom: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border);
             position: sticky;
             top: 0;
             z-index: 1000;
             padding: 12px 20px;
         }
-
-        .nav-container {
+        .nav-wrap {
             max-width: 1200px;
             margin: 0 auto;
             display: flex;
@@ -125,27 +48,25 @@
             flex-wrap: wrap;
             gap: 10px;
         }
-
         .logo {
             font-size: 24px;
             font-weight: 700;
-            color: var(--accent-blue);
+            color: var(--fb-blue);
             text-decoration: none;
             display: flex;
             align-items: center;
             gap: 8px;
         }
-
-        .nav-links {
+        .nav-menu {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 10px;
+            flex-wrap: wrap;
         }
-
         .nav-btn {
             background: transparent;
             border: none;
-            color: var(--text-primary);
+            color: var(--text-white);
             font-size: 15px;
             font-weight: 600;
             padding: 8px 16px;
@@ -153,113 +74,92 @@
             cursor: pointer;
             transition: 0.2s;
         }
-
         .nav-btn:hover, .nav-btn.active {
-            background-color: var(--bg-hover);
-            color: var(--accent-blue);
+            background-color: var(--bg-input);
+            color: var(--amazon-orange);
         }
-
-        .btn-primary {
-            background-color: var(--accent-blue);
-            color: #fff;
-            border: none;
+        .btn-amazon {
+            background: var(--amazon-yellow);
+            color: #0F1111;
+            border: 1px solid #FCD200;
             padding: 8px 18px;
-            border-radius: 8px;
-            font-weight: 600;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
             cursor: pointer;
             transition: 0.2s;
         }
-
-        .btn-primary:hover {
-            background-color: #1A73E8;
+        .btn-amazon:hover {
+            background: #F7CA00;
         }
-        /* Үндсэн контайнер */
         .container {
             max-width: 1200px;
             margin: 20px auto;
             padding: 0 15px;
         }
-
-        /* Хайлт ба Шүүлтүүр хэсэг */
-        .search-filter-bar {
+        .filter-bar {
             background-color: var(--bg-card);
             padding: 15px;
             border-radius: 12px;
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--border);
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
             margin-bottom: 20px;
         }
-
-        .search-input {
-            flex: 1;
-            min-width: 220px;
-            background-color: var(--bg-main);
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
-            padding: 10px 15px;
+        .input-dark {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border);
+            color: var(--text-white);
+            padding: 10px 14px;
             border-radius: 8px;
             font-size: 14px;
         }
-
-        .filter-select {
-            background-color: var(--bg-main);
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
-            padding: 10px 15px;
-            border-radius: 8px;
-            font-size: 14px;
-            cursor: pointer;
+        .input-dark:focus {
+            outline: none;
+            border-color: var(--amazon-orange);
         }
-
-        /* Зарын жагсаалт (Grid - Amazon/Unegui.mn хосолсон) */
-        .services-grid {
+        .grid-list {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 20px;
         }
-
-        .service-card {
+        .card {
             background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--border);
             border-radius: 12px;
             overflow: hidden;
-            transition: transform 0.2s, border-color 0.2s;
             cursor: pointer;
+            transition: 0.2s;
             display: flex;
             flex-direction: column;
         }
-
-        .service-card:hover {
+        .card:hover {
             transform: translateY(-4px);
-            border-color: var(--accent-blue);
+            border-color: var(--amazon-orange);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
         }
-
-        .card-img-wrap {
+        .card-top {
             position: relative;
-            height: 180px;
-            background-color: #111;
+            height: 185px;
+            background: #111;
         }
-
-        .card-img {
+        .card-top img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
-
-        .badge-slot {
+        .slot-badge {
             position: absolute;
             top: 10px;
             left: 10px;
-            background-color: rgba(49, 162, 76, 0.95);
+            background: var(--green-slot);
             color: #fff;
             font-size: 12px;
             font-weight: 600;
             padding: 4px 10px;
             border-radius: 20px;
         }
-
         .card-body {
             padding: 15px;
             flex: 1;
@@ -267,328 +167,251 @@
             flex-direction: column;
             justify-content: space-between;
         }
-
-        .card-category {
+        .card-cat {
             font-size: 12px;
-            color: var(--accent-blue);
+            color: var(--amazon-orange);
             font-weight: 600;
-            text-transform: uppercase;
             margin-bottom: 4px;
         }
-
         .card-title {
             font-size: 17px;
             font-weight: 700;
             margin-bottom: 6px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
         }
-
-        .card-location {
-            font-size: 13px;
-            color: var(--text-secondary);
-            margin-bottom: 10px;
-        }
-
-        .card-footer {
+        .card-bottom {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding-top: 10px;
-            border-top: 1px solid var(--border-color);
-            font-size: 14px;
+            border-top: 1px solid var(--border);
+            margin-top: 10px;
         }
-
-        .card-price {
-            font-weight: 700;
-            color: var(--text-primary);
-            font-size: 16px;
-        }
-
-        .card-rating {
-            color: #F7B928;
-            font-weight: 600;
-        }
-        /* Цонхнууд (Modal) */
-        .modal-overlay {
+        .modal {
             display: none;
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.8);
+            background: rgba(0, 0, 0, 0.85);
             z-index: 2000;
             overflow-y: auto;
             padding: 20px 10px;
         }
-
-        .modal-box {
+        .modal-card {
             background-color: var(--bg-card);
             max-width: 750px;
-            margin: 20px auto;
+            margin: 15px auto;
             border-radius: 14px;
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--border);
             padding: 24px;
             position: relative;
         }
-
-        .close-modal {
+        .close-btn {
             position: absolute;
             top: 15px;
             right: 20px;
-            font-size: 24px;
-            color: var(--text-secondary);
-            cursor: pointer;
+            font-size: 26px;
+            color: var(--text-gray);
             background: none;
             border: none;
+            cursor: pointer;
         }
-
-        .close-modal:hover {
-            color: #fff;
-        }
-
-        /* Сул цагийн товчлуурууд */
-        .time-slots-grid {
+        .slots-wrap {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            margin: 12px 0 20px;
+            margin: 12px 0 18px;
         }
-
-        .slot-btn {
-            background-color: var(--bg-main);
-            border: 1px solid var(--accent-green);
-            color: var(--text-primary);
+        .slot-item {
+            background: var(--bg-input);
+            border: 1px solid var(--green-slot);
+            color: var(--text-white);
             padding: 8px 14px;
             border-radius: 8px;
-            cursor: pointer;
             font-weight: 600;
-            transition: 0.2s;
+            cursor: pointer;
         }
-
-        .slot-btn:hover, .slot-btn.selected {
-            background-color: var(--accent-green);
+        .slot-item.active {
+            background: var(--green-slot);
             color: #fff;
         }
-
-        /* Газрын зураг */
         #detailMap, #pickerMap {
             width: 100%;
             height: 260px;
             border-radius: 10px;
-            margin: 15px 0;
-            border: 1px solid var(--border-color);
+            margin: 12px 0;
+            border: 1px solid var(--border);
             z-index: 1;
         }
-
-        /* Сэтгэгдэл (Comment) хэсэг */
-        .comments-section {
-            margin-top: 25px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .comment-item {
-            background-color: var(--bg-main);
-            padding: 12px 15px;
+        .comment-box {
+            background: var(--bg-main);
+            padding: 12px;
             border-radius: 10px;
+            border: 1px solid var(--border);
             margin-bottom: 10px;
-            border: 1px solid var(--border-color);
         }
-
-        .comment-header {
-            display: flex;
-            justify-content: space-between;
+        .form-row {
+            margin-bottom: 14px;
+        }
+        .form-row label {
+            display: block;
             font-size: 13px;
+            color: var(--text-gray);
             margin-bottom: 5px;
         }
-
-        .comment-author {
-            font-weight: 700;
-            color: var(--accent-blue);
-        }
-
-        .comment-date {
-            color: var(--text-secondary);
-        }
-
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 6px;
-            font-size: 14px;
-            color: var(--text-secondary);
-        }
-
-        .form-control {
-            width: 100%;
-            background-color: var(--bg-main);
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
-            padding: 10px 12px;
-            border-radius: 8px;
-            font-size: 14px;
-        }
+        .w-100 { width: 100%; }
     </style>
 </head>
 <body>
-    <!-- Дээд цэс -->
+    <!-- Дээд цэс (Navbar) -->
     <header>
-        <div class="nav-container">
-            <a href="#" class="logo" onclick="showSection('services')">
+        <div class="nav-wrap">
+            <a href="#" class="logo" onclick="switchTab('services')">
                 <i class="fas fa-location-dot"></i> Oirhon.mn
             </a>
-            <div class="nav-links">
-                <button class="nav-btn active" id="btnNavServices" onclick="showSection('services')">Үйлчилгээ</button>
-                <button class="nav-btn" id="btnNavBusiness" onclick="showSection('business')">Үйлчилгээний газар</button>
-                <span id="userDisplay" style="color: var(--accent-blue); font-weight: 700; display: none;"></span>
-                <button class="btn-primary" id="btnOpenAuth" onclick="openModal('authModal')">Нэвтрэх / Бүртгүүлэх</button>
+            <div class="nav-menu">
+                <button class="nav-btn active" id="tabServices" onclick="switchTab('services')">Үйлчилгээ</button>
+                <button class="nav-btn" id="tabBusiness" onclick="switchTab('business')">Үйлчилгээний газар</button>
+                <span id="userNameBadge" style="color: var(--fb-blue); font-weight: 700; display: none; font-size: 14px;"></span>
+                <button class="btn-amazon" id="btnAuth" onclick="openModal('authModal')">Нэвтрэх</button>
             </div>
         </div>
     </header>
 
-    <!-- 1. ҮЙЛЧИЛГЭЭНИЙ ЖАГСААЛТ ХАРАХ ХЭСЭГ (Нүүр хуудас) -->
-    <div class="container" id="servicesSection">
-        <div class="search-filter-bar">
-            <input type="text" id="searchInput" class="search-input" placeholder="Үйлчилгээний нэр, хаягаар хайх..." onkeyup="filterServices()">
-            <select id="categoryFilter" class="filter-select" onchange="filterServices()">
+    <!-- 1. ҮЙЛЧИЛГЭЭНИЙ ЖАГСААЛТ (Unegui.mn + Amazon карт хэлбэр) -->
+    <div class="container" id="sectionServices">
+        <div class="filter-bar">
+            <input type="text" id="searchBox" class="input-dark" style="flex: 1; min-width: 220px;" placeholder="Үйлчилгээний нэр, хаяг, төрлөөр хайх..." onkeyup="applyFilters()">
+            <select id="catFilter" class="input-dark" onchange="applyFilters()">
                 <option value="all">Бүх төрөл</option>
                 <option value="Гоо сайхан & Үсчин">Гоо сайхан & Үсчин</option>
                 <option value="Авто засвар & Угаалга">Авто засвар & Угаалга</option>
-                <option value="Эрүүл мэнд & Шүдний эмнэлэг">Эрүүл мэнд & Шүдний эмнэлэг</option>
+                <option value="Эрүүл мэнд & Эмнэлэг">Эрүүл мэнд & Эмнэлэг</option>
                 <option value="Сургалт & Боловсрол">Сургалт & Боловсрол</option>
                 <option value="Бусад үйлчилгээ">Бусад үйлчилгээ</option>
             </select>
-            <select id="sortFilter" class="filter-select" onchange="filterServices()">
+            <select id="sortFilter" class="input-dark" onchange="applyFilters()">
                 <option value="newest">Шинэ нь эхэндээ</option>
                 <option value="rating">Өндөр үнэлгээтэй</option>
                 <option value="priceLow">Хямд нь эхэндээ</option>
             </select>
         </div>
 
-        <!-- Зарууд энд карт хэлбэрээр гарна -->
-        <div class="services-grid" id="servicesGrid"></div>
+        <div class="grid-list" id="servicesGrid"></div>
     </div>
-    <!-- 2. ҮЙЛЧИЛГЭЭНИЙ ГАЗАР ЗАР ОРУУЛАХ ХЭСЭГ -->
-    <div class="container" id="businessSection" style="display: none;">
-        <div class="modal-box" style="margin-top: 0;">
-            <h2 style="margin-bottom: 15px;"><i class="fas fa-store"></i> Үйлчилгээний газраа бүртгүүлэх</h2>
-            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 20px;">
-                Таны оруулсан зар нүүр хуудсан дээр шууд харагдаж, хэрэглэгчид сул цагаас тань захиалга өгөх боломжтой.
+    <!-- 2. ҮЙЛЧИЛГЭЭНИЙ ГАЗАР БҮРТГҮҮЛЭХ ХЭСЭГ -->
+    <div class="container" id="sectionBusiness" style="display: none;">
+        <div class="modal-card" style="margin-top: 0;">
+            <h2 style="margin-bottom: 8px;"><i class="fas fa-store"></i> Үйлчилгээний газраа бүртгүүлэх</h2>
+            <p style="color: var(--text-gray); font-size: 14px; margin-bottom: 20px;">
+                Мэдээллээ оруулснаар таны үйлчилгээ нүүр хуудсан дээр шууд байршиж, хэрэглэгчид сул цагаас тань захиалга өгнө.
             </p>
-            <form id="addServiceForm" onsubmit="addNewService(event)">
-                <div class="form-group">
+            <form id="newBizForm" onsubmit="createNewService(event)">
+                <div class="form-row">
                     <label>Үйлчилгээний газрын нэр</label>
-                    <input type="text" id="bizName" class="form-control" placeholder="Жишээ: Ану Гоо Сайхны Салон" required>
+                    <input type="text" id="inName" class="input-dark w-100" placeholder="Жишээ: Ану Гоо Сайхны Салон" required>
                 </div>
-                <div class="form-group">
+                <div class="form-row">
                     <label>Үйлчилгээний төрөл</label>
-                    <select id="bizCategory" class="form-control" required>
+                    <select id="inCategory" class="input-dark w-100" required>
                         <option value="Гоо сайхан & Үсчин">Гоо сайхан & Үсчин</option>
                         <option value="Авто засвар & Угаалга">Авто засвар & Угаалга</option>
-                        <option value="Эрүүл мэнд & Шүдний эмнэлэг">Эрүүл мэнд & Шүдний эмнэлэг</option>
+                        <option value="Эрүүл мэнд & Эмнэлэг">Эрүүл мэнд & Эмнэлэг</option>
                         <option value="Сургалт & Боловсрол">Сургалт & Боловсрол</option>
                         <option value="Бусад үйлчилгээ">Бусад үйлчилгээ</option>
                     </select>
                 </div>
-                <div class="form-group">
+                <div class="form-row">
                     <label>Үндсэн үнэ (Төгрөгөөр)</label>
-                    <input type="number" id="bizPrice" class="form-control" placeholder="Жишээ: 35000" required>
+                    <input type="number" id="inPrice" class="input-dark w-100" placeholder="35000" required>
                 </div>
-                <div class="form-group">
+                <div class="form-row">
                     <label>Зургийн холбоос (URL)</label>
-                    <input type="url" id="bizImage" class="form-control" placeholder="https://example.com" required>
+                    <input type="url" id="inImage" class="input-dark w-100" placeholder="https://unsplash.com" required>
                 </div>
-                <div class="form-group">
-                    <label>Өнөөдрийн сул цагууд (Таслалаар тусгаарлаж бичнэ үү)</label>
-                    <input type="text" id="bizSlots" class="form-control" placeholder="11:00, 14:30, 16:00, 18:30" required>
+                <div class="form-row">
+                    <label>Өнөөдрийн сул цагууд (Таслалаар тусгаарлана уу)</label>
+                    <input type="text" id="inSlots" class="input-dark w-100" placeholder="11:00, 14:30, 16:00, 18:30" required>
                 </div>
-                <div class="form-group">
-                    <label>Дэлгэрэнгүй тайлбар ба Утасны дугаар</label>
-                    <textarea id="bizDesc" class="form-control" rows="3" placeholder="Хийдэг үйлчилгээ, утасны дугаар, дэлгэрэнгүй хаяг..." required></textarea>
+                <div class="form-row">
+                    <label>Хийдэг үйлчилгээ, хаяг, утасны дугаар</label>
+                    <textarea id="inDesc" class="input-dark w-100" rows="3" placeholder="Дэлгэрэнгүй мэдээлэл..." required></textarea>
                 </div>
-                <div class="form-group">
+                <div class="form-row">
                     <label>Байршил сонгох (Хиймэл дагуулын газрын зураг дээр дарж цэг тавина уу)</label>
                     <div id="pickerMap"></div>
-                    <input type="hidden" id="bizLat" value="47.9184">
-                    <input type="hidden" id="bizLng" value="106.9177">
+                    <input type="hidden" id="inLat" value="47.9184">
+                    <input type="hidden" id="inLng" value="106.9177">
                 </div>
-                <button type="submit" class="btn-primary" style="width: 100%; padding: 12px; font-size: 16px;">Зарыг нийтлэх</button>
+                <button type="submit" class="btn-amazon w-100" style="padding: 12px; font-size: 16px;">Зарыг нийтлэх</button>
             </form>
         </div>
     </div>
+    <!-- 3. ҮЙЛЧИЛГЭЭНИЙ ДЭЛГЭРЭНГҮЙ ЦОНХ -->
+    <div class="modal" id="detailModal">
+        <div class="modal-card">
+            <button class="close-btn" onclick="closeModal('detailModal')">&times;</button>
+            <img id="mImg" src="" alt="" style="width: 100%; height: 240px; object-fit: cover; border-radius: 10px; margin-bottom: 15px;">
+            <div id="mCategory" class="card-cat"></div>
+            <h2 id="mTitle" style="margin-bottom: 8px;"></h2>
+            <p id="mDesc" style="color: var(--text-gray); margin-bottom: 15px;"></p>
+            <p style="font-size: 18px; font-weight: 700; margin-bottom: 15px;">Үнэ: <span id="mPrice" style="color: var(--amazon-orange);"></span></p>
 
-    <!-- 3. ҮЙЛЧИЛГЭЭНИЙ ДЭЛГЭРЭНГҮЙ ЦОНХ (MODAL) -->
-    <div class="modal-overlay" id="detailModal">
-        <div class="modal-box">
-            <button class="close-modal" onclick="closeModal('detailModal')">&times;</button>
-            <img id="modalImg" src="" alt="" style="width: 100%; height: 240px; object-fit: cover; border-radius: 10px; margin-bottom: 15px;">
-            <span id="modalCategory" class="card-category"></span>
-            <h2 id="modalTitle" style="margin-bottom: 8px;"></h2>
-            <p id="modalDesc" style="color: var(--text-secondary); margin-bottom: 15px;"></p>
-            <p style="font-size: 18px; font-weight: 700; margin-bottom: 15px;">Үнэ: <span id="modalPrice" style="color: var(--accent-blue);"></span></p>
+            <h4><i class="far fa-clock"></i> Өнөөдрийн сул үлдсэн цагууд:</h4>
+            <div class="slots-wrap" id="mSlots"></div>
+            <button class="btn-amazon w-100" onclick="bookSelectedSlot()" style="padding: 11px; margin-bottom: 20px;">Сонгосон цагийг захиалах</button>
 
-            <!-- Сул цаг захиалах хэсэг -->
-            <h4 style="margin-bottom: 5px;"><i class="far fa-clock"></i> Өнөөдрийн сул үлдсэн цагууд:</h4>
-            <div class="time-slots-grid" id="modalSlots"></div>
-            <button class="btn-primary" id="btnConfirmBooking" onclick="confirmBooking()" style="width: 100%; margin-bottom: 20px;">Сонгосон цагийг захиалах</button>
-
-            <!-- Хиймэл дагуулын газрын зураг ба Зам заах -->
-            <h4><i class="fas fa-map-marked-alt"></i> Байршил (Хиймэл дагуулын зураг):</h4>
+            <h4><i class="fas fa-satellite"></i> Байршил (Хиймэл дагуулын зураг):</h4>
             <div id="detailMap"></div>
-            <a id="btnDirections" href="#" target="_blank" class="btn-primary" style="display: block; text-align: center; text-decoration: none; background-color: var(--accent-green);">
+            <a id="btnMapDir" href="#" target="_blank" class="btn-amazon w-100" style="display: block; text-align: center; text-decoration: none; background: var(--green-slot); color: #fff; border: none; padding: 10px;">
                 <i class="fas fa-directions"></i> Google Maps-ээр зам заалгах
             </a>
 
-            <!-- Сэтгэгдэл (Comment) хэсэг - Бүх хүнд нээлттэй -->
-            <div class="comments-section">
+            <!-- Сэтгэгдэл (Comment) хэсэг - Хүн бүр бичих боломжтой -->
+            <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--border);">
                 <h4 style="margin-bottom: 12px;"><i class="far fa-comments"></i> Хэрэглэгчдийн сэтгэгдэл</h4>
-                <div id="commentsList"></div>
-                <form onsubmit="postComment(event)" style="margin-top: 15px;">
-                    <div class="form-group">
-                        <input type="text" id="commentAuthorName" class="form-control" placeholder="Таны нэр (Хоосон орхивол Зочин гэж гарна)">
+                <div id="mCommentsList"></div>
+                <form onsubmit="submitComment(event)" style="margin-top: 15px;">
+                    <div class="form-row">
+                        <input type="text" id="cAuthor" class="input-dark w-100" placeholder="Таны нэр (Хоосон орхивол Зочин гэж гарна)">
                     </div>
-                    <div class="form-group" style="display: flex; gap: 10px;">
-                        <input type="text" id="commentInput" class="form-control" placeholder="Сэтгэгдэл бичих..." required>
-                        <button type="submit" class="btn-primary">Илгээх</button>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="cText" class="input-dark" style="flex: 1;" placeholder="Сэтгэгдэл бичих..." required>
+                        <button type="submit" class="btn-amazon">Илгээх</button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
 
-    <!-- 4. НЭВТРЭХ / БҮРТГҮҮЛЭХ ЦОНХ -->
-    <div class="modal-overlay" id="authModal">
-        <div class="modal-box" style="max-width: 400px;">
-            <button class="close-modal" onclick="closeModal('authModal')">&times;</button>
-            <h3 style="margin-bottom: 15px;">Хэрэглэгчийн бүртгэл</h3>
-            <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 15px;">
-                Нэрээ оруулж нэвтэрснээр дээд буланд таны нэр харагдаж, цаг захиалах болон сэтгэгдэл бичихэд хялбар болно.
+    <!-- 4. НЭВТРЭХ ЦОНХ -->
+    <div class="modal" id="authModal">
+        <div class="modal-card" style="max-width: 400px;">
+            <button class="close-btn" onclick="closeModal('authModal')">&times;</button>
+            <h3 style="margin-bottom: 12px;">Хэрэглэгчийн бүртгэл</h3>
+            <p style="font-size: 13px; color: var(--text-gray); margin-bottom: 15px;">
+                Нэрээ оруулж нэвтэрснээр дээд буланд таны өөрийн нэр харагдаж, захиалга болон сэтгэгдэл бичихэд хялбар болно.
             </p>
-            <form onsubmit="handleUserLogin(event)">
-                <div class="form-group">
+            <form onsubmit="loginUser(event)">
+                <div class="form-row">
                     <label>Таны нэр</label>
-                    <input type="text" id="loginUserName" class="form-control" placeholder="Жишээ: Бат-Эрдэнэ" required>
+                    <input type="text" id="uNameInput" class="input-dark w-100" placeholder="Жишээ: Бат-Эрдэнэ" required>
                 </div>
-                <div class="form-group">
+                <div class="form-row">
                     <label>Утасны дугаар</label>
-                    <input type="tel" id="loginUserPhone" class="form-control" placeholder="9911XXXX" required>
+                    <input type="tel" id="uPhoneInput" class="input-dark w-100" placeholder="9911XXXX" required>
                 </div>
-                <button type="submit" class="btn-primary" style="width: 100%;">Нэвтрэх</button>
+                <button type="submit" class="btn-amazon w-100" style="padding: 10px;">Нэвтрэх</button>
             </form>
         </div>
     </div>
-    <!-- Leaflet JS (Хиймэл дагуулын зурагт зориулсан сан) -->
+    <!-- Leaflet Газрын зургийн сан -->
     <script src="https://unpkg.com"></script>
 
-    <!-- Firebase App & Firestore (Таны өгөгдлийн сан) -->
+    <!-- Firebase App & Firestore Холболт -->
     <script type="module">
         import { initializeApp } from "https://gstatic.com";
         import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, arrayUnion } from "https://gstatic.com";
 
-        // АНХААР: Та өөрийн Firebase төслийн тохиргоог (firebaseConfig) энд хуулж тавина уу
+        // ЭНД ӨӨРИЙН FIREBASE CONFIG-ИЙГ ХУУЛЖ ТАВИНА УУ
         const firebaseConfig = {
             apiKey: "ТАНЫ_API_KEY",
             authDomain: "ТАНЫ_https://firebaseapp.com",
@@ -608,11 +431,15 @@
                 useFirebase = true;
             }
         } catch (e) {
-            console.log("Firebase тохиргоо хийгдээгүй тул түр санах ой ашиглаж байна.");
+            console.log("Local mode идэвхтэй");
         }
 
-        // Жишээ өгөгдөл (Сайт нээгдэхэд хоосон харагдахгүйн тулд)
-        window.servicesData = [
+        window.dbInstance = db;
+        window.useFirebase = useFirebase;
+        window.firestoreFuncs = { collection, addDoc, getDocs, doc, updateDoc, arrayUnion };
+    </script>
+    <script>
+        window.servicesList = JSON.parse(localStorage.getItem('oirhon_v2_data')) || [
             {
                 id: "1",
                 name: "Ану Гоо Сайхны Салон",
@@ -620,7 +447,7 @@
                 price: 35000,
                 rating: "4.9",
                 image: "https://unsplash.com",
-                desc: "Бүх төрлийн үс засалт, будалт, маникюр, педикюр мэргэжлийн түвшинд хийнэ. Утас: 9911-2233. Хаяг: Чингэлтэй дүүрэг, 1-р хороо.",
+                desc: "Үс засалт, будалт, маникюр, педикюр мэргэжлийн түвшинд хийнэ. Утас: 9911-2233. Хаяг: Чингэлтэй дүүрэг, 1-р хороо.",
                 slots: ["11:00", "14:00", "16:30", "18:00"],
                 lat: 47.9188,
                 lng: 106.9176,
@@ -645,102 +472,93 @@
             }
         ];
 
-        window.dbInstance = db;
-        window.useFirebase = useFirebase;
-        window.firestoreFuncs = { collection, addDoc, getDocs, doc, updateDoc, arrayUnion };
-    </script>
-    <script>
-        let currentUser = JSON.parse(localStorage.getItem('oirhonUser')) || null;
-        let selectedServiceId = null;
-        let selectedSlotTime = null;
-        let detailMapObj = null;
-        let pickerMapObj = null;
-        let pickerMarker = null;
+        let activeUser = JSON.parse(localStorage.getItem('oirhon_v2_user')) || null;
+        let currentServiceId = null;
+        let chosenSlot = null;
+        let mapDetail = null;
+        let mapPicker = null;
+        let markerPicker = null;
 
-        // Хуудас ачаалахад ажиллах хэсэг
-        window.onload = async function() {
-            updateUserUI();
-            await loadServicesFromDB();
-            renderServices(window.servicesData);
-        };
+        document.addEventListener("DOMContentLoaded", async function() {
+            refreshUserUI();
+            drawServices(window.servicesList);
+            await syncFromFirebase();
+            drawServices(window.servicesList);
+        });
 
-        // Хэрэглэгч нэвтэрсэн эсэхийг дээд буланд харуулах
-        function updateUserUI() {
-            const userDisplay = document.getElementById('userDisplay');
-            const btnOpenAuth = document.getElementById('btnOpenAuth');
-            if (currentUser) {
-                userDisplay.style.display = 'inline-block';
-                userDisplay.innerHTML = `<i class="fas fa-user-circle"></i> ${currentUser.name}`;
-                btnOpenAuth.textContent = "Гарах";
-                btnOpenAuth.onclick = logoutUser;
-                document.getElementById('commentAuthorName').value = currentUser.name;
+        function refreshUserUI() {
+            const badge = document.getElementById('userNameBadge');
+            const btn = document.getElementById('btnAuth');
+            if (activeUser) {
+                badge.style.display = 'inline-block';
+                badge.innerHTML = `<i class="fas fa-user-circle"></i> ${activeUser.name}`;
+                btn.textContent = "Гарах";
+                btn.onclick = logoutUser;
+                document.getElementById('cAuthor').value = activeUser.name;
             } else {
-                userDisplay.style.display = 'none';
-                btnOpenAuth.textContent = "Нэвтрэх / Бүртгүүлэх";
-                btnOpenAuth.onclick = () => openModal('authModal');
+                badge.style.display = 'none';
+                btn.textContent = "Нэвтрэх";
+                btn.onclick = () => openModal('authModal');
             }
         }
 
-        function handleUserLogin(e) {
+        function loginUser(e) {
             e.preventDefault();
-            const name = document.getElementById('loginUserName').value.trim();
-            const phone = document.getElementById('loginUserPhone').value.trim();
+            const name = document.getElementById('uNameInput').value.trim();
+            const phone = document.getElementById('uPhoneInput').value.trim();
             if (name && phone) {
-                currentUser = { name, phone };
-                localStorage.setItem('oirhonUser', JSON.stringify(currentUser));
-                updateUserUI();
+                activeUser = { name, phone };
+                localStorage.setItem('oirhon_v2_user', JSON.stringify(activeUser));
+                refreshUserUI();
                 closeModal('authModal');
             }
         }
 
         function logoutUser() {
-            currentUser = null;
-            localStorage.removeItem('oirhonUser');
-            updateUserUI();
+            activeUser = null;
+            localStorage.removeItem('oirhon_v2_user');
+            refreshUserUI();
         }
 
-        // Цэс хооронд шилжих ("Үйлчилгээ" болон "Үйлчилгээний газар")
-        function showSection(section) {
-            document.getElementById('servicesSection').style.display = section === 'services' ? 'block' : 'none';
-            document.getElementById('businessSection').style.display = section === 'business' ? 'block' : 'none';
-
-            document.getElementById('btnNavServices').classList.toggle('active', section === 'services');
-            document.getElementById('btnNavBusiness').classList.toggle('active', section === 'business');
-
-            if (section === 'business') {
-                setTimeout(initPickerMap, 200);
-            }
+        function switchTab(tab) {
+            document.getElementById('sectionServices').style.display = tab === 'services' ? 'block' : 'none';
+            document.getElementById('sectionBusiness').style.display = tab === 'business' ? 'block' : 'none';
+            document.getElementById('tabServices').classList.toggle('active', tab === 'services');
+            document.getElementById('tabBusiness').classList.toggle('active', tab === 'business');
+            if (tab === 'business') setTimeout(loadPickerMap, 250);
         }
-
-        // Заруудыг карт хэлбэрээр дэлгэцэнд өрөх
-        function renderServices(list) {
+    </script>
+    <script>
+        function drawServices(items) {
             const grid = document.getElementById('servicesGrid');
             grid.innerHTML = '';
 
-            if (list.length === 0) {
-                grid.innerHTML = '<p style="color: var(--text-secondary);">Тохирох үйлчилгээ олдсонгүй.</p>';
+            if (items.length === 0) {
+                grid.innerHTML = '<p style="color: #B0B3B8;">Тохирох үйлчилгээ олдсонгүй.</p>';
                 return;
             }
 
-            list.forEach(item => {
-                const slotCount = item.slots ? item.slots.length : 0;
+            items.forEach(item => {
+                const count = item.slots ? item.slots.length : 0;
                 const card = document.createElement('div');
-                card.className = 'service-card';
-                card.onclick = () => openServiceDetail(item.id);
+                card.className = 'card';
+                card.onclick = () => showDetailModal(item.id);
                 card.innerHTML = `
-                    <div class="card-img-wrap">
-                        <img src="${item.image}" alt="${item.name}" class="card-img" onerror="this.src='https://placeholder.com'">
-                        <span class="badge-slot">${slotCount > 0 ? `Өнөөдөр ${slotCount} сул цагтай` : 'Сул цаг дууссан'}</span>
+                    <div class="card-top">
+                        <img src="${item.image}" alt="${item.name}" onerror="this.src='https://placeholder.com'">
+                        <span class="slot-badge">${count > 0 ? `Өнөөдөр ${count} сул цагтай` : 'Сул цаг дууссан'}</span>
                     </div>
                     <div class="card-body">
                         <div>
-                            <div class="card-category">${item.category}</div>
-                            <div class="card-title">${item.name} <i class="fas fa-check-circle" style="color: var(--accent-blue); font-size: 14px;"></i></div>
-                            <div class="card-location"><i class="fas fa-map-pin"></i> Хиймэл дагуулын байршилтай</div>
+                            <div class="card-cat">${item.category}</div>
+                            <div class="card-title">${item.name} <i class="fas fa-check-circle" style="color: #2D88FF; font-size: 14px;"></i></div>
+                            <div style="font-size: 13px; color: #B0B3B8;"><i class="fas fa-satellite"></i> Хиймэл дагуулын байршилтай</div>
                         </div>
-                        <div class="card-footer">
-                            <span class="card-price">${Number(item.price).toLocaleString()}₮</span>
-                            <span class="card-rating"><i class="fas fa-star"></i> ${item.rating || '5.0'} (${item.comments ? item.comments.length : 0})</span>
+                        <div class="card-bottom">
+                            <span style="font-weight: 700; font-size: 16px;">${Number(item.price).toLocaleString()}₮</span>
+                            <span style="color: #FF9900; font-weight: 600; font-size: 14px;">
+                                <i class="fas fa-star"></i> ${item.rating || '5.0'} (${item.comments ? item.comments.length : 0})
+                            </span>
                         </div>
                     </div>
                 `;
@@ -748,111 +566,97 @@
             });
         }
 
-        // Хайлт ба шүүлтүүр
-        function filterServices() {
-            const query = document.getElementById('searchInput').value.toLowerCase();
-            const cat = document.getElementById('categoryFilter').value;
+        function applyFilters() {
+            const text = document.getElementById('searchBox').value.toLowerCase();
+            const cat = document.getElementById('catFilter').value;
             const sort = document.getElementById('sortFilter').value;
 
-            let filtered = window.servicesData.filter(s => {
-                const matchesText = s.name.toLowerCase().includes(query) || s.desc.toLowerCase().includes(query);
-                const matchesCat = cat === 'all' || s.category === cat;
-                return matchesText && matchesCat;
+            let result = window.servicesList.filter(s => {
+                const matchText = s.name.toLowerCase().includes(text) || s.desc.toLowerCase().includes(text);
+                const matchCat = cat === 'all' || s.category === cat;
+                return matchText && matchCat;
             });
 
-            if (sort === 'priceLow') {
-                filtered.sort((a, b) => a.price - b.price);
-            } else if (sort === 'rating') {
-                filtered.sort((a, b) => parseFloat(b.rating) - parseFloat(a.rating));
-            }
+            if (sort === 'priceLow') result.sort((a, b) => a.price - b.price);
+            else if (sort === 'rating') result.sort((a, b) => parseFloat(b.rating) - parseFloat(a.rating));
 
-            renderServices(filtered);
+            drawServices(result);
         }
     </script>
     <script>
-        // Дэлгэрэнгүй цонх нээх
-        function openServiceDetail(id) {
-            const service = window.servicesData.find(s => s.id === id);
-            if (!service) return;
+        function showDetailModal(id) {
+            const item = window.servicesList.find(s => s.id === id);
+            if (!item) return;
 
-            selectedServiceId = id;
-            selectedSlotTime = null;
+            currentServiceId = id;
+            chosenSlot = null;
 
-            document.getElementById('modalImg').src = service.image;
-            document.getElementById('modalCategory').textContent = service.category;
-            document.getElementById('modalTitle').textContent = service.name;
-            document.getElementById('modalDesc').textContent = service.desc;
-            document.getElementById('modalPrice').textContent = Number(service.price).toLocaleString() + "₮";
+            document.getElementById('mImg').src = item.image;
+            document.getElementById('mCategory').textContent = item.category;
+            document.getElementById('mTitle').textContent = item.name;
+            document.getElementById('mDesc').textContent = item.desc;
+            document.getElementById('mPrice').textContent = Number(item.price).toLocaleString() + "₮";
 
-            // Сул цагуудыг харуулах
-            const slotsDiv = document.getElementById('modalSlots');
-            slotsDiv.innerHTML = '';
-            if (service.slots && service.slots.length > 0) {
-                service.slots.forEach(time => {
+            const slotsWrap = document.getElementById('mSlots');
+            slotsWrap.innerHTML = '';
+            if (item.slots && item.slots.length > 0) {
+                item.slots.forEach(t => {
                     const btn = document.createElement('button');
-                    btn.className = 'slot-btn';
-                    btn.textContent = time;
+                    btn.className = 'slot-item';
+                    btn.textContent = t;
                     btn.onclick = () => {
-                        document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
-                        btn.classList.add('selected');
-                        selectedSlotTime = time;
+                        document.querySelectorAll('.slot-item').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        chosenSlot = t;
                     };
-                    slotsDiv.appendChild(btn);
+                    slotsWrap.appendChild(btn);
                 });
             } else {
-                slotsDiv.innerHTML = '<span style="color: var(--text-secondary);">Өнөөдөр сул цаг үлдээгүй байна.</span>';
+                slotsWrap.innerHTML = '<span style="color: #B0B3B8;">Өнөөдөр сул цаг үлдээгүй байна.</span>';
             }
 
-            // Google Maps зам заах холбоос
-            document.getElementById('btnDirections').href = `https://google.com{service.lat},${service.lng}`;
-
-            // Сэтгэгдлүүдийг харуулах
-            renderComments(service.comments || []);
-
+            document.getElementById('btnMapDir').href = `https://google.com{item.lat},${item.lng}`;
+            renderCommentList(item.comments || []);
             openModal('detailModal');
-
-            // Хиймэл дагуулын газрын зураг ачаалах
-            setTimeout(() => initDetailMap(service.lat, service.lng, service.name), 250);
+            setTimeout(() => loadDetailMap(item.lat, item.lng, item.name), 250);
         }
 
-        // Цаг захиалах товч дарахад
-        async function confirmBooking() {
-            if (!selectedSlotTime) {
+        async function bookSelectedSlot() {
+            if (!chosenSlot) {
                 alert("Та эхлээд дээрх сул цагуудаас нэгийг сонгоно уу!");
                 return;
             }
-            const userName = currentUser ? currentUser.name : prompt("Захиалга баталгаажуулахын тулд нэрээ бичнэ үү:");
+            const userName = activeUser ? activeUser.name : prompt("Захиалга баталгаажуулахын тулд нэрээ бичнэ үү:");
             if (!userName) return;
 
-            const service = window.servicesData.find(s => s.id === selectedServiceId);
-            service.slots = service.slots.filter(t => t !== selectedSlotTime);
+            const item = window.servicesList.find(s => s.id === currentServiceId);
+            item.slots = item.slots.filter(t => t !== chosenSlot);
+            localStorage.setItem('oirhon_v2_data', JSON.stringify(window.servicesList));
 
-            alert(`Амжилттай! ${service.name} дээр ${selectedSlotTime} цагт ${userName} таны захиалга баталгаажлаа.`);
-            
-            // Firebase дээр шинэчлэх
+            alert(`Амжилттай! ${item.name} дээр ${chosenSlot} цагт ${userName} таны захиалга баталгаажлаа.`);
+
             if (window.useFirebase) {
                 const { doc, updateDoc } = window.firestoreFuncs;
-                await updateDoc(doc(window.dbInstance, "services", selectedServiceId), { slots: service.slots });
+                await updateDoc(doc(window.dbInstance, "services", currentServiceId), { slots: item.slots });
             }
 
-            openServiceDetail(selectedServiceId);
-            renderServices(window.servicesData);
+            showDetailModal(currentServiceId);
+            drawServices(window.servicesList);
         }
 
-        // Сэтгэгдлүүдийг харуулах ба шинээр бичих (Хүн бүрт нээлттэй)
-        function renderComments(comments) {
-            const list = document.getElementById('commentsList');
-            list.innerHTML = '';
-            if (comments.length === 0) {
-                list.innerHTML = '<p style="color: var(--text-secondary); font-size: 14px;">Одоогоор сэтгэгдэл алга. Та хамгийн эхний сэтгэгдлийг бичээрэй!</p>';
+        function renderCommentList(list) {
+            const container = document.getElementById('mCommentsList');
+            container.innerHTML = '';
+            if (list.length === 0) {
+                container.innerHTML = '<p style="color: #B0B3B8; font-size: 14px;">Одоогоор сэтгэгдэл алга. Та хамгийн эхний сэтгэгдлийг бичээрэй!</p>';
                 return;
             }
-            comments.forEach(c => {
-                list.innerHTML += `
-                    <div class="comment-item">
-                        <div class="comment-header">
-                            <span class="comment-author">${c.author}</span>
-                            <span class="comment-date">${c.date}</span>
+            list.forEach(c => {
+                container.innerHTML += `
+                    <div class="comment-box">
+                        <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;">
+                            <span style="font-weight: 700; color: #2D88FF;">${c.author}</span>
+                            <span style="color: #B0B3B8;">${c.date}</span>
                         </div>
                         <div style="font-size: 14px;">${c.text}</div>
                     </div>
@@ -860,82 +664,77 @@
             });
         }
 
-        async function postComment(e) {
+        async function submitComment(e) {
             e.preventDefault();
-            const authorInput = document.getElementById('commentAuthorName').value.trim();
-            const text = document.getElementById('commentInput').value.trim();
-            if (!text) return;
+            const authorVal = document.getElementById('cAuthor').value.trim();
+            const textVal = document.getElementById('cText').value.trim();
+            if (!textVal) return;
 
-            const author = authorInput || (currentUser ? currentUser.name : "Зочин");
+            const author = authorVal || (activeUser ? activeUser.name : "Зочин");
             const now = new Date();
-            const dateStr = `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`;
+            const timeStr = `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`;
 
-            const newComment = { author, text, date: "Өнөөдөр " + dateStr };
-            const service = window.servicesData.find(s => s.id === selectedServiceId);
-            if (!service.comments) service.comments = [];
-            service.comments.push(newComment);
+            const newComment = { author, text: textVal, date: "Өнөөдөр " + timeStr };
+            const item = window.servicesList.find(s => s.id === currentServiceId);
+            if (!item.comments) item.comments = [];
+            item.comments.push(newComment);
+            localStorage.setItem('oirhon_v2_data', JSON.stringify(window.servicesList));
 
             if (window.useFirebase) {
                 const { doc, updateDoc, arrayUnion } = window.firestoreFuncs;
-                await updateDoc(doc(window.dbInstance, "services", selectedServiceId), {
+                await updateDoc(doc(window.dbInstance, "services", currentServiceId), {
                     comments: arrayUnion(newComment)
                 });
             }
 
-            document.getElementById('commentInput').value = '';
-            renderComments(service.comments);
-            renderServices(window.servicesData);
+            document.getElementById('cText').value = '';
+            renderCommentList(item.comments);
+            drawServices(window.servicesList);
         }
     </script>
     <script>
-        // Хиймэл дагуулын зураг (Дэлгэрэнгүй цонхонд)
-        function initDetailMap(lat, lng, title) {
-            if (detailMapObj) {
-                detailMapObj.remove();
-            }
-            detailMapObj = L.map('detailMap').setView([lat, lng], 16);
+        function loadDetailMap(lat, lng, title) {
+            if (typeof L === 'undefined') return;
+            if (mapDetail) mapDetail.remove();
+            mapDetail = L.map('detailMap').setView([lat, lng], 16);
             L.tileLayer('https://arcgisonline.com{z}/{y}/{x}', {
                 attribution: 'Хиймэл дагуулын зураг'
-            }).addTo(detailMapObj);
-
-            L.marker([lat, lng]).addTo(detailMapObj).bindPopup(`<b>${title}</b>`).openPopup();
+            }).addTo(mapDetail);
+            L.marker([lat, lng]).addTo(mapDetail).bindPopup(`<b>${title}</b>`).openPopup();
         }
 
-        // Хиймэл дагуулын зураг (Шинэ зар оруулах үед цэг хатгах)
-        function initPickerMap() {
-            if (pickerMapObj) return;
-            const defaultLat = 47.9184;
-            const defaultLng = 106.9177;
+        function loadPickerMap() {
+            if (typeof L === 'undefined' || mapPicker) return;
+            const startLat = 47.9184;
+            const startLng = 106.9177;
 
-            pickerMapObj = L.map('pickerMap').setView([defaultLat, defaultLng], 15);
+            mapPicker = L.map('pickerMap').setView([startLat, startLng], 15);
             L.tileLayer('https://arcgisonline.com{z}/{y}/{x}', {
                 attribution: 'Хиймэл дагуулын зураг'
-            }).addTo(pickerMapObj);
+            }).addTo(mapPicker);
 
-            pickerMarker = L.marker([defaultLat, defaultLng], { draggable: true }).addTo(pickerMapObj);
-
-            pickerMapObj.on('click', function(e) {
-                pickerMarker.setLatLng(e.latlng);
-                document.getElementById('bizLat').value = e.latlng.lat;
-                document.getElementById('bizLng').value = e.latlng.lng;
+            markerPicker = L.marker([startLat, startLng], { draggable: true }).addTo(mapPicker);
+            mapPicker.on('click', function(e) {
+                markerPicker.setLatLng(e.latlng);
+                document.getElementById('inLat').value = e.latlng.lat;
+                document.getElementById('inLng').value = e.latlng.lng;
             });
         }
 
-        // Шинэ үйлчилгээний зар нийтлэх
-        async function addNewService(e) {
+        async function createNewService(e) {
             e.preventDefault();
-            const name = document.getElementById('bizName').value.trim();
-            const category = document.getElementById('bizCategory').value;
-            const price = Number(document.getElementById('bizPrice').value);
-            const image = document.getElementById('bizImage').value.trim();
-            const slotsRaw = document.getElementById('bizSlots').value;
-            const desc = document.getElementById('bizDesc').value.trim();
-            const lat = parseFloat(document.getElementById('bizLat').value);
-            const lng = parseFloat(document.getElementById('bizLng').value);
+            const name = document.getElementById('inName').value.trim();
+            const category = document.getElementById('inCategory').value;
+            const price = Number(document.getElementById('inPrice').value);
+            const image = document.getElementById('inImage').value.trim();
+            const slotsRaw = document.getElementById('inSlots').value;
+            const desc = document.getElementById('inDesc').value.trim();
+            const lat = parseFloat(document.getElementById('inLat').value);
+            const lng = parseFloat(document.getElementById('inLng').value);
 
             const slots = slotsRaw.split(',').map(s => s.trim()).filter(s => s !== "");
 
-            const newService = {
+            const newItem = {
                 id: Date.now().toString(),
                 name, category, price, rating: "5.0", image, desc, slots, lat, lng,
                 comments: []
@@ -943,44 +742,35 @@
 
             if (window.useFirebase) {
                 const { collection, addDoc } = window.firestoreFuncs;
-                const docRef = await addDoc(collection(window.dbInstance, "services"), newService);
-                newService.id = docRef.id;
+                const docRef = await addDoc(collection(window.dbInstance, "services"), newItem);
+                newItem.id = docRef.id;
             }
 
-            window.servicesData.unshift(newService);
+            window.servicesList.unshift(newItem);
+            localStorage.setItem('oirhon_v2_data', JSON.stringify(window.servicesList));
             alert("Таны үйлчилгээний зар амжилттай нийтлэгдлээ!");
-            document.getElementById('addServiceForm').reset();
-            showSection('services');
-            renderServices(window.servicesData);
+            document.getElementById('newBizForm').reset();
+            switchTab('services');
+            drawServices(window.servicesList);
         }
 
-        // Firebase-ээс өгөгдөл татах
-        async function loadServicesFromDB() {
+        async function syncFromFirebase() {
             if (!window.useFirebase) return;
             try {
                 const { collection, getDocs } = window.firestoreFuncs;
-                const querySnapshot = await getDocs(collection(window.dbInstance, "services"));
-                const dbItems = [];
-                querySnapshot.forEach((doc) => {
-                    dbItems.push({ id: doc.id, ...doc.data() });
+                const snap = await getDocs(collection(window.dbInstance, "services"));
+                const arr = [];
+                snap.forEach((d) => {
+                    arr.push({ id: d.id, ...d.data() });
                 });
-                if (dbItems.length > 0) {
-                    window.servicesData = dbItems;
-                }
+                if (arr.length > 0) window.servicesList = arr;
             } catch (err) {
-                console.error("Өгөгдөл татахад алдаа гарлаа:", err);
+                console.error("Firebase татахад алдаа гарлаа:", err);
             }
         }
 
-        function openModal(id) {
-            document.getElementById(id).style.display = 'block';
-        }
-
-        function closeModal(id) {
-            document.getElementById(id).style.display = 'none';
-        }
+        function openModal(id) { document.getElementById(id).style.display = 'block'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
     </script>
 </body>
 </html>
-
-
