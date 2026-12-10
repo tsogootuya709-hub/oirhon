@@ -569,14 +569,16 @@
         var bgMap = null, bgMarkers = null, detMap = null, setupMap = null, setupMarker = null;
         var setupTempPhotos = new Array();
         var setupTempSlots = new Array();
-        function saveAllLocal() {
-            localStorage.setItem('oirhon_v12_users', JSON.stringify(dbUsers));
-            localStorage.setItem('oirhon_v12_services', JSON.stringify(dbServices));
-            localStorage.setItem('oirhon_v12_payments', JSON.stringify(dbPayments));
-            localStorage.setItem('oirhon_v12_complaints', JSON.stringify(dbComplaints));
-            localStorage.setItem('oirhon_v12_bookings', JSON.stringify(dbBookings));
-            localStorage.setItem('oirhon_v12_sms', JSON.stringify(processedSmsIds));
-            if (currentUser) localStorage.setItem('oirhon_v12_current', JSON.stringify(currentUser));
+               function saveAllLocal() {
+            try {
+                localStorage.setItem('oirhon_v12_users', JSON.stringify(dbUsers));
+                localStorage.setItem('oirhon_v12_services', JSON.stringify(dbServices));
+                localStorage.setItem('oirhon_v12_payments', JSON.stringify(dbPayments));
+                localStorage.setItem('oirhon_v12_complaints', JSON.stringify(dbComplaints));
+                localStorage.setItem('oirhon_v12_bookings', JSON.stringify(dbBookings));
+                localStorage.setItem('oirhon_v12_sms', JSON.stringify(processedSmsIds));
+                if (currentUser) localStorage.setItem('oirhon_v12_current', JSON.stringify(currentUser));
+            } catch (e) {}
             syncToFirebase();
         }
 
@@ -955,16 +957,33 @@
             renderPhotoSlots();
         }
 
+               function compressImageFile(file, callback) {
+            var reader = new FileReader();
+            reader.onload = function(ev) {
+                var img = new Image();
+                img.onload = function() {
+                    var maxW = 720;
+                    var scale = img.width > maxW ? (maxW / img.width) : 1;
+                    var canvas = document.createElement('canvas');
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    var ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    callback(canvas.toDataURL('image/jpeg', 0.72));
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
         function handleSingleSlotFile(e) {
             var file = e.target.files[0];
             if (!file) return;
-            var reader = new FileReader();
-            reader.onload = function(ev) {
-                setupPhotoSlotsData[activePhotoSlotIdx] = ev.target.result;
+            compressImageFile(file, function(compressedDataUrl) {
+                setupPhotoSlotsData[activePhotoSlotIdx] = compressedDataUrl;
                 renderPhotoSlots();
                 e.target.value = '';
-            };
-            reader.readAsDataURL(file);
+            });
         }
 
         function renderSetupWeekDays() {
@@ -1432,22 +1451,20 @@
             renderProfilePanel();
         }
 
-        function updateServicePhotos(e) {
+               function updateServicePhotos(e) {
             var files = e.target.files;
             if (!files || files.length < 3) { alert("Шинэчлэхдээ 3-аас доошгүй зураг зэрэг сонгоно уу!"); return; }
             var newImgs = new Array();
             var loaded = 0;
             Array.from(files).forEach(function(file) {
-                var reader = new FileReader();
-                reader.onload = function(ev) {
-                    newImgs.push(ev.target.result);
+                compressImageFile(file, function(compressedDataUrl) {
+                    newImgs.push(compressedDataUrl);
                     loaded++;
                     if (loaded === files.length) {
                         var mySrv = dbServices.find(function(s) { return s.ownerPhone === currentUser.phone; });
                         if (mySrv) { mySrv.images = newImgs; saveAllLocal(); alert("Зургууд амжилттай шинэчлэгдлээ!"); renderProfilePanel(); renderListings(); }
                     }
-                };
-                reader.readAsDataURL(file);
+                });
             });
         }
 
