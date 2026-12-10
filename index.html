@@ -925,42 +925,7 @@
             renderProfilePanel();
         }
 
-                } else {
-                    var manageDiv = document.createElement('div'); manageDiv.className = 'box-item';
-                    var mh3 = document.createElement('h3'); mh3.style.color = '#4ade80'; mh3.style.marginBottom = '8px';
-                    mh3.textContent = "Миний үйлчилгээ: " + mySrv.name + (mySrv.isPro ? " [PRO]" : "");
-                    manageDiv.appendChild(mh3);
-
-                    var sw = document.createElement('div'); sw.className = 'slots-wrap';
-                    mySrv.schedule.forEach(function(sl) {
-                        var b = document.createElement('button'); b.className = sl.busy ? 'slot-busy' : 'slot-free';
-                        b.textContent = sl.time + (sl.busy ? " (Ажилтай)" : " (Сул)");
-                        b.onclick = function() { sl.busy = !sl.busy; saveAllLocal(); renderProfilePanel(); renderListings(); };
-                        sw.appendChild(b);
-                    });
-                    manageDiv.appendChild(sw);
-
-                    var btnPro = document.createElement('button'); btnPro.className = 'btn-amazon'; btnPro.style.marginRight = '8px';
-                    btnPro.textContent = "PRO эрх авах (50,000 койн)"; btnPro.onclick = function() { upgradeToPro(mySrv.id, 50000); };
-                    var btnExt = document.createElement('button'); btnExt.className = 'nav-btn';
-                    btnExt.textContent = "14 хоног сунгах (29,900 койн)"; btnExt.onclick = function() { extendNormalListing(29900); };
-                    manageDiv.appendChild(btnPro); manageDiv.appendChild(btnExt);
-                    container.appendChild(manageDiv);
-                }
-            }
-
-            var myBookings = dbBookings.filter(function(b) { return b.custPhone === currentUser.phone || b.provPhone === currentUser.phone; });
-            myBookings.forEach(function(bk) {
-                var bBox = document.createElement('div'); bBox.className = 'box-item';
-                bBox.textContent = bk.serviceName + " | Цаг: " + bk.time + " | Үйлчлүүлэгч: " + bk.custName + " (" + bk.status + ") ";
-                if (bk.status === 'active') {
-                    var cancelBtn = document.createElement('button'); cancelBtn.className = 'btn-danger';
-                    cancelBtn.textContent = "Цуцлах (-1,000 койн)"; cancelBtn.onclick = function() { cancelBookingWithPenalty(bk.id); };
-                    bBox.appendChild(cancelBtn);
-                }
-                container.appendChild(bBox);
-            });
-        }
+               
 
         function initPickerMap() {
             if (typeof L === 'undefined') return;
