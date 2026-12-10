@@ -468,21 +468,21 @@
             if (tab === 'business') setTimeout(loadPickerMap, 250);
         }
 
-        function initBackgroundSatelliteMap() {
+              function initBackgroundSatelliteMap() {
             if (typeof L === 'undefined') return;
             if (!bgMapInstance) {
-                bgMapInstance = L.map('bgSatelliteMap', { zoomControl: false }).setView([47.9184, 106.9177], 14);
+                var centerPt = new Array(47.9184, 106.9177);
+                bgMapInstance = L.map('bgSatelliteMap', { zoomControl: false }).setView(centerPt, 14);
                 L.tileLayer(satUrl, { attribution: 'Хиймэл дагуулын зураг' }).addTo(bgMapInstance);
                 L.control.zoom({ position: 'bottomright' }).addTo(bgMapInstance);
                 bgMarkersLayer = L.layerGroup().addTo(bgMapInstance);
 
                 if (navigator.geolocation) {
                     navigator.geolocation.getCurrentPosition(function(pos) {
-                        var uLat = pos.coords.latitude;
-                        var uLng = pos.coords.longitude;
-                        bgMapInstance.setView([uLat, uLng], 15);
+                        var userPt = new Array(pos.coords.latitude, pos.coords.longitude);
+                        bgMapInstance.setView(userPt, 15);
 
-                        L.circleMarker([uLat, uLng], {
+                        L.circleMarker(userPt, {
                             radius: 9,
                             fillColor: "#2D88FF",
                             color: "#FFFFFF",
