@@ -952,11 +952,10 @@ container.appendChild(emptyP);
 myBookings.forEach(function(bk) {
 var bBox = document.createElement('div'); bBox.className = 'box-item';
 bBox.style.display = 'flex'; bBox.style.justifyContent = 'space-between'; bBox.style.alignItems = 'center'; bBox.style.flexWrap = 'wrap'; bBox.style.gap = '8px';
-var infoDiv = document.createElement('div');
-infoDiv.innerHTML = "" + bk.serviceName + "
-" +
-"Захиалсан цаг: " + bk.time + " | " +
-"Төлөв: " + (bk.status === 'active' ? 'Баталгаажсан' : bk.status) + "";
+                    var infoDiv = document.createElement('div');
+                    infoDiv.innerHTML = "<b style='color:#fff; font-size:15px;'>" + bk.serviceName + "</b><br>" +
+                        "<span style='font-size:13px; color:#FFD814;'>Захиалсан цаг: <b>" + bk.time + "</b></span> | " +
+                        "<span style='font-size:12px; color:#B0B3B8;'>Төлөв: " + (bk.status === 'active' ? 'Баталгаажсан' : bk.status) + "</span>";
 bBox.appendChild(infoDiv);
 if (bk.status === 'active') {
 var cancelBtn = document.createElement('button'); cancelBtn.className = 'btn-danger';
