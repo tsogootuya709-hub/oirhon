@@ -1,5 +1,77 @@
 <!DOCTYPE html>
 <html lang="mn">
+<style>
+  /* 1. Ар талын үндсэн фон (Facebook Dark Mode) */
+  body, html {
+    background-color: #131921 !important; /* Amazon-ы гүн хар хөх/хар дэвсгэр */
+    color: #E4E6EB !important;
+  }
+
+  /* 2. Дээд цэс (Amazon Navbar шиг гүн хар) */
+  header, nav {
+    background-color: #0F1111 !important;
+    border-bottom: 1px solid #232F3E !important;
+  }
+
+  /* 3. Бүх хайрцаг, цонхнууд */
+  div, section, footer, aside, article, .modal-content {
+    background-color: #1D2228 !important;
+    color: #E4E6EB !important;
+    border-color: #30363D !important;
+  }
+
+  /* 4. Зарын карт (Amazon Product Card шиг цэгцтэй, хүрээтэй, дээр нь очиход тодорно) */
+  .card, .box, .service-card, [class*="card"] {
+    background-color: #242526 !important;
+    border: 1px solid #3E4042 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+    transition: transform 0.2s ease, border-color 0.2s ease !important;
+  }
+
+  .card:hover, .box:hover, .service-card:hover {
+    transform: translateY(-3px) !important;
+    border-color: #FF9900 !important; /* Amazon-ы улбар шар хүрээ */
+  }
+
+  /* 5. Бичвэр болон Гарчиг */
+  h1, h2, h3, h4, h5, h6, p, span, a, label, li, td, th {
+    color: #E4E6EB !important;
+  }
+
+  /* 6. Бичих нүд ба Хайлтын хэсэг (Amazon Search шиг) */
+  input, select, textarea {
+    background-color: #2C2F33 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #4E4F50 !important;
+    border-radius: 8px !important;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: #FF9900 !important;
+    outline: none !important;
+  }
+
+  /* 7. Товчлуурууд (Amazon-ы алдарт алтлаг шар/улбар шар өнгө) */
+  button, .btn {
+    background: linear-gradient(to bottom, #FFD814, #F7CA00) !important;
+    color: #0F1111 !important; /* Шар товч дээр хар бичиг тод харагдана */
+    font-weight: 700 !important;
+    border: 1px solid #FCD200 !important;
+    border-radius: 20px !important;
+    cursor: pointer !important;
+  }
+
+  button:hover, .btn:hover {
+    background: #F7CA00 !important;
+  }
+
+  /* 8. Хиймэл дагуулын газрын зургийг эвдэхгүй хэвээр үлдээх */
+  .leaflet-container, .leaflet-container div {
+    background-color: transparent !important;
+  }
+</style>
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
