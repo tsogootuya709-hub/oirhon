@@ -244,10 +244,39 @@
                 <h4 style="margin-bottom: 12px;"><i class="far fa-comments"></i> Хэрэглэгчдийн сэтгэгдэл</h4>
                 <div id="mCommentsList"></div>
                 <form onsubmit="submitComment(event)" style="margin-top: 15px;">
-                    <div class="form-row">
-```html
+                                       <div class="form-row">
+                        <input type="text" id="cAuthor" class="input-dark w-100" placeholder="Таны нэр (Хоосон орхивол Зочин гэж гарна)">
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="cText" class="input-dark" style="flex: 1;" placeholder="Сэтгэгдэл бичих..." required>
+                        <button type="submit" class="btn-amazon">Илгээх</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="authModal">
+        <div class="modal-card" style="max-width: 400px;">
+            <button class="close-btn" onclick="closeModal('authModal')">&times;</button>
+            <h3 style="margin-bottom: 12px;">Хэрэглэгчийн бүртгэл</h3>
+            <p style="font-size: 13px; color: var(--text-gray); margin-bottom: 15px;">
+                Нэвтэрсний дараа дээд буланд таны нэр харагдаж, захиалга болон сэтгэгдэл бичихэд хялбар болно.
+            </p>
+            <form onsubmit="loginUser(event)">
+                <div class="form-row">
+                    <label>Таны нэр</label>
+                    <input type="text" id="uNameInput" class="input-dark w-100" placeholder="Жишээ: Бат-Эрдэнэ" required>
+                </div>
+                <div class="form-row">
+                    <label>Утасны дугаар</label>
+                    <input type="tel" id="uPhoneInput" class="input-dark w-100" placeholder="9911XXXX" required>
+                </div>
+                <button type="submit" class="btn-amazon w-100" style="padding: 10px;">Нэвтрэх</button>
+            </form>
+        </div>
+    </div>
     <script>
-       
         function makeCardImage(title, subtitle, color1, color2) {
             var canvas = document.createElement('canvas');
             canvas.width = 600;
