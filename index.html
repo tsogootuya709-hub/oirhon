@@ -42,11 +42,12 @@ button.btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(37,99,235
 .call-box{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1.5px solid #22c55e;padding:12px 14px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;margin:10px 0;text-decoration:none;color:#14532d;font-weight:700;font-size:13px}
 .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(15,23,42,.7);backdrop-filter:blur(4px);justify-content:center;align-items:center;z-index:9999;padding:12px}
 .mbox{background:#fff;padding:22px;border-radius:18px;width:100%;max-width:430px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.sync-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:4px}
 </style>
 </head>
 <body>
 <div class="nav">
-<div class="brand">📍 Oirhon.mn</div>
+<div class="brand">📍 Oirhon.mn <span class="sync-dot" title="Cloud Connected"></span></div>
 <div class="nav-btns">
 <button onclick="tab('c')">🔍 Үйлчлүүлэх</button>
 <button onclick="tab('b')">💼 Бизнес</button>
@@ -59,10 +60,11 @@ button.btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(37,99,235
 
 <div class="modal" id="lm"><div class="mbox" style="text-align:center">
 <h3 style="margin-top:0">👋 Oirhon.mn Нэвтрэх</h3>
-<p style="font-size:13px;color:var(--mut)">Хэрэглэгчийн төрөл болон нэрээ оруулаад шууд нэвтэрнэ үү:</p>
+<p style="font-size:13px;color:var(--mut)">Хэрэглэгчийн төрөл, нэр болон утасны дугаараа оруулна уу (таны койн хадгалагдана):</p>
 <select id="rl"><option value="c">🙋‍♂️ Үйлчлүүлэгч</option><option value="b">💼 Бизнес эрхлэгч</option></select>
-<input id="loginName" placeholder="Таны нэр (жнь: Болд)" style="font-size:16px">
-<button class="btn" style="font-size:15px" onclick="fbLogin()">🔵 Шууд нэвтрэх</button>
+<input id="loginName" placeholder="Таны нэр (жнь: Болд)" style="font-size:15px">
+<input id="loginPhone" type="tel" placeholder="Утасны дугаар (жнь: 88112233)" style="font-size:15px">
+<button class="btn" style="font-size:15px" onclick="fbLogin()">🔵 Нэвтрэх / Бүртгүүлэх</button>
 <button onclick="cm('lm')" style="background:none;border:none;color:var(--mut);margin-top:10px;cursor:pointer;font-weight:600">Хаах</button>
 </div></div>
 
@@ -77,7 +79,7 @@ button.btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(37,99,235
 <label style="font-size:12px;color:#dc2626"><b>📸 3-аас дээш зураг оруулна уу:</b></label>
 <input type="file" id="bph" accept="image/*" multiple onchange="prevPh()">
 <div id="pstrip" class="imgs"></div>
-<button class="btn" style="background:linear-gradient(135deg,#16a34a,#15803d)" onclick="saveBiz()">✅ Бүртгэл баталгаажуулах</button>
+<button class="btn" id="saveBizBtn" style="background:linear-gradient(135deg,#16a34a,#15803d)" onclick="saveBiz()">✅ Бүртгэл баталгаажуулах</button>
 <button onclick="cm('bm')" style="background:none;border:none;color:var(--mut);width:100%;margin-top:6px;cursor:pointer;font-weight:600">Хаах</button>
 </div></div>
 <div id="tab-c" class="sec act"><div class="card">
@@ -133,7 +135,7 @@ button.btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(37,99,235
 <h3 style="margin-top:0">🪙 Койн: <span id="uc2">50</span> (= <span id="uc3">50</span>₮)</h3>
 <p style="font-size:13px;color:var(--mut)">1 найз урих = +50 Койн | 1 захиалга = 50 Койн</p>
 <div class="copy-box" onclick="copyInvite()">
-<span id="rlinkText" style="font-size:12px;font-weight:700;color:#1e40af;word-break:break-all">https://netlify.app</span>
+<span id="rlinkText" style="font-size:12px;font-weight:700;color:#1e40af;word-break:break-all">https://oirhon.mn</span>
 <span style="background:#2563eb;color:#fff;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;flex-shrink:0">📋 Урилга хуулах</span>
 </div>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px">
@@ -157,32 +159,58 @@ button.btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(37,99,235
 <div id="tab-a" class="sec"><div class="card" style="border:2px solid #dc2626"><h3 style="margin-top:0">🛡️ Админ Самбар</h3>
 <div style="background:#fefce8;border:2px solid #facc15;padding:14px;border-radius:12px;margin-bottom:16px">
 <h4 style="margin:0 0 8px;color:#854d0e">🎁 Хүссэн хүндээ Койн бэлэглэх</h4>
-<input id="guser" placeholder="Хүлээн авагчийн нэр (жнь: Бат-Эрдэнэ)">
+<input id="guser" placeholder="Хүлээн авагчийн утас эсвэл нэр (жнь: 88112233)">
 <input type="number" id="gamt" placeholder="Бэлэглэх койны хэмжээ (жнь: 5000)">
-<button class="btn" style="background:linear-gradient(135deg,#f59e0b,#d97706)" onclick="giftCoin()">🎁 Койн бэлэглэх & Линк үүсгэх</button>
+<button class="btn" style="background:linear-gradient(135deg,#f59e0b,#d97706)" onclick="giftCoin()">🎁 Койн бэлэглэх (Шууд дансанд орно)</button>
 <div id="giftBox" style="display:none;margin-top:10px;background:#fff;padding:10px;border-radius:8px;border:1px dashed #d97706;font-size:12px"></div>
 </div>
 <h4>⏳ Шалгах төлбөрүүд:</h4><div id="apay"></div><hr style="border:none;border-top:1px solid var(--brd);margin:14px 0">
-<h4>📋 Бүртгэлтэй газрууд (Блоклох):</h4><div id="aads"></div></div></div>
+<h4>📋 Бүртгэлтэй газрууд (Блоклох):</h4><div id="aads"></div><hr style="border:none;border-top:1px solid var(--brd);margin:14px 0">
+<h4>👥 Нийт хэрэглэгчид (<span id="ucount">0</span>):</h4><div id="ausers" style="max-height:220px;overflow-y:auto"></div></div></div>
 <script>
+const DB_URL=['https://oirhon-bfe54-default-rtdb.','firebaseio.com'].join('');
 const ADMIN_PIN="12867119";
 const BT="9295614275:AAHXKX8pZQDaGxyVrp4NLbMi5l4MmWDxHT8",CI="6868238631";
-let u=JSON.parse(localStorage.getItem('u'))||null,c=localStorage.getItem('c')!==null?+localStorage.getItem('c'):50;
-let isPro=localStorage.getItem('pro')==='true';
-let pays=JSON.parse(localStorage.getItem('pays'))||new Array();
-let blk=JSON.parse(localStorage.getItem('blk'))||new Array();
-let bks=JSON.parse(localStorage.getItem('bks'))||new Array();
-let gifts=JSON.parse(localStorage.getItem('gifts'))||{};
+
+let u=JSON.parse(localStorage.getItem('u'))||null;
+let c=50,isPro=false;
+let usersDb={},biz=new Array(),pays=new Array(),blk=new Array(),bks=new Array();
 let phs=new Array(),selCat='',myLat=47.9212,myLng=106.9055,plat=47.9212,plng=106.9055,pmk=null,cmapObj=null,pmapObj=null,mlayer=null,userMarker=null,routeLayer=null;
 
 const svgHead="<svg xmlns='http://w3.org' width='120' height='90'>";
 const p1="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svgHead+"<rect width='120' height='90' fill='#fce7f3'/><text x='50%' y='58%' font-size='34' text-anchor='middle'>💅</text></svg>");
 const p2="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svgHead+"<rect width='120' height='90' fill='#dbeafe'/><text x='50%' y='58%' font-size='34' text-anchor='middle'>🚗</text></svg>");
-
-let biz=JSON.parse(localStorage.getItem('biz'))||new Array(
+const defaultBiz=new Array(
 {id:1,ow:"s1",n:"Сарнай Гоо Сайхан",d:"Чингэлтэй дүүрэг, Тэнгис",s:"Маникюр - 35,000₮",sl:new Array("11:00","14:00","16:30"),ph:new Array(p1,p1,p1),p:"8811-2233",a:"ЧД, 4-р хороо, 402 тоот",lat:47.9225,lng:106.9065},
 {id:2,ow:"s2",n:"Хурд Авто Угаалга",d:"БГД, 10-р хороолол",s:"Бүтэн угаалга - 30,000₮",sl:new Array("10:30","13:00","18:00"),ph:new Array(p2,p2,p2),p:"9911-4455",a:"БГД, 10-р хороолол 15 тоот",lat:47.9145,lng:106.875}
 );
+
+async function fbGet(path){
+try{let r=await fetch(`${DB_URL}/${path}.json`);return await r.json();}catch(e){return null;}
+}
+async function fbPut(path,data){
+try{await fetch(`${DB_URL}/${path}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});}catch(e){}
+}
+
+async function syncAll(){
+let d=await fbGet('oirhon');
+if(!d){
+d={biz:defaultBiz,pays:new Array(),blk:new Array(),bks:new Array(),users:{}};
+await fbPut('oirhon',d);
+}
+biz=d.biz?Object.values(d.biz):defaultBiz;
+pays=d.pays?Object.values(d.pays):new Array();
+blk=d.blk?Object.values(d.blk):new Array();
+bks=d.bks?Object.values(d.bks):new Array();
+usersDb=d.users||{};
+
+if(u&&usersDb[u.id]){
+c=usersDb[u.id].c!==undefined?usersDb[u.id].c:50;
+isPro=!!usersDb[u.id].pro;
+}
+ui();ren();
+if(document.getElementById('tab-a').classList.contains('act'))renderAdmin();
+}
 
 const params=new URLSearchParams(window.location.search);
 const urlRef=params.get('ref');
@@ -193,9 +221,15 @@ const giftId=params.get('gid');
 const giftTo=params.get('to');
 if(giftAmt>0&&giftId&&!localStorage.getItem('claimed_'+giftId)){
 localStorage.setItem('claimed_'+giftId,'true');
+setTimeout(async()=>{
+if(!u)return alert(`🎁 Танд +${giftAmt} Койн бэлэг ирсэн байна! Нэвтэрч ороод авна уу.`);
+await syncAll();
 c+=giftAmt;
-localStorage.setItem('c',c);
-setTimeout(()=>{alert(`🎉 Баяр хүргэе ${giftTo||''}! Админаас танд +${giftAmt} Койн бэлэглэж дансанд тань орлоо!`);},500);
+usersDb[u.id].c=c;
+await fbPut(`oirhon/users/${u.id}`,usersDb[u.id]);
+ui();
+alert(`🎉 Баяр хүргэе ${giftTo||u.n}! Админаас танд +${giftAmt} Койн бэлэглэж дансанд тань орлоо!`);
+},1200);
 }
 
 function calcDist(lat1,lon1,lat2,lon2){
@@ -284,67 +318,117 @@ function om(id){document.getElementById(id).style.display='flex'}
 function cm(id){document.getElementById(id).style.display='none'}
 function tab(t){if(t!=='c'&&t!=='a'&&!u)return om('lm');document.querySelectorAll('.sec').forEach(x=>x.classList.remove('act'));document.getElementById('tab-'+t).classList.add('act');setTimeout(()=>{if(cmapObj)cmapObj.invalidateSize();if(pmapObj)pmapObj.invalidateSize();},300);}
 
-function fbLogin(){
+async function fbLogin(){
 let n=document.getElementById('loginName').value.trim();
-if(!n)return alert("Та нэрээ оруулна уу!");
-let uid="FB_"+n.replace(/\s+/g,'_');
+let ph=document.getElementById('loginPhone').value.trim().replace(/\s+/g,'');
+if(!n||!ph)return alert("Та нэр болон утасны дугаараа оруулна уу!");
+let uid="U_"+ph;
+await syncAll();
+if(usersDb[uid]){
+u=usersDb[uid];
+u.r=document.getElementById('rl').value;
+c=u.c!==undefined?u.c:50;
+isPro=!!u.pro;
+}else{
+u={id:uid,n:n,p:ph,r:document.getElementById('rl').value,c:50,pro:false};
+c=50;isPro=false;
 let pref=localStorage.getItem('pending_ref');
-if(pref&&pref!==uid&&!localStorage.getItem('ref_done')){
+if(pref&&pref!==uid&&usersDb[pref]&&!localStorage.getItem('ref_done')){
 localStorage.setItem('ref_done','true');
-sendTg(`🤝 НАЙЗ УРЬСАН (+50 Койн): ${pref} хэрэглэгч ${n}-г урьж +50 Койн авлаа!`);
+usersDb[pref].c=(usersDb[pref].c||50)+50;
+await fbPut(`oirhon/users/${pref}`,usersDb[pref]);
+sendTg(`🤝 НАЙЗ УРЬСАН (+50 Койн): ${usersDb[pref].n} хэрэглэгч ${n}-г урьж +50 Койн авлаа!`);
 }
-if(gifts.hasOwnProperty(n.toLowerCase())){
-let bonus=gifts[n.toLowerCase()];
-c+=bonus;
-delete gifts[n.toLowerCase()];
-localStorage.setItem('gifts',JSON.stringify(gifts));
-localStorage.setItem('c',c);
-alert(`🎉 Баяр хүргэе! Админаас танд +${bonus} Койн бэлэглэсэн байна!`);
 }
-u={id:uid,n:n,r:document.getElementById('rl').value};
-localStorage.setItem('u',JSON.stringify(u));cm('lm');ui();ren();
+usersDb[uid]=u;
+await fbPut(`oirhon/users/${uid}`,u);
+localStorage.setItem('u',JSON.stringify(u));
+cm('lm');ui();ren();
 if(u.r==='b'){tab('b');om('bm');setTimeout(()=>{if(pmapObj)pmapObj.invalidateSize()},300);}
 }
 
-function prevPh(){phs=new Array();document.getElementById('pstrip').innerHTML='';Array.from(document.getElementById('bph').files).slice(0,4).forEach(f=>{let r=new FileReader();r.onload=e=>{phs.push(e.target.result);document.getElementById('pstrip').innerHTML+=`<img src="${e.target.result}">`;};r.readAsDataURL(f);});}
-function saveBiz(){if(phs.length<3)return alert("Заавал 3-аас дээш зураг оруулна уу!");if(!bn.value||!bp.value||!bs.value||!bsl.value||!ba.value)return alert("Бүх талбарыг бөглөнө үү!");biz.unshift({id:Date.now(),ow:u.id,n:bn.value,d:bd.value,s:bs.value,sl:bsl.value.split(',').map(s=>s.trim()),ph:phs,p:bp.value,a:ba.value,lat:plat,lng:plng});localStorage.setItem('biz',JSON.stringify(biz));cm('bm');ren();alert("🎉 Таны бизнес 7 хоногийн үнэгүй эрхтэйгээр баталгаажлаа!");}
-
-function addSlot(id){
-let ns=prompt("Нэмэх сул цагаа бичнэ үү (жнь: 19:30):");
-if(!ns||!ns.trim())return;
-let b=biz.find(x=>x.id===id);
-if(b){b.sl.push(ns.trim());localStorage.setItem('biz',JSON.stringify(biz));ren();alert("✅ Сул цаг нэмэгдлээ!");}
+function prevPh(){
+phs=new Array();document.getElementById('pstrip').innerHTML='';
+Array.from(document.getElementById('bph').files).slice(0,3).forEach(f=>{
+let r=new FileReader();
+r.onload=e=>{
+let img=new Image();
+img.onload=()=>{
+let cvs=document.createElement('canvas');
+let scale=Math.min(1,450/img.width);
+cvs.width=img.width*scale;cvs.height=img.height*scale;
+cvs.getContext('2d').drawImage(img,0,0,cvs.width,cvs.height);
+let compressed=cvs.toDataURL('image/jpeg',0.65);
+phs.push(compressed);
+document.getElementById('pstrip').innerHTML+=`<img src="${compressed}">`;
+};
+img.src=e.target.result;
+};
+r.readAsDataURL(f);
+});
 }
 
-function delBiz(id){
+async function saveBiz(){
+if(phs.length<3)return alert("Заавал 3 зураг оруулна уу!");
+if(!bn.value||!bp.value||!bs.value||!bsl.value||!ba.value)return alert("Бүх талбарыг бөглөнө үү!");
+saveBizBtn.innerText="⏳ Хадгалж байна...";
+await syncAll();
+biz.unshift({id:Date.now(),ow:u.id,n:bn.value,d:bd.value,s:bs.value,sl:bsl.value.split(',').map(s=>s.trim()),ph:phs,p:bp.value,a:ba.value,lat:plat,lng:plng});
+await fbPut('oirhon/biz',biz);
+saveBizBtn.innerText="✅ Бүртгэл баталгаажуулах";
+cm('bm');ren();
+sendTg(`🏢 ШИНЭ БИЗНЕС: ${bn.value} (${bp.value}) бүртгэгдлээ!`);
+alert("🎉 Таны бизнес 7 хоногийн үнэгүй эрхтэйгээр бүх хүмүүст харагдахаар нийтлэгдлээ!");
+}
+
+async function addSlot(id){
+let ns=prompt("Нэмэх сул цагаа бичнэ үү (жнь: 19:30):");
+if(!ns||!ns.trim())return;
+await syncAll();
+let b=biz.find(x=>x.id===id);
+if(b){b.sl.push(ns.trim());await fbPut('oirhon/biz',biz);ren();alert("✅ Сул цаг нэмэгдлээ!");}
+}
+
+async function delBiz(id){
 if(!confirm("Энэ бизнесийг устгах уу?"))return;
+await syncAll();
 biz=biz.filter(x=>x.id!==id);
-localStorage.setItem('biz',JSON.stringify(biz));
+await fbPut('oirhon/biz',biz);
 ren();
 }
 
-function book(id,sl){
+async function book(id,sl){
 if(!u)return om('lm');
+await syncAll();
 if(c<50)return alert("❌ Койн хүрэлцэхгүй байна (1 захиалга = 50 Койн).");
 let b=biz.find(x=>x.id===id);
+if(!b||!b.sl.includes(sl))return alert("⚠️ Уучлаарай, энэ цаг дөнгөж сая захиалагдсан байна.");
 if(!confirm(`"${b.n}" газарт ${sl} цагийг 50 Койноор захиалах уу?`))return;
-c-=50;localStorage.setItem('c',c);b.sl=b.sl.filter(x=>x!==sl);localStorage.setItem('biz',JSON.stringify(biz));
-bks.unshift({id:Date.now(),b,u:u.n,sl});localStorage.setItem('bks',JSON.stringify(bks));
-sendTg('📅 ЗАХИАЛГА: '+b.n+' ('+sl+') - '+u.n);ren();ui();drawRoute(b.lat,b.lng,b.n);
+c-=50;
+usersDb[u.id].c=c;
+b.sl=b.sl.filter(x=>x!==sl);
+bks.unshift({id:Date.now(),b,uid:u.id,u:u.n,up:u.p||'',sl});
+await fbPut(`oirhon/users/${u.id}`,usersDb[u.id]);
+await fbPut('oirhon/biz',biz);
+await fbPut('oirhon/bks',bks);
+sendTg('📅 ЗАХИАЛГА: '+b.n+' ('+sl+') - '+u.n+' ('+(u.p||'')+')');
+ren();ui();drawRoute(b.lat,b.lng,b.n);
 alert(`✅ Захиалга баталгаажлаа! (-50 Койн)\n📞 Утас: ${b.p}\n🏠 Хаяг: ${b.a}\n🧭 Газрын зураг дээр явах замыг цэнхэр зураасаар зурлаа!`);
 }
 
-function cancelBook(bkId){
+async function cancelBook(bkId){
 if(!confirm("Захиалгаа цуцалж 50 Койноо буцааж авах уу?"))return;
+await syncAll();
 let idx=bks.findIndex(x=>x.id===bkId);
 if(idx<0)return;
 let bk=bks.splice(idx,1).shift();
 let targetBiz=biz.find(x=>x.id===bk.b.id);
 if(targetBiz&&!targetBiz.sl.includes(bk.sl))targetBiz.sl.push(bk.sl);
 c+=50;
-localStorage.setItem('c',c);
-localStorage.setItem('biz',JSON.stringify(biz));
-localStorage.setItem('bks',JSON.stringify(bks));
+usersDb[u.id].c=c;
+await fbPut(`oirhon/users/${u.id}`,usersDb[u.id]);
+await fbPut('oirhon/biz',biz);
+await fbPut('oirhon/bks',bks);
 sendTg('❌ ЦУЦАЛСАН ЗАХИАЛГА: '+bk.b.n+' ('+bk.sl+') - '+bk.u);
 ren();ui();
 alert("✅ Захиалга цуцлагдаж +50 Койн буцаж орлоо!");
@@ -374,35 +458,52 @@ L.marker(new Array(b.lat,b.lng)).addTo(mlayer).bindPopup(`<div style="width:230p
 listHtml+=`<div class="biz"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px"><div><b style="font-size:15px">📍 ${b.n}</b> <span class="dist-badge">${distTxt}</span></div><button class="route-btn" onclick="drawRoute(${b.lat},${b.lng},'${b.n}')">🧭 Зам заах</button></div><div style="font-size:12px;color:#475569;margin:4px 0">${b.d}</div><div style="font-size:13px;color:#166534;font-weight:700;margin:4px 0">💰 ${b.s}</div><div class="imgs">${imgsHtml}</div><div>${mapSlots||'<span style="color:#94a3b8;font-size:12px">Сул цаг дууссан</span>'}</div></div>`;
 });
 blist.innerHTML=listHtml;
-myb.innerHTML=bks.length?bks.map(x=>`<div class="biz" style="border-left:4px solid #16a34a"><b>${x.b.n}</b> (${x.sl}) — 📞 <b>${x.b.p}</b> | 🏠 <b>${x.b.a}</b> <button class="route-btn" onclick="drawRoute(${x.b.lat},${x.b.lng},'${x.b.n}')">🧭 Зам харах</button> <button onclick="cancelBook(${x.id})" style="background:#ef4444;color:#fff;border:none;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer">✖ Цуцлах</button></div>`).join(''):'Захиалга алга.';
-if(bks.length){incb.innerHTML=bks.map(x=>`<div>🔔 <b>${x.u}</b> — ${x.sl} (${x.b.n})</div>`).join('');}else{incb.innerHTML='Одоогоор захиалга алга.';}
+
+let myBookings=u?bks.filter(x=>x.uid===u.id):new Array();
+myb.innerHTML=myBookings.length?myBookings.map(x=>`<div class="biz" style="border-left:4px solid #16a34a"><b>${x.b.n}</b> (${x.sl}) — 📞 <b>${x.b.p}</b> | 🏠 <b>${x.b.a}</b> <button class="route-btn" onclick="drawRoute(${x.b.lat},${x.b.lng},'${x.b.n}')">🧭 Зам харах</button> <button onclick="cancelBook(${x.id})" style="background:#ef4444;color:#fff;border:none;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer">✖ Цуцлах</button></div>`).join(''):'Захиалга алга.';
+
 if(u){
+let myBizIds=biz.filter(b=>b.ow===u.id).map(b=>b.id);
+let incoming=bks.filter(x=>myBizIds.includes(x.b.id));
+incb.innerHTML=incoming.length?incoming.map(x=>`<div>🔔 <b>${x.u}</b> (${x.up}) — ${x.sl} (${x.b.n})</div>`).join(''):'Одоогоор захиалга алга.';
 let mine=biz.filter(b=>b.ow===u.id);
 mybizlist.innerHTML=mine.length?mine.map(b=>`<div class="biz"><b>${b.n}</b> (${b.d})<br><span style="font-size:12px;color:#475569">Сул цаг: ${b.sl.join(', ')}</span><div style="margin-top:8px"><button onclick="addSlot(${b.id})" style="background:#2563eb;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer">➕ Цаг нэмэх</button> <button onclick="delBiz(${b.id})" style="background:#dc2626;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer">🗑️ Устгах</button></div></div>`).join(''):'Бизнес бүртгүүлээгүй байна.';
 }
 }
 
-function payPro(){
+async function payPro(){
 let usable=Math.min(c,29900),m=29900-usable;
-if(m===0){c-=29900;isPro=true;localStorage.setItem('c',c);localStorage.setItem('pro','true');ui();return alert("⚡ 29,900 Койноор PRO эрх шууд идэвхэжлээ!");}
+await syncAll();
+if(m===0){
+c-=29900;isPro=true;
+usersDb[u.id].c=c;usersDb[u.id].pro=true;
+await fbPut(`oirhon/users/${u.id}`,usersDb[u.id]);
+ui();return alert("⚡ 29,900 Койноор PRO эрх шууд идэвхэжлээ!");
+}
 if(!pp.value||!pn.value)return alert("Шилжүүлэг хийсэн утас болон нэрээ бичнэ үү!");
-pays.unshift({id:Date.now(),n:pn.value,p:pp.value,t:`PRO (${m}₮ + ${usable} Койн)`,used:usable,cr:0});
-localStorage.setItem('pays',JSON.stringify(pays));
+pays.unshift({id:Date.now(),uid:u.id,n:pn.value,p:pp.value,t:`PRO (${m}₮ + ${usable} Койн)`,used:usable,cr:0});
+await fbPut('oirhon/pays',pays);
 sendTg(`💳 PRO ТӨЛБӨР: ${pn.value} (${pp.value}) - ${m}₮`);ui();alert("✅ Төлбөрийн мэдээлэл Админд илгээгдлээ! Яаралтай бол 8980-2086 дугаар руу залгана уу.");
 }
 
-function buyCoin(){let a=+ca.value;if(!a||!cp.value||!cn.value)return alert("Бүх талбарыг бөглөнө үү!");pays.unshift({id:Date.now(),n:cn.value,p:cp.value,t:`${a} Койн`,used:0,cr:a});localStorage.setItem('pays',JSON.stringify(pays));sendTg(`🪙 КОЙН: ${cn.value} (${cp.value}) - ${a} Койн`);ui();alert("✅ Койн цэнэглэх хүсэлт илгээгдлээ! Яаралтай бол 8980-2086 дугаар руу залгана уу.");}
+async function buyCoin(){
+let a=+ca.value;if(!a||!cp.value||!cn.value)return alert("Бүх талбарыг бөглөнө үү!");
+await syncAll();
+pays.unshift({id:Date.now(),uid:u.id,n:cn.value,p:cp.value,t:`${a} Койн`,used:0,cr:a});
+await fbPut('oirhon/pays',pays);
+sendTg(`🪙 КОЙН: ${cn.value} (${cp.value}) - ${a} Койн`);ui();alert("✅ Койн цэнэглэх хүсэлт илгээгдлээ! Яаралтай бол 8980-2086 дугаар руу залгана уу.");
+}
 
 function copyInvite(){
 if(!u)return om('lm');
-let link=window.location.origin+'/?ref='+u.id;
+let link=window.location.origin+window.location.pathname+'?ref='+u.id;
 navigator.clipboard.writeText(link);
 alert("📋 Таны хувийн урилгын линк хуулагдлаа:\n"+link+"\n\nНайзууд руугаа явуулаарай (+50 Койн / 1 найз)!");
 }
 
 function shareSoc(p){
 if(!u)return om('lm');
-let link=window.location.origin+'/?ref='+u.id;
+let link=window.location.origin+window.location.pathname+'?ref='+u.id;
 navigator.clipboard.writeText("Oirhon.mn дээр нэгдээрэй: "+link);
 if(p==='fb'){window.open(['https://www.facebook.','com/sharer/sharer.php?u=',encodeURIComponent(link)].join(''),'_blank');}
 if(p==='ms'){alert("📋 Урилгын линк хуулагдлаа! Messenger чат дотроо Paste хийж найз руугаа илгээнэ үү.");window.open(['https://www.messenger.','com/'].join(''),'_blank');}
@@ -415,53 +516,66 @@ if(code!==ADMIN_PIN){alert("❌ 8 оронтой код буруу байна!")
 return true;
 }
 
-function adm(){
+async function adm(){
 if(!verifyAdmin())return;
+await syncAll();
 renderAdmin();
 tab('a');
 }
 
-function giftCoin(){
-let target=guser.value.trim();
+async function giftCoin(){
+let target=guser.value.trim().toLowerCase();
 let amt=+gamt.value;
-if(!target||!amt||amt<=0)return alert("Хүлээн авагчийн нэр болон койны хэмжээг зөв оруулна уу!");
+if(!target||!amt||amt<=0)return alert("Хүлээн авагчийн утас/нэр болон койны хэмжээг зөв оруулна уу!");
 if(!verifyAdmin())return;
-if(u&&u.n.toLowerCase()===target.toLowerCase()){
-c+=amt;
-localStorage.setItem('c',c);
-ui();
+await syncAll();
+let foundKey=Object.keys(usersDb).find(k=>usersDb[k].p===target||usersDb[k].n.toLowerCase()===target||k.toLowerCase()===target);
+if(foundKey){
+usersDb[foundKey].c=(usersDb[foundKey].c||50)+amt;
+await fbPut(`oirhon/users/${foundKey}`,usersDb[foundKey]);
+if(u&&u.id===foundKey)c=usersDb[foundKey].c;
+ui();renderAdmin();
+sendTg(`🎁 АДМИН БЭЛЭГ: "${usersDb[foundKey].n}" (${usersDb[foundKey].p})-д +${amt} Койн шууд нэмлээ!`);
+alert(`🎉 "${usersDb[foundKey].n}" (${usersDb[foundKey].p}) хэрэглэгчийн дансанд +${amt} Койн шууд нэмэгдлээ!`);
 }else{
-gifts[target.toLowerCase()]=(gifts[target.toLowerCase()]||0)+amt;
-localStorage.setItem('gifts',JSON.stringify(gifts));
-}
 let gid=Date.now();
-let giftUrl=`${window.location.origin}/?gift=${amt}&to=${encodeURIComponent(target)}&gid=${gid}`;
+let giftUrl=`${window.location.origin}${window.location.pathname}?gift=${amt}&to=${encodeURIComponent(target)}&gid=${gid}`;
 let box=document.getElementById('giftBox');
 box.style.display='block';
-box.innerHTML=`<b>✅ "${target}"-д +${amt} Койн бэлэглэлээ!</b><br>Хэрэв тэр хүн өөр утсан дээр байгаа бол доорх линкийг хуулаад чат руу нь явуулна уу (1 удаа ашиглана):<br><input value="${giftUrl}" readonly onclick="this.select();navigator.clipboard.writeText(this.value);alert('📋 Бэлгийн линк хуулагдлаа!')" style="background:#fefce8;font-size:11px;margin-top:4px;cursor:pointer">`;
-sendTg(`🎁 АДМИН БЭЛЭГ: "${target}" хэрэглэгчид +${amt} Койн бэлэглэлээ!`);
+box.innerHTML=`<b>⚠️ Энэ хэрэглэгч хараахан бүртгүүлээгүй байна. Доорх 1 удаагийн бэлгийн линкийг явуулна уу:</b><br><input value="${giftUrl}" readonly onclick="this.select();navigator.clipboard.writeText(this.value);alert('📋 Бэлгийн линк хуулагдлаа!')" style="background:#fefce8;font-size:11px;margin-top:4px;cursor:pointer">`;
+}
 guser.value='';gamt.value='';
 }
 
 function renderAdmin(){
 apay.innerHTML=pays.length?pays.map(p=>`<div class="biz">${p.n} (${p.p}) - <b>${p.t}</b> <button onclick="app(${p.id})" style="background:#16a34a;color:#fff;border:none;padding:5px 12px;border-radius:8px;cursor:pointer;font-weight:700">✅ Батлах</button></div>`).join(''):'Төлбөр алга.';
 aads.innerHTML=biz.map(b=>`<div class="biz">${b.n} (${b.p}) <button onclick="blkBiz('${b.p}')" style="background:#dc2626;color:#fff;border:none;padding:5px 12px;border-radius:8px;cursor:pointer;font-weight:700">🚫 Блок</button></div>`).join('');
+let uList=Object.values(usersDb);
+ucount.innerText=uList.length;
+ausers.innerHTML=uList.length?uList.map(x=>`<div style="padding:6px;border-bottom:1px solid #e2e8f0;font-size:13px">👤 <b>${x.n}</b> (${x.p}) — 🪙 <b>${x.c}</b></div>`).join(''):'Хэрэглэгч алга.';
 }
 
-function app(id){
+async function app(id){
 if(!verifyAdmin())return;
+await syncAll();
 let i=pays.findIndex(x=>x.id===id);if(i<0)return;
 let p=pays.splice(i,1).shift();
-if(p.cr>0){c+=p.cr;}else{c=Math.max(0,c-(p.used||0));isPro=true;localStorage.setItem('pro','true');}
-localStorage.setItem('c',c);localStorage.setItem('pays',JSON.stringify(pays));
+if(p.uid&&usersDb[p.uid]){
+if(p.cr>0){usersDb[p.uid].c=(usersDb[p.uid].c||50)+p.cr;}
+else{usersDb[p.uid].c=Math.max(0,(usersDb[p.uid].c||50)-(p.used||0));usersDb[p.uid].pro=true;}
+await fbPut(`oirhon/users/${p.uid}`,usersDb[p.uid]);
+if(u&&u.id===p.uid){c=usersDb[p.uid].c;isPro=usersDb[p.uid].pro;}
+}
+await fbPut('oirhon/pays',pays);
 ui();renderAdmin();
-alert("✅ Төлбөр амжилттай баталгаажлаа!");
+alert("✅ Төлбөр амжилттай баталгаажиж хэрэглэгчийн данс шинэчлэгдлээ!");
 }
 
-function blkBiz(phone){
+async function blkBiz(phone){
 if(!verifyAdmin())return;
+await syncAll();
 if(!blk.includes(phone))blk.push(phone);
-localStorage.setItem('blk',JSON.stringify(blk));
+await fbPut('oirhon/blk',blk);
 ren();renderAdmin();
 alert("🚫 Тухайн бизнесийг амжилттай блоклолоо!");
 }
@@ -473,10 +587,11 @@ disc1.innerText=usable;
 fmnt.innerText=(29900-usable).toLocaleString();
 pb.innerText=pays.length;
 if(isPro)proBadge.innerText="🌟 PRO ЭРХ ИДЭВХТЭЙ (30 хоног)";
-if(u){lbtn.style.display='none';pbtn.style.display='inline-block';un.innerText=u.n;rlinkText.innerText=window.location.origin+'/?ref='+u.id;pinfo.innerHTML=`<b>👤 Нэр:</b> ${u.n} | <b>🪙 Койн:</b> ${c}`;}
+if(u){lbtn.style.display='none';pbtn.style.display='inline-block';un.innerText=u.n;rlinkText.innerText=window.location.origin+window.location.pathname+'?ref='+u.id;pinfo.innerHTML=`<b>👤 Нэр:</b> ${u.n} | <b>📞 Утас:</b> ${u.p||''} | <b>🪙 Койн:</b> ${c}`;}
 }
 
-ui();ren();
+syncAll();
+setInterval(syncAll,8000);
 const lJs=document.createElement('script');
 lJs.src=['https://unpkg.','com/leaflet@1.9.4/dist/leaflet.js'].join('');
 lJs.onload=initMaps;
