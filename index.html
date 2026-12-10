@@ -85,8 +85,7 @@
                 <div style="background: #18191A; padding: 14px; border-radius: 10px; border: 1px solid #3E4042; font-size: 13px; color: #B0B3B8; line-height: 1.7;">
                     <b style="color: #FFD814;">Ашиглах товч заавар:</b><br>
                     • <b>Үйлчилгээ үзүүлэгч:</b> Шинэ бүртгэлд <b>30,000 койн</b> үнэгүй авч 14 хоног зараа байршуулна. Энгийн эрх (<b>29,900 койн</b>) — зар энгийн байршина, ойрхон байгаа үйлчлүүлэгчдэд л харагдана. PRO эрх (<b>50,000 койн</b>) — зарын жагсаалтын хамгийн эхэнд 14 хоног харагдана.<br>
-
-                    • <b>Үйлчилгээ үзүүлэгч:</b> Шинэ бүртгэлд <b>30,000 койн</b> үнэгүй авч 14 хоног зараа байршуулна. PRO эрх (50,000 койн) авбал зарын хамгийн эхэнд харагдана.<br>
+                    • <b>Үйлчлүүлэгч:</b> Шинэ бүртгэлд <b>5,000 койн</b> үнэгүй авна. Цаг захиалахад 1,000 койн зарцуулж газрын яг байршил, утасны дугаар нээгдэнэ.<br>
                     • <b>Анхаар:</b> Тохирсон цагтаа ирээгүй эсвэл цуцалсан талаас 1,000 койн хасагдана. Хуурамч давхардсан хаяг автоматаар блоклогдоно.
                 </div>
             </div>
@@ -163,9 +162,16 @@
             </div>
             <div id="listingsContainer"></div>
         </div>
+
         <div class="center-panel" id="panelProfile" style="display: none;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-                       <div class="center-panel" id="panelCoins" style="display: none;">
+                <h2>Миний бүртгэл &amp; Захиалгууд</h2>
+                <button class="nav-btn" onclick="showMainView('map')">Буцах</button>
+            </div>
+            <div id="profileContent"></div>
+        </div>
+
+        <div class="center-panel" id="panelCoins" style="display: none;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
                 <h2>Койн худалдан авах &amp; Урамшуулал</h2>
                 <button class="nav-btn" onclick="showMainView('map')">Буцах</button>
@@ -217,11 +223,8 @@
             </div>
         </div>
 
-
         <div class="center-panel" id="panelComplaint" style="display: none;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-                <h2>Гомдол, санал мэдээлэх</h2>
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
                 <h2>Гомдол, санал мэдээлэх</h2>
                 <button class="nav-btn" onclick="showMainView('map')">Буцах</button>
             </div>
@@ -232,9 +235,6 @@
                 </div>
                 <a href="tel:89802086" class="btn-amazon" style="text-decoration: none; background: #2D88FF; color: #fff;">Шууд залгах (89802086)</a>
             </div>
-
-                <button class="nav-btn" onclick="showMainView('map')">Буцах</button>
-            </div>
             <form onsubmit="submitComplaint(event)">
                 <div class="form-row">
                     <label>Гомдол гаргаж буй үйлчилгээний газар эсвэл хэрэглэгчийн нэр / утас</label>
@@ -244,6 +244,34 @@
                     <label>Гомдлын дэлгэрэнгүй тайлбар</label>
                     <textarea id="compText" class="input-dark" rows="3" required></textarea>
                 </div>
+Гомдол илгээх
+
+Сүүлд бүртгэгдсэн гомдлууд:
+
+АДМИН ХЯНАЛТЫН САМБАР
+Буцах
+Хэрэглэгч рүү Койн шилжүүлэх / Шагнах
+
+
+
+OK (Шилжүүлэх)
+
+Төлбөр баталгаажуулах хүсэлтүүд (Данс: 5751341520)
+
+Бүртгэлтэй бүх хэрэглэгчид (Block / Ban удирдлага)
+
+Нийтлэгдсэн бүх үйлчилгээний зарууд
+
+Хэрэглэгчдээс ирсэн гомдлууд
+
+Системийн нууц холболт (Firebase, Telegram Bot, Админ утас)
+
+Админы утасны дугаар
+Telegram Bot Token
+Telegram Chat ID
+Firebase Project ID
+Firebase Web API Key
+Холболтыг хадгалах                </div>
                 <button type="submit" class="btn-amazon" style="width: 100%; padding: 11px;">Гомдол илгээх</button>
             </form>
             <h4 style="margin: 20px 0 10px;">Сүүлд бүртгэгдсэн гомдлууд:</h4>
@@ -407,7 +435,16 @@
         var pickMap = null;
         var pickMarker = null;
 
-        function saveAllLocal() {
+function saveAllLocal() {
+localStorage.setItem('oirhon_v12_users', JSON.stringify(dbUsers));
+localStorage.setItem('oirhon_v12_services', JSON.stringify(dbServices));
+localStorage.setItem('oirhon_v12_payments', JSON.stringify(dbPayments));
+localStorage.setItem('oirhon_v12_complaints', JSON.stringify(dbComplaints));
+localStorage.setItem('oirhon_v12_bookings', JSON.stringify(dbBookings));
+localStorage.setItem('oirhon_v12_sms', JSON.stringify(processedSmsIds));
+if (currentUser) localStorage.setItem('oirhon_v12_current', JSON.stringify(currentUser));
+syncToFirebase();
+}        function saveAllLocal() {
             localStorage.setItem('oirhon_v12_users', JSON.stringify(dbUsers));
             localStorage.setItem('oirhon_v12_services', JSON.stringify(dbServices));
             localStorage.setItem('oirhon_v12_payments', JSON.stringify(dbPayments));
@@ -497,7 +534,6 @@
                                 processedSmsIds.push(uid);
                                 updated = true;
                                 notifyAdminTelegram("АВТОМАТ ЦЭНЭГЛЭЛТ:\nХэрэглэгч: " + usr.name + " (" + targetPhone + ")\nНэмэгдсэн: +" + coinAmt + " койн");
-
                                 if (currentUser && currentUser.phone === targetPhone) {
                                     currentUser.coins = usr.coins;
                                     document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
@@ -515,7 +551,7 @@
         (function boot() {
             var s = document.createElement('script');
             s.src = 'https://' + 'unp' + 'kg.com' + '/leaflet@1.9.4/dist/leaflet.js';
-                        s.onload = async function() {
+            s.onload = async function() {
                 await loadFromFirebase();
                 if (currentUser || isAdminMode) enterMainSystem();
                 setInterval(checkKhanBankSmsFromTelegram, 6000);
@@ -594,77 +630,67 @@
         }
 
         function enterMainSystem() {
-            document.getElementById('landingPage').style.display = 'none';
-            document.getElementById('bgSatelliteMap').style.display = 'block';
-            document.getElementById('mainApp').style.display = 'block';
-
-            document.getElementById('topUserName').textContent = currentUser.name;
-            document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
-            document.getElementById('navAdminBtn').style.display = isAdminMode ? 'inline-block' : 'none';
-
-            initSatelliteMap();
-            renderListings();
-        }
-
-        function logoutApp() {
-            currentUser = null;
-            isAdminMode = false;
-            localStorage.removeItem('oirhon_v12_current');
-            document.getElementById('mainApp').style.display = 'none';
-            document.getElementById('bgSatelliteMap').style.display = 'none';
-            document.getElementById('landingPage').style.display = 'flex';
-        }
-
-        function showMainView(view) {
-            document.getElementById('rightSidebar').style.display = view === 'map' ? 'block' : 'none';
-            document.getElementById('panelProfile').style.display = view === 'profile' ? 'block' : 'none';
-            document.getElementById('panelCoins').style.display = view === 'coins' ? 'block' : 'none';
-            document.getElementById('panelComplaint').style.display = view === 'complaint' ? 'block' : 'none';
-            document.getElementById('panelAdmin').style.display = view === 'admin' ? 'block' : 'none';
-
-            if (view === 'profile') renderProfilePanel();
-            if (view === 'coins') renderCoinsPanel();
-            if (view === 'complaint') renderComplaintsPanel();
-            if (view === 'admin') renderAdminPanel();
-        }
-
-        function initSatelliteMap() {
-            if (typeof L === 'undefined') return;
-            if (!bgMap) {
-                var pt = new Array(47.9184, 106.9177);
-                bgMap = L.map('bgSatelliteMap', { zoomControl: false }).setView(pt, 14);
-                L.tileLayer(satUrl, { attribution: 'Хиймэл дагуулын зураг' }).addTo(bgMap);
-                L.control.zoom({ position: 'bottomleft' }).addTo(bgMap);
-                bgMarkers = L.layerGroup().addTo(bgMap);
-
-                if (navigator.geolocation) {
-                    navigator.geolocation.getCurrentPosition(function(pos) {
-                        var uPt = new Array(pos.coords.latitude, pos.coords.longitude);
-                        bgMap.setView(uPt, 15);
-                        L.circleMarker(uPt, {
-                            radius: 9, fillColor: "#2D88FF", color: "#FFFFFF", weight: 3, fillOpacity: 1
-                        }).addTo(bgMap).bindPopup("Таны одоо байгаа байршил").openPopup();
-                    });
-                }
-            }
-            setTimeout(function() { bgMap.invalidateSize(); refreshMapMarkers(); }, 250);
-        }
-
-        function refreshMapMarkers() {
-            if (!bgMap || !bgMarkers) return;
-            bgMarkers.clearLayers();
-            dbServices.forEach(function(srv) {
-                var isBookedByMe = dbBookings.some(function(b) { return b.serviceId === srv.id && b.custPhone === currentUser.phone; });
-                var pt = new Array(srv.lat, srv.lng);
-                if (isBookedByMe || isAdminMode || srv.ownerPhone === currentUser.phone) {
-                    L.marker(pt).addTo(bgMarkers).bindPopup(srv.name + " (" + srv.price + "₮)");
-                } else {
-                    L.circle(pt, { radius: 500, color: '#FF9900', fillColor: '#FF9900', fillOpacity: 0.2 }).addTo(bgMarkers).bindPopup(srv.name + " (500м бүс)");
-                }
-            });
-        }
-
-        function renderListings() {
+document.getElementById('landingPage').style.display = 'none';
+document.getElementById('bgSatelliteMap').style.display = 'block';
+document.getElementById('mainApp').style.display = 'block';
+document.getElementById('topUserName').textContent = currentUser.name;
+document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
+document.getElementById('navAdminBtn').style.display = isAdminMode ? 'inline-block' : 'none';
+initSatelliteMap();
+renderListings();
+}
+function logoutApp() {
+currentUser = null;
+isAdminMode = false;
+localStorage.removeItem('oirhon_v12_current');
+document.getElementById('mainApp').style.display = 'none';
+document.getElementById('bgSatelliteMap').style.display = 'none';
+document.getElementById('landingPage').style.display = 'flex';
+}
+function showMainView(view) {
+document.getElementById('rightSidebar').style.display = view === 'map' ? 'block' : 'none';
+document.getElementById('panelProfile').style.display = view === 'profile' ? 'block' : 'none';
+document.getElementById('panelCoins').style.display = view === 'coins' ? 'block' : 'none';
+document.getElementById('panelComplaint').style.display = view === 'complaint' ? 'block' : 'none';
+document.getElementById('panelAdmin').style.display = view === 'admin' ? 'block' : 'none';
+if (view === 'profile') renderProfilePanel();
+if (view === 'coins') renderCoinsPanel();
+if (view === 'complaint') renderComplaintsPanel();
+if (view === 'admin') renderAdminPanel();
+}
+function initSatelliteMap() {
+if (typeof L === 'undefined') return;
+if (!bgMap) {
+var pt = new Array(47.9184, 106.9177);
+bgMap = L.map('bgSatelliteMap', { zoomControl: false }).setView(pt, 14);
+L.tileLayer(satUrl, { attribution: 'Хиймэл дагуулын зураг' }).addTo(bgMap);
+L.control.zoom({ position: 'bottomleft' }).addTo(bgMap);
+bgMarkers = L.layerGroup().addTo(bgMap);
+if (navigator.geolocation) {
+navigator.geolocation.getCurrentPosition(function(pos) {
+var uPt = new Array(pos.coords.latitude, pos.coords.longitude);
+bgMap.setView(uPt, 15);
+L.circleMarker(uPt, {
+radius: 9, fillColor: "#2D88FF", color: "#FFFFFF", weight: 3, fillOpacity: 1
+}).addTo(bgMap).bindPopup("Таны одоо байгаа байршил").openPopup();
+});
+}
+}
+setTimeout(function() { bgMap.invalidateSize(); refreshMapMarkers(); }, 250);
+}
+function refreshMapMarkers() {
+if (!bgMap || !bgMarkers) return;
+bgMarkers.clearLayers();
+dbServices.forEach(function(srv) {
+var isBookedByMe = dbBookings.some(function(b) { return b.serviceId === srv.id && b.custPhone === currentUser.phone && b.status === 'active'; });
+var pt = new Array(srv.lat, srv.lng);
+if (isBookedByMe || isAdminMode || srv.ownerPhone === currentUser.phone) {
+L.marker(pt).addTo(bgMarkers).bindPopup(srv.name + " (" + srv.price + "₮)");
+} else {
+L.circle(pt, { radius: 500, color: '#FF9900', fillColor: '#FF9900', fillOpacity: 0.2 }).addTo(bgMarkers).bindPopup(srv.name + " (500м бүс)");
+}
+});
+}        function renderListings() {
             var box = document.getElementById('listingsContainer');
             box.innerHTML = '';
             var q = document.getElementById('searchInput').value.toLowerCase();
@@ -724,7 +750,7 @@
             document.getElementById('detDesc').textContent = srv.desc;
             document.getElementById('detPrice').textContent = Number(srv.price).toLocaleString() + "₮";
 
-            var isUnlocked = isAdminMode || srv.ownerPhone === currentUser.phone || dbBookings.some(function(b) { return b.serviceId === srv.id && b.custPhone === currentUser.phone; });
+            var isUnlocked = isAdminMode || srv.ownerPhone === currentUser.phone || dbBookings.some(function(b) { return b.serviceId === srv.id && b.custPhone === currentUser.phone && b.status === 'active'; });
             document.getElementById('unlockedContactBox').style.display = isUnlocked ? 'block' : 'none';
             document.getElementById('lockedContactBox').style.display = isUnlocked ? 'none' : 'block';
 
@@ -770,366 +796,396 @@
             if (currentUser.coins < 1000) { alert("Таны койн хүрэлцэхгүй байна (1,000 койн шаардлагатай)."); closeModal('detailModal'); showMainView('coins'); return; }
 
             var srv = dbServices.find(function(s) { return s.id === activeDetailId; });
+            if (!srv) return;
             var slotObj = srv.schedule.find(function(x) { return x.time === chosenTimeStr; });
             if (slotObj) slotObj.busy = true;
 
             currentUser.coins -= 1000;
-        function renderProfilePanel() {
-            var container = document.getElementById('profileContent'); container.innerHTML = '';
+            var uDb = dbUsers.find(function(u) { return u.phone === currentUser.phone; });
+            if (uDb) uDb.coins = currentUser.coins;
 
-            // 1. Үйлчлүүлэгчийн хувийн мэдээлэл, үлдэгдэл койн ба Мэдээлэл шинэчлэх хэсэг
-            var infoBox = document.createElement('div'); infoBox.className = 'box-item';
-            infoBox.style.borderColor = '#2D88FF';
+            dbBookings.unshift({
+                id: "bk_" + Date.now(),
+                serviceId: srv.id,
+                serviceName: srv.name,
+                provPhone: srv.ownerPhone,
+                custName: currentUser.name,
+                custPhone: currentUser.phone,
+                time: chosenTimeStr,
+                status: "active"
+            });
 
-            var headP = document.createElement('p');
-            headP.style.fontSize = '15px'; headP.style.marginBottom = '10px';
-            headP.innerHTML = "Нэр: <b>" + currentUser.name + "</b> | Үлдэгдэл: <b style='color:#FFD814;'>" + Number(currentUser.coins).toLocaleString() + " Койн</b>";
-            infoBox.appendChild(headP);
-
-            addFormField(infoBox, "Утасны дугаар (Шинэчлэх боломжтой)", "editProfPhone", "tel", currentUser.phone || "");
-            addFormField(infoBox, "Facebook эсвэл Gmail хаяг (Шинэчлэх боломжтой)", "editProfSocial", "text", currentUser.social || "");
-
-            var saveProfBtn = document.createElement('button');
-            saveProfBtn.className = 'btn-amazon';
-            saveProfBtn.textContent = "Бүртгэлийн мэдээлэл шинэчлэх";
-            saveProfBtn.onclick = updateCustomerProfileInfo;
-            infoBox.appendChild(saveProfBtn);
-
-            container.appendChild(infoBox);
-
-            // 2. Үйлчилгээ үзүүлэгчийн хэсэг
-            if (currentUser.role === 'provider' || isAdminMode) {
-                var mySrv = dbServices.find(function(s) { return s.ownerPhone === currentUser.phone; });
-                if (!mySrv) {
-                    var formDiv = document.createElement('div'); formDiv.className = 'box-item';
-                    var h3 = document.createElement('h3'); h3.style.color = '#FF9900'; h3.style.marginBottom = '10px';
-                    h3.textContent = "Шинэ үйлчилгээний зар байршуулах (14 хоног = 30,000 койн)";
-                    formDiv.appendChild(h3);
-
-                    addFormField(formDiv, "Байгууллагын нэр", "pSrvName", "text", currentUser.name);
-
-                    var catRow = document.createElement('div'); catRow.className = 'form-row';
-                    var catLbl = document.createElement('label'); catLbl.textContent = "Үйлчилгээний ангилал";
-                    var catSel = document.createElement('select'); catSel.id = 'pSrvCat'; catSel.className = 'input-dark';
-                    var cats = new Array("Гоо сайхан & Үсчин", "Авто засвар & Угаалга", "Такси & Тээвэр", "Эрүүл мэнд & Эмнэлэг", "Сургалт & Боловсрол", "Гэр ахуй & Цэвэрлэгээ", "Хоол & Катеринг", "IT & Гар утас засвар", "Хууль & Санхүү", "Бусад үйлчилгээ");
-                    cats.forEach(function(ct) { var opt = document.createElement('option'); opt.value = ct; opt.textContent = ct; catSel.appendChild(opt); });
-                    catRow.appendChild(catLbl); catRow.appendChild(catSel); formDiv.appendChild(catRow);
-
-                    addFormField(formDiv, "Үйлчилгээний үнэ (₮)", "pSrvPrice", "number", "30000");
-                    addFormField(formDiv, "Зургийн холбоос (Заавал биш)", "pSrvImg", "text", "");
-                    addFormField(formDiv, "Цагийн хуваарь (Таслалаар тусгаарлана уу)", "pSrvSlots", "text", "10:00, 12:00, 14:00, 16:00, 18:00");
-                    addFormField(formDiv, "Дэлгэрэнгүй хаяг, тайлбар", "pSrvDesc", "text", "");
-
-                    var mapRow = document.createElement('div'); mapRow.className = 'form-row';
-                    var mapLbl = document.createElement('label'); mapLbl.textContent = "Байршил сонгох (Газрын зураг дээр дарж цэг тавина уу)";
-                    var mapDiv = document.createElement('div'); mapDiv.id = 'pickerMap';
-                    var latIn = document.createElement('input'); latIn.type = 'hidden'; latIn.id = 'pLat'; latIn.value = '47.9184';
-                    var lngIn = document.createElement('input'); lngIn.type = 'hidden'; lngIn.id = 'pLng'; lngIn.value = '106.9177';
-                    mapRow.appendChild(mapLbl); mapRow.appendChild(mapDiv); mapRow.appendChild(latIn); mapRow.appendChild(lngIn);
-                    formDiv.appendChild(mapRow);
-
-                    var pubBtn = document.createElement('button'); pubBtn.className = 'btn-amazon';
-                    pubBtn.textContent = "Зар нийтлэх (30,000 койн)"; pubBtn.onclick = publishProviderListing;
-                    formDiv.appendChild(pubBtn);
-
-                    container.appendChild(formDiv);
-                    setTimeout(initPickerMap, 250);
-                } else {
-                    var manageDiv = document.createElement('div'); manageDiv.className = 'box-item';
-                    var mh3 = document.createElement('h3'); mh3.style.color = '#4ade80'; mh3.style.marginBottom = '8px';
-                    mh3.textContent = "Миний үйлчилгээ: " + mySrv.name + (mySrv.isPro ? " [PRO]" : "");
-                    manageDiv.appendChild(mh3);
-
-                    var sw = document.createElement('div'); sw.className = 'slots-wrap';
-                    mySrv.schedule.forEach(function(sl) {
-                        var b = document.createElement('button'); b.className = sl.busy ? 'slot-busy' : 'slot-free';
-                        b.textContent = sl.time + (sl.busy ? " (Ажилтай)" : " (Сул)");
-                        b.onclick = function() { sl.busy = !sl.busy; saveAllLocal(); renderProfilePanel(); renderListings(); };
-                        sw.appendChild(b);
-                    });
-                    manageDiv.appendChild(sw);
-
-                    var btnPro = document.createElement('button'); btnPro.className = 'btn-amazon'; btnPro.style.marginRight = '8px';
-                    btnPro.textContent = "PRO эрх авах (50,000 койн)"; btnPro.onclick = function() { upgradeToPro(mySrv.id, 50000); };
-                    var btnExt = document.createElement('button'); btnExt.className = 'nav-btn';
-                    btnExt.textContent = "14 хоног сунгах (29,900 койн)"; btnExt.onclick = function() { extendNormalListing(29900); };
-                    manageDiv.appendChild(btnPro); manageDiv.appendChild(btnExt);
-                    container.appendChild(manageDiv);
-                }
-            }
-
-            // 3. Үйлчилгээ авсан газрууд ба Өнөөдөр захиалсан цаг
-            var bkTitle = document.createElement('h3');
-            bkTitle.style.margin = '16px 0 8px';
-            bkTitle.style.color = '#FF9900';
-            bkTitle.textContent = "Үйлчилгээ авсан газрууд ба Захиалсан цаг:";
-            container.appendChild(bkTitle);
-
-            var myBookings = dbBookings.filter(function(b) { return b.custPhone === currentUser.phone || b.provPhone === currentUser.phone; });
-            if (myBookings.length === 0) {
-                var emptyP = document.createElement('p');
-                emptyP.style.color = '#B0B3B8';
-                emptyP.textContent = "Одоогоор үйлчилгээ авсан болон захиалсан цаг байхгүй байна.";
-                container.appendChild(emptyP);
-            } else {
-                myBookings.forEach(function(bk) {
-                    var bBox = document.createElement('div'); bBox.className = 'box-item';
-                    bBox.style.display = 'flex'; bBox.style.justifyContent = 'space-between'; bBox.style.alignItems = 'center'; bBox.style.flexWrap = 'wrap'; bBox.style.gap = '8px';
-                    
-                    var infoDiv = document.createElement('div');
-                    infoDiv.innerHTML = "<b style='color:#fff; font-size:15px;'>" + bk.serviceName + "</b><br>" +
-                        "<span style='font-size:13px; color:#FFD814;'>Захиалсан цаг: <b>" + bk.time + "</b></span> | " +
-                        "<span style='font-size:12px; color:#B0B3B8;'>Төлөв: " + (bk.status === 'active' ? 'Баталгаажсан' : bk.status) + "</span>";
-                    bBox.appendChild(infoDiv);
-
-                    if (bk.status === 'active') {
-                        var cancelBtn = document.createElement('button'); cancelBtn.className = 'btn-danger';
-                        cancelBtn.textContent = "Цаг цуцлах (-1,000 койн)"; cancelBtn.onclick = function() { cancelBookingWithPenalty(bk.id); };
-                        bBox.appendChild(cancelBtn);
-                    }
-                    container.appendChild(bBox);
-                });
-            }
+            saveAllLocal();
+            document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
+            notifyAdminTelegram("ШИНЭ ЗАХИАЛГА: " + currentUser.name + " (" + currentUser.phone + ") -> " + srv.name + " [" + chosenTimeStr + "]");
+            alert("Цаг амжилттай захиалагдлаа! Утас болон яг байршил нээгдлээ.");
+            renderListings();
+            refreshMapMarkers();
+            openServiceDetail(srv.id);
         }
 
-        function updateCustomerProfileInfo() {
-            var newPhone = document.getElementById('editProfPhone').value.trim();
-            var newSocial = document.getElementById('editProfSocial').value.trim().toLowerCase();
-            if (!newPhone || !newSocial) { alert("Утасны дугаар болон Facebook/Gmail хаягаа хоосон орхиж болохгүй!"); return; }
-
-            var conflict = dbUsers.find(function(u) {
-                return u.id !== currentUser.id && (u.phone === newPhone || u.social === newSocial);
-            });
-            if (conflict) {
-                alert("АНХААР: Энэ утасны дугаар эсвэл Facebook/Gmail хаяг өөр хэрэглэгчийн бүртгэл дээр ашиглагдаж байна!");
+        function renderServiceComments(comments) {
+            var box = document.getElementById('detComments');
+            box.innerHTML = '';
+            if (!comments || comments.length === 0) {
+                box.innerHTML = '<p style="color:#B0B3B8; font-size:13px;">Одоогоор сэтгэгдэл байхгүй байна.</p>';
                 return;
             }
-
-            var oldPhone = currentUser.phone;
-            currentUser.phone = newPhone;
-            currentUser.social = newSocial;
-
-            var uDb = dbUsers.find(function(u) { return u.id === currentUser.id || u.phone === oldPhone; });
-            if (uDb) {
-                uDb.phone = newPhone;
-                uDb.social = newSocial;
-            }
-
-            dbBookings.forEach(function(b) {
-                if (b.custPhone === oldPhone) b.custPhone = newPhone;
-                if (b.provPhone === oldPhone) b.provPhone = newPhone;
+            comments.forEach(function(c) {
+                var item = document.createElement('div');
+                item.className = 'box-item';
+                item.style.padding = '8px 12px';
+                item.innerHTML = '<b style="color:#2D88FF; font-size:13px;">' + c.author + '</b> <span style="color:#777; font-size:11px;">(' + (c.date || 'Саяхан') + ')</span><p style="font-size:13px; margin-top:4px;">' + c.text + '</p>';
+                box.appendChild(item);
             });
-
-            saveAllLocal();
-            alert("Таны утасны дугаар болон Facebook/Gmail хаяг амжилттай шинэчлэгдлээ!");
-            renderProfilePanel();
         }
 
-               
-
-        function initPickerMap() {
-            if (typeof L === 'undefined') return;
-            var pt = new Array(47.9184, 106.9177);
-            pickMap = L.map('pickerMap').setView(pt, 15);
-            L.tileLayer(satUrl, { attribution: 'Хиймэл дагуул' }).addTo(pickMap);
-            pickMarker = L.marker(pt, { draggable: true }).addTo(pickMap);
-            pickMap.on('click', function(e) { pickMarker.setLatLng(e.latlng); document.getElementById('pLat').value = e.latlng.lat; document.getElementById('pLng').value = e.latlng.lng; });
-        }
-
-        function publishProviderListing() {
-            if (currentUser.coins < 30000) { alert("Койн хүрэлцэхгүй байна."); return; }
-            var name = document.getElementById('pSrvName').value.trim();
-            var cat = document.getElementById('pSrvCat').value;
-            var price = Number(document.getElementById('pSrvPrice').value);
-            var img = document.getElementById('pSrvImg').value.trim() || imgSalon;
-            var desc = document.getElementById('pSrvDesc').value.trim();
-            var rawSlots = document.getElementById('pSrvSlots').value.split(',');
-            var lat = parseFloat(document.getElementById('pLat').value);
-            var lng = parseFloat(document.getElementById('pLng').value);
-
-            var sched = new Array();
-            rawSlots.forEach(function(t) { if (t.trim()) sched.push({ time: t.trim(), busy: false }); });
-
-            currentUser.coins -= 30000;
-            var uDb = dbUsers.find(function(u) { return u.phone === currentUser.phone; });
-            if (uDb) uDb.coins = currentUser.coins;
-
-            dbServices.unshift({ id: "srv_" + Date.now(), ownerPhone: currentUser.phone, name: name, category: cat, price: price, phone: currentUser.phone, image: img, isPro: false, desc: desc, lat: lat, lng: lng, schedule: sched, comments: new Array() });
-            saveAllLocal();
-            document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
-            alert("Зар амжилттай нийтлэгдлээ!"); renderProfilePanel(); renderListings(); refreshMapMarkers();
-        }
-
-        function upgradeToPro(srvId, cost) {
-            if (currentUser.coins < cost) { alert("50,000 койн шаардлагатай!"); showMainView('coins'); return; }
-            currentUser.coins -= cost;
-            var uDb = dbUsers.find(function(u) { return u.phone === currentUser.phone; });
-            if (uDb) uDb.coins = currentUser.coins;
-            var srv = dbServices.find(function(s) { return s.id === srvId; });
-                   function showBankAccountBox() {
-            var amt = Number(document.getElementById('buyCoinAmount').value);
-            if (amt < 5000) { alert("Хамгийн багадаа 5,000₮-өөр койн худалдан авна!"); return; }
-            document.getElementById('selectedPayAmtText').textContent = amt.toLocaleString();
-            document.getElementById('transferMemoPhone').textContent = currentUser.phone;
-            document.getElementById('bankTransferBox').style.display = 'block';
-        }
-
-        function copyBankAcc() {
-            if (navigator.clipboard) navigator.clipboard.writeText("5751341520");
-            alert("Дансны дугаар (5751341520) хуулагдлаа! Гүйлгээний утга дээр " + currentUser.phone + " гэж бичнэ үү.");
-        }
-
-            alert("PRO эрх идэвхэжлээ!"); renderProfilePanel(); renderListings();
-        }
-
-        function extendNormalListing(cost) {
-            if (currentUser.coins < cost) { alert("29,900 койн шаардлагатай!"); showMainView('coins'); return; }
-            currentUser.coins -= cost;
-            var uDb = dbUsers.find(function(u) { return u.phone === currentUser.phone; });
-            if (uDb) uDb.coins = currentUser.coins;
-            saveAllLocal();
-            document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
-            alert("14 хоногоор сунгагдлаа!"); renderProfilePanel();
-        }
-
-        function cancelBookingWithPenalty(bkId) {
-            if (!confirm("Цуцалбал 1,000 койн хасагдана. Итгэлтэй байна уу?")) return;
-            var bk = dbBookings.find(function(b) { return b.id === bkId; });
-            if (!bk) return;
-            bk.status = "Цуцлагдсан";
-            currentUser.coins -= 1000;
-            var uDb = dbUsers.find(function(u) { return u.phone === currentUser.phone; });
-            if (uDb) uDb.coins = currentUser.coins;
-            saveAllLocal();
-            document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
-            notifyAdminTelegram("ЦАГ ЦУЦЛАЛТ (-1000 койн): " + currentUser.name + " (" + currentUser.phone + ")");
-            alert("Захиалга цуцлагдлаа (-1,000 койн)."); renderProfilePanel();
-        }
-
-        function renderCoinsPanel() {
-            document.getElementById('walletCoinText').textContent = Number(currentUser.coins).toLocaleString() + " Койн";
-            document.getElementById('transferMemoPhone').textContent = currentUser.phone;
-            document.getElementById('inviteCountText').textContent = (currentUser.invitesToday || 0) + "/10";
-        }
-
-        function requestCoinTopup() {
-            var amt = Number(document.getElementById('buyCoinAmount').value);
-            if (amt < 5000) { alert("Доод дүн 5,000₮!"); return; }
-            dbPayments.unshift({ id: "pay_" + Date.now(), userName: currentUser.name, userPhone: currentUser.phone, amount: amt, status: "Хүлээгдэж буй" });
-            saveAllLocal();
-            notifyAdminTelegram("ТӨЛБӨР: " + currentUser.name + " (" + currentUser.phone + ") - " + amt + "₮");
-            checkKhanBankSmsFromTelegram();
-            alert("Хүсэлт илгээгдлээ! Мөнгө шилжүүлсэн бол 6 секундийн дотор койн автоматаар орно.");
-        }
-
-        function inviteFriend(platform) {
-            if ((currentUser.invitesToday || 0) >= 10) { alert("Өнөөдөр 10 найзаа урьсан байна!"); return; }
-            if (navigator.clipboard) navigator.clipboard.writeText(window.location.href + "?ref=" + currentUser.phone);
-            currentUser.invitesToday = (currentUser.invitesToday || 0) + 1;
-            currentUser.coins += 50;
-            var uDb = dbUsers.find(function(u) { return u.phone === currentUser.phone; });
-            if (uDb) { uDb.coins = currentUser.coins; uDb.invitesToday = currentUser.invitesToday; }
-            saveAllLocal();
-            document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
-            renderCoinsPanel();
-            alert("Линк хуулагдлаа! " + platform + " руугаа явуулаарай (+50 койн).");
-        }
-
-        function submitComplaint(e) {
+        function addServiceComment(e) {
             e.preventDefault();
-            var target = document.getElementById('compTarget').value.trim();
-            var text = document.getElementById('compText').value.trim();
-            dbComplaints.unshift({ id: "cmp_" + Date.now(), fromName: currentUser.name, fromPhone: currentUser.phone, target: target, text: text });
+            var inp = document.getElementById('newCommentInput');
+            var txt = inp.value.trim();
+            if (!txt || !activeDetailId) return;
+            var srv = dbServices.find(function(s) { return s.id === activeDetailId; });
+            if (!srv) return;
+            if (!srv.comments) srv.comments = new Array();
+            srv.comments.unshift({ author: currentUser.name, text: txt, date: "Саяхан" });
+            inp.value = '';
             saveAllLocal();
-            notifyAdminTelegram("ГОМДОЛ: " + currentUser.name + " -> " + target + ": " + text);
-            document.getElementById('compTarget').value = ''; document.getElementById('compText').value = '';
-            alert("Гомдол илгээгдлээ."); renderComplaintsPanel();
+            renderServiceComments(srv.comments);
+            renderListings();
         }
 
-        function renderComplaintsPanel() {
-            var div = document.getElementById('complaintsList'); div.innerHTML = '';
-            dbComplaints.forEach(function(c) {
-                var box = document.createElement('div'); box.className = 'box-item';
-                box.textContent = "Гомдол (" + c.target + "): " + c.text + " - [" + c.fromName + "]";
-                div.appendChild(box);
-            });
+        function addFormField(parent, labelText, inputId, inputType, defaultVal) {
+            var row = document.createElement('div');
+            row.className = 'form-row';
+            var lbl = document.createElement('label');
+            lbl.textContent = labelText;
+            var inp = document.createElement('input');
+            inp.type = inputType;
+            inp.id = inputId;
+            inp.className = 'input-dark';
+            inp.value = defaultVal || '';
+            row.appendChild(lbl);
+            row.appendChild(inp);
+            parent.appendChild(row);
         }
 
-        function renderAdminPanel() {
-            document.getElementById('setAdminPhone').value = sysSecret.adminPhone || "";
-            document.getElementById('setTgToken').value = sysSecret.tgToken || "";
-            document.getElementById('setTgChat').value = sysSecret.tgChat || "";
-            document.getElementById('setFbProj').value = sysSecret.fbProj || "";
-            document.getElementById('setFbKey').value = sysSecret.fbKey || "";
-
-            var payDiv = document.getElementById('adminPaymentList'); payDiv.innerHTML = '';
-            dbPayments.forEach(function(p) {
-                var row = document.createElement('div'); row.className = 'box-item';
-                row.textContent = p.userName + " (" + p.userPhone + ") - " + p.amount + "₮ [" + p.status + "] ";
-                if (p.status === "Хүлээгдэж буй") {
-                    var okBtn = document.createElement('button'); okBtn.className = 'btn-success';
-                    okBtn.textContent = "Батлах";
-                    okBtn.onclick = function() {
-                        p.status = "Баталгаажсан";
-                        var usr = dbUsers.find(function(u) { return u.phone === p.userPhone; });
-                        if (usr) usr.coins += Number(p.amount);
-                        saveAllLocal(); renderAdminPanel();
-                    };
-                    row.appendChild(okBtn);
-                }
-                payDiv.appendChild(row);
-            });
-
-            var usrDiv = document.getElementById('adminUsersList'); usrDiv.innerHTML = '';
-            dbUsers.forEach(function(u) {
-                var row = document.createElement('div'); row.className = 'box-item';
-                row.textContent = u.name + " (" + u.phone + ") | Койн: " + u.coins + (u.blocked ? " [БЛОК]" : " ");
-                var blkBtn = document.createElement('button'); blkBtn.className = u.blocked ? 'btn-success' : 'btn-danger';
-                blkBtn.textContent = u.blocked ? "Unblock" : "Block";
-                blkBtn.onclick = function() { u.blocked = !u.blocked; saveAllLocal(); renderAdminPanel(); };
-                row.appendChild(blkBtn); usrDiv.appendChild(row);
-            });
-
-            var srvDiv = document.getElementById('adminListingsList'); srvDiv.innerHTML = '';
-            dbServices.forEach(function(s, idx) {
-                var row = document.createElement('div'); row.className = 'box-item';
-                row.textContent = s.name + " (" + s.phone + ") ";
-                var delBtn = document.createElement('button'); delBtn.className = 'btn-danger'; delBtn.textContent = "Устгах";
-                delBtn.onclick = function() { dbServices.splice(idx, 1); saveAllLocal(); renderAdminPanel(); renderListings(); };
-                row.appendChild(delBtn); srvDiv.appendChild(row);
-            });
-
-            var cmpDiv = document.getElementById('adminComplaintsList'); cmpDiv.innerHTML = '';
-            dbComplaints.forEach(function(c) {
-                var row = document.createElement('div'); row.className = 'box-item';
-                row.textContent = c.target + " <- " + c.fromName + ": " + c.text;
-                cmpDiv.appendChild(row);
-            });
-        }
-
-        function adminTransferCoins() {
-            var ph = document.getElementById('admTargetPhone').value.trim();
-            var amt = Number(document.getElementById('admSendCoins').value);
-            var usr = dbUsers.find(function(u) { return u.phone === ph; });
-            if (!usr) { alert("Хэрэглэгч олдсонгүй!"); return; }
-            usr.coins += amt; saveAllLocal(); renderAdminPanel();
-            alert(usr.name + " руу " + amt + " койн шилжүүллээ.");
-        }
-
-        function saveAdminConnections(e) {
-            e.preventDefault();
-            sysSecret = {
-                adminPhone: document.getElementById('setAdminPhone').value.trim(),
-                tgToken: document.getElementById('setTgToken').value.trim(),
-                tgChat: document.getElementById('setTgChat').value.trim(),
-                fbProj: document.getElementById('setFbProj').value.trim(),
-                fbKey: document.getElementById('setFbKey').value.trim()
-            };
-            localStorage.setItem('oirhon_v12_secret', JSON.stringify(sysSecret));
-            syncToFirebase(); alert("Хадгалагдлаа!");
-        }
-
-        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
-</script>
+        function renderProfilePanel() {
+var container = document.getElementById('profileContent'); container.innerHTML = '';
+var infoBox = document.createElement('div'); infoBox.className = 'box-item';
+infoBox.style.borderColor = '#2D88FF';
+var headP = document.createElement('p');
+headP.style.fontSize = '15px'; headP.style.marginBottom = '10px';
+headP.innerHTML = "Нэр: " + currentUser.name + " | Үлдэгдэл: " + Number(currentUser.coins).toLocaleString() + " Койн";
+infoBox.appendChild(headP);
+addFormField(infoBox, "Утасны дугаар (Шинэчлэх боломжтой)", "editProfPhone", "tel", currentUser.phone || "");
+addFormField(infoBox, "Facebook эсвэл Gmail хаяг (Шинэчлэх боломжтой)", "editProfSocial", "text", currentUser.social || "");
+var saveProfBtn = document.createElement('button');
+saveProfBtn.className = 'btn-amazon';
+saveProfBtn.textContent = "Бүртгэлийн мэдээлэл шинэчлэх";
+saveProfBtn.onclick = updateCustomerProfileInfo;
+infoBox.appendChild(saveProfBtn);
+container.appendChild(infoBox);
+if (currentUser.role === 'provider' || isAdminMode) {
+var mySrv = dbServices.find(function(s) { return s.ownerPhone === currentUser.phone; });
+if (!mySrv) {
+var formDiv = document.createElement('div'); formDiv.className = 'box-item';
+var h3 = document.createElement('h3'); h3.style.color = '#FF9900'; h3.style.marginBottom = '10px';
+h3.textContent = "Шинэ үйлчилгээний зар байршуулах (14 хоног = 30,000 койн)";
+formDiv.appendChild(h3);
+addFormField(formDiv, "Байгууллагын нэр", "pSrvName", "text", currentUser.name);
+var catRow = document.createElement('div'); catRow.className = 'form-row';
+var catLbl = document.createElement('label'); catLbl.textContent = "Үйлчилгээний ангилал";
+var catSel = document.createElement('select'); catSel.id = 'pSrvCat'; catSel.className = 'input-dark';
+var cats = new Array("Гоо сайхан & Үсчин", "Авто засвар & Угаалга", "Такси & Тээвэр", "Эрүүл мэнд & Эмнэлэг", "Сургалт & Боловсрол", "Гэр ахуй & Цэвэрлэгээ", "Хоол & Катеринг", "IT & Гар утас засвар", "Хууль & Санхүү", "Бусад үйлчилгээ");
+cats.forEach(function(ct) { var opt = document.createElement('option'); opt.value = ct; opt.textContent = ct; catSel.appendChild(opt); });
+catRow.appendChild(catLbl); catRow.appendChild(catSel); formDiv.appendChild(catRow);
+addFormField(formDiv, "Үйлчилгээний үнэ (₮)", "pSrvPrice", "number", "30000");
+addFormField(formDiv, "Зургийн холбоос (Заавал биш)", "pSrvImg", "text", "");
+addFormField(formDiv, "Цагийн хуваарь (Таслалаар тусгаарлана уу)", "pSrvSlots", "text", "10:00, 12:00, 14:00, 16:00, 18:00");
+addFormField(formDiv, "Дэлгэрэнгүй хаяг, тайлбар", "pSrvDesc", "text", "");
+var mapRow = document.createElement('div'); mapRow.className = 'form-row';
+var mapLbl = document.createElement('label'); mapLbl.textContent = "Байршил сонгох (Газрын зураг дээр дарж цэг тавина уу)";
+var mapDiv = document.createElement('div'); mapDiv.id = 'pickerMap';
+var latIn = document.createElement('input'); latIn.type = 'hidden'; latIn.id = 'pLat'; latIn.value = '47.9184';
+var lngIn = document.createElement('input'); lngIn.type = 'hidden'; lngIn.id = 'pLng'; lngIn.value = '106.9177';
+mapRow.appendChild(mapLbl); mapRow.appendChild(mapDiv); mapRow.appendChild(latIn); mapRow.appendChild(lngIn);
+formDiv.appendChild(mapRow);
+var pubBtn = document.createElement('button'); pubBtn.className = 'btn-amazon';
+pubBtn.textContent = "Зар нийтлэх (30,000 койн)"; pubBtn.onclick = publishProviderListing;
+formDiv.appendChild(pubBtn);
+container.appendChild(formDiv);
+setTimeout(initPickerMap, 250);
+} else {
+var manageDiv = document.createElement('div'); manageDiv.className = 'box-item';
+var mh3 = document.createElement('h3'); mh3.style.color = '#4ade80'; mh3.style.marginBottom = '8px';
+mh3.textContent = "Миний үйлчилгээ: " + mySrv.name + (mySrv.isPro ? " [PRO]" : "");
+manageDiv.appendChild(mh3);
+var sw = document.createElement('div'); sw.className = 'slots-wrap';
+mySrv.schedule.forEach(function(sl) {
+var b = document.createElement('button'); b.className = sl.busy ? 'slot-busy' : 'slot-free';
+b.textContent = sl.time + (sl.busy ? " (Ажилтай)" : " (Сул)");
+b.onclick = function() { sl.busy = !sl.busy; saveAllLocal(); renderProfilePanel(); renderListings(); };
+sw.appendChild(b);
+});
+manageDiv.appendChild(sw);
+var btnPro = document.createElement('button'); btnPro.className = 'btn-amazon'; btnPro.style.marginRight = '8px';
+btnPro.textContent = "PRO эрх авах (50,000 койн)"; btnPro.onclick = function() { upgradeToPro(mySrv.id, 50000); };
+var btnExt = document.createElement('button'); btnExt.className = 'nav-btn';
+btnExt.textContent = "14 хоног сунгах (29,900 койн)"; btnExt.onclick = function() { extendNormalListing(29900); };
+manageDiv.appendChild(btnPro); manageDiv.appendChild(btnExt);
+container.appendChild(manageDiv);
+}
+}
+var bkTitle = document.createElement('h3');
+bkTitle.style.margin = '16px 0 8px';
+bkTitle.style.color = '#FF9900';
+bkTitle.textContent = "Үйлчилгээ авсан газрууд ба Захиалсан цаг:";
+container.appendChild(bkTitle);
+var myBookings = dbBookings.filter(function(b) { return b.custPhone === currentUser.phone || b.provPhone === currentUser.phone; });
+if (myBookings.length === 0) {
+var emptyP = document.createElement('p');
+emptyP.style.color = '#B0B3B8';
+emptyP.textContent = "Одоогоор үйлчилгээ авсан болон захиалсан цаг байхгүй байна.";
+container.appendChild(emptyP);
+} else {
+myBookings.forEach(function(bk) {
+var bBox = document.createElement('div'); bBox.className = 'box-item';
+bBox.style.display = 'flex'; bBox.style.justifyContent = 'space-between'; bBox.style.alignItems = 'center'; bBox.style.flexWrap = 'wrap'; bBox.style.gap = '8px';
+var infoDiv = document.createElement('div');
+infoDiv.innerHTML = "" + bk.serviceName + "
+" +
+"Захиалсан цаг: " + bk.time + " | " +
+"Төлөв: " + (bk.status === 'active' ? 'Баталгаажсан' : bk.status) + "";
+bBox.appendChild(infoDiv);
+if (bk.status === 'active') {
+var cancelBtn = document.createElement('button'); cancelBtn.className = 'btn-danger';
+cancelBtn.textContent = "Цаг цуцлах (-1,000 койн)"; cancelBtn.onclick = function() { cancelBookingWithPenalty(bk.id); };
+bBox.appendChild(cancelBtn);
+}
+container.appendChild(bBox);
+});
+}
+}
+function updateCustomerProfileInfo() {
+var newPhone = document.getElementById('editProfPhone').value.trim();
+var newSocial = document.getElementById('editProfSocial').value.trim().toLowerCase();
+if (!newPhone || !newSocial) { alert("Утасны дугаар болон Facebook/Gmail хаягаа хоосон орхиж болохгүй!"); return; }
+var conflict = dbUsers.find(function(u) {
+return u.id !== currentUser.id && (u.phone === newPhone || u.social === newSocial);
+});
+if (conflict) {
+alert("АНХААР: Энэ утасны дугаар эсвэл Facebook/Gmail хаяг өөр хэрэглэгчийн бүртгэл дээр ашиглагдаж байна!");
+return;
+}
+var oldPhone = currentUser.phone;
+currentUser.phone = newPhone;
+currentUser.social = newSocial;
+var uDb = dbUsers.find(function(u) { return u.id === currentUser.id || u.phone === oldPhone; });
+if (uDb) {
+uDb.phone = newPhone;
+uDb.social = newSocial;
+}
+dbBookings.forEach(function(b) {
+if (b.custPhone === oldPhone) b.custPhone = newPhone;
+if (b.provPhone === oldPhone) b.provPhone = newPhone;
+});
+saveAllLocal();
+alert("Таны утасны дугаар болон Facebook/Gmail хаяг амжилттай шинэчлэгдлээ!");
+renderProfilePanel();
+}
+function initPickerMap() {
+if (typeof L === 'undefined') return;
+var pt = new Array(47.9184, 106.9177);
+pickMap = L.map('pickerMap').setView(pt, 15);
+L.tileLayer(satUrl, { attribution: 'Хиймэл дагуул' }).addTo(pickMap);
+pickMarker = L.marker(pt, { draggable: true }).addTo(pickMap);
+pickMap.on('click', function(e) { pickMarker.setLatLng(e.latlng); document.getElementById('pLat').value = e.latlng.lat; document.getElementById('pLng').value = e.latlng.lng; });
+}
+function publishProviderListing() {
+if (currentUser.coins < 30000) { alert("Койн хүрэлцэхгүй байна."); return; }
+var name = document.getElementById('pSrvName').value.trim();
+var cat = document.getElementById('pSrvCat').value;
+var price = Number(document.getElementById('pSrvPrice').value);
+var img = document.getElementById('pSrvImg').value.trim() || imgSalon;
+var desc = document.getElementById('pSrvDesc').value.trim();
+var rawSlots = document.getElementById('pSrvSlots').value.split(',');
+var lat = parseFloat(document.getElementById('pLat').value);
+var lng = parseFloat(document.getElementById('pLng').value);
+var sched = new Array();
+rawSlots.forEach(function(t) { if (t.trim()) sched.push({ time: t.trim(), busy: false }); });
+currentUser.coins -= 30000;
+var uDb = dbUsers.find(function(u) { return u.phone === currentUser.phone; });
+if (uDb) uDb.coins = currentUser.coins;
+dbServices.unshift({ id: "srv_" + Date.now(), ownerPhone: currentUser.phone, name: name, category: cat, price: price, phone: currentUser.phone, image: img, isPro: false, desc: desc, lat: lat, lng: lng, schedule: sched, comments: new Array() });
+saveAllLocal();
+document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
+alert("Зар амжилттай нийтлэгдлээ!"); renderProfilePanel(); renderListings(); refreshMapMarkers();
+}
+function upgradeToPro(srvId, cost) {
+if (currentUser.coins < cost) { alert("50,000 койн шаардлагатай!"); showMainView('coins'); return; }
+currentUser.coins -= cost;
+var uDb = dbUsers.find(function(u) { return u.phone === currentUser.phone; });
+if (uDb) uDb.coins = currentUser.coins;
+var srv = dbServices.find(function(s) { return s.id === srvId; });
+if (srv) srv.isPro = true;
+saveAllLocal();
+document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
+alert("PRO эрх идэвхэжлээ!"); renderProfilePanel(); renderListings();
+}
+function showBankAccountBox() {
+var amt = Number(document.getElementById('buyCoinAmount').value);
+if (amt < 5000) { alert("Хамгийн багадаа 5,000₮-өөр койн худалдан авна!"); return; }
+document.getElementById('selectedPayAmtText').textContent = amt.toLocaleString();
+document.getElementById('transferMemoPhone').textContent = currentUser.phone;
+document.getElementById('bankTransferBox').style.display = 'block';
+}
+function copyBankAcc() {
+if (navigator.clipboard) navigator.clipboard.writeText("5751341520");
+alert("Дансны дугаар (5751341520) хуулагдлаа! Гүйлгээний утга дээр " + currentUser.phone + " гэж бичнэ үү.");
+}
+function extendNormalListing(cost) {
+if (currentUser.coins < cost) { alert("29,900 койн шаардлагатай!"); showMainView('coins'); return; }
+currentUser.coins -= cost;
+var uDb = dbUsers.find(function(u) { return u.phone === currentUser.phone; });
+if (uDb) uDb.coins = currentUser.coins;
+saveAllLocal();
+document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
+alert("14 хоногоор сунгагдлаа!"); renderProfilePanel();
+}
+function cancelBookingWithPenalty(bkId) {
+if (!confirm("Цуцалбал 1,000 койн хасагдана. Итгэлтэй байна уу?")) return;
+var bk = dbBookings.find(function(b) { return b.id === bkId; });
+if (!bk) return;
+bk.status = "Цуцлагдсан";
+var srv = dbServices.find(function(s) { return s.id === bk.serviceId; });
+if (srv) {
+var sl = srv.schedule.find(function(x) { return x.time === bk.time; });
+if (sl) sl.busy = false;
+}
+currentUser.coins -= 1000;
+var uDb = dbUsers.find(function(u) { return u.phone === currentUser.phone; });
+if (uDb) uDb.coins = currentUser.coins;
+saveAllLocal();
+document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
+notifyAdminTelegram("ЦАГ ЦУЦЛАЛТ (-1000 койн): " + currentUser.name + " (" + currentUser.phone + ")");
+alert("Захиалга цуцлагдлаа (-1,000 койн).");
+renderProfilePanel();
+renderListings();
+refreshMapMarkers();
+}
+function renderCoinsPanel() {
+document.getElementById('walletCoinText').textContent = Number(currentUser.coins).toLocaleString() + " Койн";
+document.getElementById('transferMemoPhone').textContent = currentUser.phone;
+document.getElementById('inviteCountText').textContent = (currentUser.invitesToday || 0) + "/10";
+}
+function requestCoinTopup() {
+var amt = Number(document.getElementById('buyCoinAmount').value);
+if (amt < 5000) { alert("Доод дүн 5,000₮!"); return; }
+dbPayments.unshift({ id: "pay_" + Date.now(), userName: currentUser.name, userPhone: currentUser.phone, amount: amt, status: "Хүлээгдэж буй" });
+saveAllLocal();
+notifyAdminTelegram("ТӨЛБӨР: " + currentUser.name + " (" + currentUser.phone + ") - " + amt + "₮");
+checkKhanBankSmsFromTelegram();
+alert("Хүсэлт илгээгдлээ! Мөнгө шилжүүлсэн бол 6 секундийн дотор койн автоматаар орно.");
+}
+function inviteFriend(platform) {
+if ((currentUser.invitesToday || 0) >= 10) { alert("Өнөөдөр 10 найзаа урьсан байна!"); return; }
+if (navigator.clipboard) navigator.clipboard.writeText(window.location.href + "?ref=" + currentUser.phone);
+currentUser.invitesToday = (currentUser.invitesToday || 0) + 1;
+currentUser.coins += 50;
+var uDb = dbUsers.find(function(u) { return u.phone === currentUser.phone; });
+if (uDb) { uDb.coins = currentUser.coins; uDb.invitesToday = currentUser.invitesToday; }
+saveAllLocal();
+document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
+renderCoinsPanel();
+alert("Линк хуулагдлаа! " + platform + " руугаа явуулаарай (+50 койн).");
+}
+function submitComplaint(e) {
+e.preventDefault();
+var target = document.getElementById('compTarget').value.trim();
+var text = document.getElementById('compText').value.trim();
+dbComplaints.unshift({ id: "cmp_" + Date.now(), fromName: currentUser.name, fromPhone: currentUser.phone, target: target, text: text });
+saveAllLocal();
+notifyAdminTelegram("ГОМДОЛ: " + currentUser.name + " -> " + target + ": " + text);
+document.getElementById('compTarget').value = ''; document.getElementById('compText').value = '';
+alert("Гомдол илгээгдлээ."); renderComplaintsPanel();
+}
+function renderComplaintsPanel() {
+var div = document.getElementById('complaintsList'); div.innerHTML = '';
+dbComplaints.forEach(function(c) {
+var box = document.createElement('div'); box.className = 'box-item';
+box.textContent = "Гомдол (" + c.target + "): " + c.text + " - [" + c.fromName + "]";
+div.appendChild(box);
+});
+}
+function renderAdminPanel() {
+document.getElementById('setAdminPhone').value = sysSecret.adminPhone || "";
+document.getElementById('setTgToken').value = sysSecret.tgToken || "";
+document.getElementById('setTgChat').value = sysSecret.tgChat || "";
+document.getElementById('setFbProj').value = sysSecret.fbProj || "";
+document.getElementById('setFbKey').value = sysSecret.fbKey || "";
+var payDiv = document.getElementById('adminPaymentList'); payDiv.innerHTML = '';
+dbPayments.forEach(function(p) {
+var row = document.createElement('div'); row.className = 'box-item';
+row.textContent = p.userName + " (" + p.userPhone + ") - " + p.amount + "₮ [" + p.status + "] ";
+if (p.status === "Хүлээгдэж буй") {
+var okBtn = document.createElement('button'); okBtn.className = 'btn-success';
+okBtn.textContent = "Батлах";
+okBtn.onclick = function() {
+p.status = "Баталгаажсан";
+var usr = dbUsers.find(function(u) { return u.phone === p.userPhone; });
+if (usr) usr.coins += Number(p.amount);
+saveAllLocal(); renderAdminPanel();
+};
+row.appendChild(okBtn);
+}
+payDiv.appendChild(row);
+});
+var usrDiv = document.getElementById('adminUsersList'); usrDiv.innerHTML = '';
+dbUsers.forEach(function(u) {
+var row = document.createElement('div'); row.className = 'box-item';
+row.textContent = u.name + " (" + u.phone + ") | Койн: " + u.coins + (u.blocked ? " [БЛОК]" : " ");
+var blkBtn = document.createElement('button'); blkBtn.className = u.blocked ? 'btn-success' : 'btn-danger';
+blkBtn.textContent = u.blocked ? "Unblock" : "Block";
+blkBtn.onclick = function() { u.blocked = !u.blocked; saveAllLocal(); renderAdminPanel(); };
+row.appendChild(blkBtn); usrDiv.appendChild(row);
+});
+var srvDiv = document.getElementById('adminListingsList'); srvDiv.innerHTML = '';
+dbServices.forEach(function(s, idx) {
+var row = document.createElement('div'); row.className = 'box-item';
+row.textContent = s.name + " (" + s.phone + ") ";
+var delBtn = document.createElement('button'); delBtn.className = 'btn-danger'; delBtn.textContent = "Устгах";
+delBtn.onclick = function() { dbServices.splice(idx, 1); saveAllLocal(); renderAdminPanel(); renderListings(); };
+row.appendChild(delBtn); srvDiv.appendChild(row);
+});
+var cmpDiv = document.getElementById('adminComplaintsList'); cmpDiv.innerHTML = '';
+dbComplaints.forEach(function(c) {
+var row = document.createElement('div'); row.className = 'box-item';
+row.textContent = c.target + " <- " + c.fromName + ": " + c.text;
+cmpDiv.appendChild(row);
+});
+}
+function adminTransferCoins() {
+var ph = document.getElementById('admTargetPhone').value.trim();
+var amt = Number(document.getElementById('admSendCoins').value);
+var usr = dbUsers.find(function(u) { return u.phone === ph; });
+if (!usr) { alert("Хэрэглэгч олдсонгүй!"); return; }
+usr.coins += amt; saveAllLocal(); renderAdminPanel();
+alert(usr.name + " руу " + amt + " койн шилжүүллээ.");
+}
+function saveAdminConnections(e) {
+e.preventDefault();
+sysSecret = {
+adminPhone: document.getElementById('setAdminPhone').value.trim(),
+tgToken: document.getElementById('setTgToken').value.trim(),
+tgChat: document.getElementById('setTgChat').value.trim(),
+fbProj: document.getElementById('setFbProj').value.trim(),
+fbKey: document.getElementById('setFbKey').value.trim()
+};
+localStorage.setItem('oirhon_v12_secret', JSON.stringify(sysSecret));
+syncToFirebase(); alert("Хадгалагдлаа!");
+}
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+    </script>
 </body>
 </html>
