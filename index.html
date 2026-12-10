@@ -106,12 +106,15 @@
                         <label>Утасны дугаар</label>
                         <input type="tel" id="authPhone" class="input-dark" placeholder="9911XXXX" required>
                     </div>
-                    <div class="form-row">
+                                        <div class="form-row">
                         <label>И-мэйл эсвэл Facebook хаяг (Давхардал шалгана)</label>
                         <input type="text" id="authSocial" class="input-dark" placeholder="bat@gmail.com эсвэл https://fb.com" required>
                     </div>
+                    <div class="form-row">
+                        <label style="color: #FFD814;">Урилгын код байгаа юу? (Байвал +50 койн бэлэглэнэ)</label>
+                        <input type="text" id="authInviteCode" class="input-dark" maxlength="6" placeholder="Жишээ: A7K9P2 (Заавал биш)" style="text-transform: uppercase;">
+                    </div>
                     <button type="submit" class="btn-amazon" style="width: 100%; padding: 12px; font-size: 15px;">Нэвтрэх / Бүртгэл үүсгэх</button>
-                </form>
 
                 <div class="social-btns">
                     <button class="btn-fb" onclick="socialQuickLogin('Facebook')">Facebook-ээр шууд орох</button>
@@ -213,12 +216,23 @@
                 </div>
             </div>
 
-            <div class="box-item">
-                <h4 style="color: #2D88FF; margin-bottom: 6px;">Найзаа уриад +50 койн аваарай! (Өдөрт 10 найз)</h4>
-                <p style="font-size: 13px; color: #B0B3B8; margin-bottom: 10px;">Өөрийн урилгын линкийг хуулж Messenger болон Instagram руу илгээнэ үү. Өнөөдөр урьсан: <b id="inviteCountText">0/10</b></p>
+                       <div class="box-item" style="border-color: #2D88FF;">
+                <h4 style="color: #2D88FF; margin-bottom: 6px;">Найзаа урих (+50 койн танд +50 койн найзад тань)</h4>
+                <p style="font-size: 13px; color: #B0B3B8; margin-bottom: 10px;">
+                    Доорх 6 оронтой урилгын кодыг хуулж Messenger, чат, мессежээр найз руугаа илгээнэ үү. Шинээр бүртгүүлэхдээ таны кодыг хиймэгц <b>хоёуланд нь +50 койн</b> орно. Өнөөдөр урьсан: <b id="inviteCountText">0/10</b>
+                </p>
+                <div style="display: flex; align-items: center; justify-content: space-between; background: #18191A; padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; border: 1px dashed #FFD814;">
+                    <div>
+                        <span style="font-size: 11px; color: #B0B3B8;">Таны урилгын код:</span><br>
+                        <b id="myInviteCodeDisplay" style="color: #FFD814; font-size: 22px; letter-spacing: 3px;">------</b>
+                    </div>
+                    <button type="button" class="btn-amazon" onclick="copyMyInviteCode()">Код хуулах (Copy)</button>
+                </div>
+
+                <h4 style="color: #E4E6EB; margin: 12px 0 8px; font-size: 14px;">Сошиал хуудсан дээрээ Share хийх (Өдөрт тус бүр 1 удаа):</h4>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                    <button class="btn-fb" onclick="inviteFriend('Messenger')">Messenger-ээр урих (+50 койн)</button>
-                    <button class="btn-gm" style="background: #E1306C;" onclick="inviteFriend('Instagram')">Instagram-аар урих (+50 койн)</button>
+                    <button type="button" class="btn-fb" onclick="shareOnFacebook()">Facebook Share (+50 койн)</button>
+                    <button type="button" class="btn-gm" style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);" onclick="shareOnInstagram()">Instagram Share (+50 койн)</button>
                 </div>
             </div>
         </div>
@@ -247,31 +261,7 @@
 Гомдол илгээх
 
 Сүүлд бүртгэгдсэн гомдлууд:
-
-АДМИН ХЯНАЛТЫН САМБАР
-Буцах
-Хэрэглэгч рүү Койн шилжүүлэх / Шагнах
-
-
-
-OK (Шилжүүлэх)
-
-Төлбөр баталгаажуулах хүсэлтүүд (Данс: 5751341520)
-
-Бүртгэлтэй бүх хэрэглэгчид (Block / Ban удирдлага)
-
-Нийтлэгдсэн бүх үйлчилгээний зарууд
-
-Хэрэглэгчдээс ирсэн гомдлууд
-
-Системийн нууц холболт (Firebase, Telegram Bot, Админ утас)
-
-Админы утасны дугаар
-Telegram Bot Token
-Telegram Chat ID
-Firebase Project ID
-Firebase Web API Key
-Холболтыг хадгалах                </div>
+                </div>
                 <button type="submit" class="btn-amazon" style="width: 100%; padding: 11px;">Гомдол илгээх</button>
             </form>
             <h4 style="margin: 20px 0 10px;">Сүүлд бүртгэгдсэн гомдлууд:</h4>
@@ -591,19 +581,51 @@ syncToFirebase();
                 alert("АНХААР: Энэ нэр эсвэл Facebook/Gmail хаяг өөр бүртгэл дээр ашиглагдсан байна! Хуурамч давхар бүртгэл үүсгэхийг хориглоно.");
                 notifyAdminTelegram("СЭРЭМЖЛҮҮЛЭГ: Давхардсан нэр/хаяг: " + name + " (" + phone + ")");
                 return;
+                       var inputCode = document.getElementById('authInviteCode').value.trim().toUpperCase();
+            var startCoins = selectedRole === 'provider' ? 30000 : 5000;
+            var bonusMsg = "";
+
+            if (inputCode) {
+                var inviter = dbUsers.find(function(u) { return u.inviteCode === inputCode; });
+                if (!inviter) {
+                    alert("Оруулсан урилгын код буруу байна! Кодоо шалгаад дахин оруулна уу (эсвэл хоосон орхино уу).");
+                    return;
+                }
+                startCoins += 50;
+                bonusMsg = "\nУрилгын код ашигласан тул нэмэлт +50 койн бэлэглэлээ!";
+                if ((inviter.invitesToday || 0) < 10) {
+                    inviter.coins += 50;
+                    inviter.invitesToday = (inviter.invitesToday || 0) + 1;
+                    notifyAdminTelegram("УРИЛГЫН ШАГНАЛ (+50/+50 койн): Урьсан " + inviter.name + " (" + inviter.phone + ") <-> Шинэ хэрэглэгч " + name + " (" + phone + ")");
+                }
             }
 
-            var startCoins = selectedRole === 'provider' ? 30000 : 5000;
+            var myNewCode = generateUniqueInviteCode();
             var newUser = {
                 id: "u_" + Date.now(), name: name, phone: phone, social: social,
-                role: selectedRole, coins: startCoins, invitesToday: 0, blocked: false
+                role: selectedRole, coins: startCoins, inviteCode: myNewCode,
+                invitesToday: 0, lastFbShare: "", lastIgShare: "", blocked: false
             };
             dbUsers.push(newUser);
             currentUser = newUser;
+
             saveAllLocal();
-            notifyAdminTelegram("ШИНЭ БҮРТГЭЛ: " + name + " (" + phone + ") - " + selectedRole);
-            alert("Амжилттай бүртгэгдлээ! Танд " + startCoins.toLocaleString() + " койн бэлэглэлээ.");
+            notifyAdminTelegram("ШИНЭ БҮРТГЭЛ: " + name + " (" + phone + ") - " + selectedRole + " [Код: " + myNewCode + "]");
+            alert("Амжилттай бүртгэгдлээ! Танд нийт " + startCoins.toLocaleString() + " койн бэлэглэлээ." + bonusMsg);
             enterMainSystem();
+        }
+
+        function generateUniqueInviteCode() {
+            var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            var code = "";
+            do {
+                code = "";
+                for (var i = 0; i < 6; i++) {
+                    code += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+            } while (dbUsers.some(function(u) { return u.inviteCode === code; }));
+            return code;
+        }
         }
 
         function socialQuickLogin(provider) {
@@ -1031,21 +1053,18 @@ if (srv) srv.isPro = true;
 saveAllLocal();
 document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
 alert("PRO эрх идэвхэжлээ!"); renderProfilePanel(); renderListings();
-}
-function showBankAccountBox() {
-var amt = Number(document.getElementById('buyCoinAmount').value);
-if (amt < 5000) { alert("Хамгийн багадаа 5,000₮-өөр койн худалдан авна!"); return; }
-document.getElementById('selectedPayAmtText').textContent = amt.toLocaleString();
-document.getElementById('transferMemoPhone').textContent = currentUser.phone;
-document.getElementById('bankTransferBox').style.display = 'block';
-}
-function copyBankAcc() {
-if (navigator.clipboard) navigator.clipboard.writeText("5751341520");
-alert("Дансны дугаар (5751341520) хуулагдлаа! Гүйлгээний утга дээр " + currentUser.phone + " гэж бичнэ үү.");
-}
-function extendNormalListing(cost) {
-if (currentUser.coins < cost) { alert("29,900 койн шаардлагатай!"); showMainView('coins'); return; }
-currentUser.coins -= cost;
+        function renderCoinsPanel() {
+            if (!currentUser.inviteCode) {
+                currentUser.inviteCode = generateUniqueInviteCode();
+                var uDb = dbUsers.find(function(u) { return u.phone === currentUser.phone; });
+                if (uDb) uDb.inviteCode = currentUser.inviteCode;
+                saveAllLocal();
+            }
+            document.getElementById('walletCoinText').textContent = Number(currentUser.coins).toLocaleString() + " Койн";
+            document.getElementById('transferMemoPhone').textContent = currentUser.phone;
+            document.getElementById('inviteCountText').textContent = (currentUser.invitesToday || 0) + "/10";
+            document.getElementById('myInviteCodeDisplay').textContent = currentUser.inviteCode;
+        }
 var uDb = dbUsers.find(function(u) { return u.phone === currentUser.phone; });
 if (uDb) uDb.coins = currentUser.coins;
 saveAllLocal();
@@ -1058,18 +1077,68 @@ var bk = dbBookings.find(function(b) { return b.id === bkId; });
 if (!bk) return;
 bk.status = "Цуцлагдсан";
 var srv = dbServices.find(function(s) { return s.id === bk.serviceId; });
-if (srv) {
-var sl = srv.schedule.find(function(x) { return x.time === bk.time; });
-if (sl) sl.busy = false;
-}
-currentUser.coins -= 1000;
-var uDb = dbUsers.find(function(u) { return u.phone === currentUser.phone; });
-if (uDb) uDb.coins = currentUser.coins;
-saveAllLocal();
-document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
-notifyAdminTelegram("ЦАГ ЦУЦЛАЛТ (-1000 койн): " + currentUser.name + " (" + currentUser.phone + ")");
-alert("Захиалга цуцлагдлаа (-1,000 койн).");
-renderProfilePanel();
+        function copyMyInviteCode() {
+            var code = currentUser.inviteCode;
+            var shareText = "Oirhon.mn сайтад миний урилгын кодоор (" + code + ") бүртгүүлээд +50 койн бэлгэнд аваарай! Сайт: " + window.location.origin + window.location.pathname;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(shareText);
+            }
+            alert("Таны урилгын код (" + code + ") болон заавар хуулагдлаа!\nОдоо Messenger, чат эсвэл мессежээр найз руугаа Paste хийж илгээнэ үү.");
+        }
+
+        function shareOnFacebook() {
+            var todayStr = new Date().toISOString().slice(0, 10);
+            var baseUrl = window.location.origin + window.location.pathname;
+            var shareUrl = encodeURIComponent(baseUrl);
+            var fbShareDialog = 'https://' + 'www.' + 'facebook.com' + '/sharer/sharer.php?u=' + shareUrl;
+            window.open(fbShareDialog, '_blank', 'width=600,height=500');
+
+            if (currentUser.lastFbShare === todayStr) {
+                alert("Facebook цонх нээгдлээ! Та өнөөдрийн Facebook Share урамшууллын +50 койноо авсан байна (Өдөрт 1 удаа).");
+                return;
+            }
+
+            currentUser.lastFbShare = todayStr;
+            currentUser.coins += 50;
+            var uDb = dbUsers.find(function(u) { return u.phone === currentUser.phone; });
+            if (uDb) {
+                uDb.coins = currentUser.coins;
+                uDb.lastFbShare = todayStr;
+            }
+            saveAllLocal();
+            document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
+            renderCoinsPanel();
+            notifyAdminTelegram("FACEBOOK SHARE (+50 койн): " + currentUser.name + " (" + currentUser.phone + ")");
+            alert("Facebook дээр хуваалцсанд баярлалаа! Танд +50 койн нэмэгдлээ.");
+        }
+
+        function shareOnInstagram() {
+            var todayStr = new Date().toISOString().slice(0, 10);
+            var baseUrl = window.location.origin + window.location.pathname;
+            var shareCaption = "Oirhon.mn - Монголын бүх үйлчилгээг нэг дороос! Миний урилгын код: " + currentUser.inviteCode + " (" + baseUrl + ")";
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(shareCaption);
+            }
+            window.open('https://' + 'www.' + 'instagram.com' + '/', '_blank', 'width=600,height=600');
+
+            if (currentUser.lastIgShare === todayStr) {
+                alert("Instagram нээгдлээ (Сайтын линк болон код тань хуулагдсан тул Post эсвэл Story дээрээ Paste хийж тавина уу). Та өнөөдрийн Instagram Share +50 койноо авсан байна.");
+                return;
+            }
+
+            currentUser.lastIgShare = todayStr;
+            currentUser.coins += 50;
+            var uDb = dbUsers.find(function(u) { return u.phone === currentUser.phone; });
+            if (uDb) {
+                uDb.coins = currentUser.coins;
+                uDb.lastIgShare = todayStr;
+            }
+            saveAllLocal();
+            document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
+            renderCoinsPanel();
+            notifyAdminTelegram("INSTAGRAM SHARE (+50 койн): " + currentUser.name + " (" + currentUser.phone + ")");
+            alert("Instagram нээгдлээ! Сайтын линк болон код хуулагдсан тул хуудас дээрээ Paste хийж нийтлээрэй. Танд +50 койн нэмэгдлээ!");
+        }
 renderListings();
 refreshMapMarkers();
 }
