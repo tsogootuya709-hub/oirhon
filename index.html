@@ -247,6 +247,7 @@
                     <div class="form-row">
 ```html
     <script>
+       <script>
         function makeCardImage(title, subtitle, color1, color2) {
             var canvas = document.createElement('canvas');
             canvas.width = 600;
@@ -281,7 +282,7 @@
             fbKey: ""
         };
 
-        let servicesList = JSON.parse(localStorage.getItem('oirhon_v5_data')) || [
+        let servicesList = JSON.parse(localStorage.getItem('oirhon_v6_data')) || new Array(
             {
                 id: "1",
                 name: "Ану Гоо Сайхны Салон",
@@ -291,10 +292,10 @@
                 rating: "4.9",
                 image: defaultSalonImg,
                 desc: "Үс засалт, будалт, маникюр, педикюр мэргэжлийн түвшинд хийнэ. Хаяг: Чингэлтэй дүүрэг, 1-р хороо.",
-                slots: ["11:00", "14:00", "16:30", "18:00"],
+                slots: new Array("11:00", "14:00", "16:30", "18:00"),
                 lat: 47.9188,
                 lng: 106.9176,
-                comments: [{ author: "Сараа", text: "Маш цэвэрхэн, үйлчилгээ сайтай газар байна.", date: "Өнөөдөр 10:15" }]
+                comments: new Array({ author: "Сараа", text: "Маш цэвэрхэн, үйлчилгээ сайтай газар байна.", date: "Өнөөдөр 10:15" })
             },
             {
                 id: "2",
@@ -305,14 +306,14 @@
                 rating: "4.8",
                 image: defaultAutoImg,
                 desc: "Компьютер оношилгоо, явах эд анги засвар, бүх төрлийн автомашин угаалга.",
-                slots: ["12:00", "15:00", "17:30"],
+                slots: new Array("12:00", "15:00", "17:30"),
                 lat: 47.9120,
                 lng: 106.9050,
-                comments: [{ author: "Болд", text: "Хурдан шуурхай, үнэ боломжийн.", date: "Өчигдөр 16:40" }]
+                comments: new Array({ author: "Болд", text: "Хурдан шуурхай, үнэ боломжийн.", date: "Өчигдөр 16:40" })
             }
-        ];
+        );
 
-        let activeUser = JSON.parse(localStorage.getItem('oirhon_v5_user')) || null;
+        let activeUser = JSON.parse(localStorage.getItem('oirhon_v6_user')) || null;
         let currentServiceId = null;
         let chosenSlot = null;
         let bgMapInstance = null;
@@ -322,18 +323,23 @@
         let markerPicker = null;
 
         (function initApp() {
+            loadSettingsUI();
+            refreshUserUI();
+            drawServices(servicesList);
+
             var s = document.createElement('script');
             s.src = 'https://' + 'unp' + 'kg.com' + '/leaflet@1.9.4/dist/leaflet.js';
             s.onload = async function() {
-                loadSettingsUI();
-                refreshUserUI();
+                initBackgroundSatelliteMap();
                 await fetchFromFirebaseREST();
                 drawServices(servicesList);
+                updateBgMapMarkers();
             };
             document.body.appendChild(s);
         })();
 
         function loadSettingsUI() {
+            if (!document.getElementById('cfgAdminPhone')) return;
             document.getElementById('cfgAdminPhone').value = sysConfig.adminPhone || "";
             document.getElementById('cfgTgToken').value = sysConfig.tgToken || "";
             document.getElementById('cfgTgChatId').value = sysConfig.tgChatId || "";
@@ -406,7 +412,7 @@
                             rating: "5.0",
                             image: defaultSalonImg,
                             desc: f.desc ? f.desc.stringValue : "",
-                            slots: ["11:00", "14:00", "16:00"],
+                            slots: new Array("11:00", "14:00", "16:00"),
                             lat: f.lat ? f.lat.doubleValue : 47.9184,
                             lng: f.lng ? f.lng.doubleValue : 106.9177,
                             comments: new Array()
@@ -416,12 +422,7 @@
             } catch (e) { console.log(e); }
         }
 
-                // Сайт ачаалмагц хиймэл дагуулын зургийг шууд асаах
-        window.addEventListener('load', function() {
-            setTimeout(initBackgroundSatelliteMap, 400);
-        });
-
-               function refreshUserUI() {
+        function refreshUserUI() {
             const badge = document.getElementById('userNameBadge');
             const btn = document.getElementById('btnAuth');
 
@@ -436,7 +437,6 @@
                 btn.textContent = "Нэвтрэх";
                 btn.onclick = () => openModal('authModal');
             }
-            initBackgroundSatelliteMap();
         }
 
         function loginUser(e) {
@@ -445,7 +445,7 @@
             const phone = document.getElementById('uPhoneInput').value.trim();
             if (name && phone) {
                 activeUser = { name, phone };
-                localStorage.setItem('oirhon_v5_user', JSON.stringify(activeUser));
+                localStorage.setItem('oirhon_v6_user', JSON.stringify(activeUser));
                 refreshUserUI();
                 closeModal('authModal');
             }
@@ -453,7 +453,7 @@
 
         function logoutUser() {
             activeUser = null;
-            localStorage.removeItem('oirhon_v5_user');
+            localStorage.removeItem('oirhon_v6_user');
             refreshUserUI();
         }
 
@@ -462,54 +462,54 @@
             document.getElementById('sectionBusiness').style.display = tab === 'business' ? 'block' : 'none';
             document.getElementById('sectionSettings').style.display = tab === 'settings' ? 'block' : 'none';
 
-            document.getElementById('tabServices').classList.toggle('active', tab === 'services');
-            document.getElementById('tabBusiness').classList.toggle('active', tab === 'business');
-            document.getElementById('tabSettings').classList.toggle('active', tab === 'settings');
-            if (tab === 'business') setTimeout(loadPickerMap, 250);
-        }
-
-              function initBackgroundSatelliteMap() {
-            if (typeof L === 'undefined') return;
-            if (!bgMapInstance) {
-                var centerPt = new Array(47.9184, 106.9177);
-                bgMapInstance = L.map('bgSatelliteMap', { zoomControl: false }).setView(centerPt, 14);
-                L.tileLayer(satUrl, { attribution: 'Хиймэл дагуулын зураг' }).addTo(bgMapInstance);
-                L.control.zoom({ position: 'bottomright' }).addTo(bgMapInstance);
-                bgMarkersLayer = L.layerGroup().addTo(bgMapInstance);
-
-                if (navigator.geolocation) {
-                    navigator.geolocation.getCurrentPosition(function(pos) {
-                        var userPt = new Array(pos.coords.latitude, pos.coords.longitude);
-                        bgMapInstance.setView(userPt, 15);
-
-                        L.circleMarker(userPt, {
-                            radius: 9,
-                            fillColor: "#2D88FF",
-                            color: "#FFFFFF",
-                            weight: 3,
-                            opacity: 1,
-                            fillOpacity: 1
-                        }).addTo(bgMapInstance).bindPopup("<b>Таны одоо байгаа байршил</b>").openPopup();
-                    });
-                }
-            }
-            setTimeout(() => {
-                bgMapInstance.invalidateSize();
-                updateBgMapMarkers();
-            }, 250);
-        }
+Use code with caution.
+document.getElementById('tabServices').classList.toggle('active', tab === 'services');
+document.getElementById('tabBusiness').classList.toggle('active', tab === 'business');
+document.getElementById('tabSettings').classList.toggle('active', tab === 'settings');
+if (tab === 'business') setTimeout(loadPickerMap, 250);
+}
+function initBackgroundSatelliteMap() {
+if (typeof L === 'undefined') return;
+if (!bgMapInstance) {
+var centerPt = new Array(47.9184, 106.9177);
+bgMapInstance = L.map('bgSatelliteMap', { zoomControl: false }).setView(centerPt, 14);
+L.tileLayer(satUrl, { attribution: 'Хиймэл дагуулын зураг' }).addTo(bgMapInstance);
+L.control.zoom({ position: 'bottomright' }).addTo(bgMapInstance);
+bgMarkersLayer = L.layerGroup().addTo(bgMapInstance);
+if (navigator.geolocation) {
+navigator.geolocation.getCurrentPosition(function(pos) {
+var userPt = new Array(pos.coords.latitude, pos.coords.longitude);
+bgMapInstance.setView(userPt, 15);
+L.circleMarker(userPt, {
+radius: 9,
+fillColor: "#2D88FF",
+color: "#FFFFFF",
+weight: 3,
+opacity: 1,
+fillOpacity: 1
+}).addTo(bgMapInstance).bindPopup("Таны одоо байгаа байршил").openPopup();
+});
+}
+}
+setTimeout(() => {
+bgMapInstance.invalidateSize();
+updateBgMapMarkers();
+}, 250);
+}
 function updateBgMapMarkers() {
 if (!bgMapInstance || !bgMarkersLayer) return;
 bgMarkersLayer.clearLayers();
 servicesList.forEach(item => {
 if (item.lat && item.lng) {
-const m = L.marker([item.lat, item.lng]).addTo(bgMarkersLayer);
+var pt = new Array(item.lat, item.lng);
+const m = L.marker(pt).addTo(bgMarkersLayer);
 m.bindPopup(<b>${item.name}</b><br>${Number(item.price).toLocaleString()}₮<br><button onclick="showDetailModal('${item.id}')" style="margin-top:5px;padding:4px 8px;background:#FFD814;border:none;border-radius:4px;font-weight:bold;cursor:pointer;">Дэлгэрэнгүй</button>);
 }
 });
 }
 function drawServices(items) {
 const grid = document.getElementById('servicesGrid');
+if (!grid) return;
 grid.innerHTML = '';
 if (items.length === 0) {
 grid.innerHTML = 'Тохирох үйлчилгээ олдсонгүй.';
@@ -585,7 +585,7 @@ const userName = activeUser ? activeUser.name : prompt("Захиалга бат�
 if (!userName) return;
 const item = servicesList.find(s => s.id === currentServiceId);
 item.slots = item.slots.filter(t => t !== chosenSlot);
-localStorage.setItem('oirhon_v5_data', JSON.stringify(servicesList));
+localStorage.setItem('oirhon_v6_data', JSON.stringify(servicesList));
 alert(Амжилттай! ${item.name} дээр ${chosenSlot} цагт ${userName} таны захиалга баталгаажлаа.);
 sendTelegramNotify(ШИНЭ ЗАХИАЛГА:\nҮйлчилгээ: ${item.name}\nЦаг: ${chosenSlot}\nЗахиалагч: ${userName});
 showDetailModal(currentServiceId);
@@ -613,7 +613,7 @@ const timeStr = ${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')};
 const item = servicesList.find(s => s.id === currentServiceId);
 if (!item.comments) item.comments = new Array();
 item.comments.push({ author, text: textVal, date: "Өнөөдөр " + timeStr });
-localStorage.setItem('oirhon_v5_data', JSON.stringify(servicesList));
+localStorage.setItem('oirhon_v6_data', JSON.stringify(servicesList));
 sendTelegramNotify(ШИНЭ СЭТГЭГДЭЛ:\nГазар: ${item.name}\nХэнээс: ${author}\nСэтгэгдэл: ${textVal});
 document.getElementById('cText').value = '';
 renderCommentList(item.comments);
@@ -622,17 +622,17 @@ drawServices(servicesList);
 function loadDetailMap(lat, lng, title) {
 if (typeof L === 'undefined') return;
 if (mapDetail) mapDetail.remove();
-mapDetail = L.map('detailMap').setView([lat, lng], 16);
+var pt = new Array(lat, lng);
+mapDetail = L.map('detailMap').setView(pt, 16);
 L.tileLayer(satUrl, { attribution: 'Хиймэл дагуулын зураг' }).addTo(mapDetail);
-L.marker([lat, lng]).addTo(mapDetail).bindPopup(<b>${title}</b>).openPopup();
+L.marker(pt).addTo(mapDetail).bindPopup(<b>${title}</b>).openPopup();
 }
 function loadPickerMap() {
 if (typeof L === 'undefined' || mapPicker) return;
-const startLat = 47.9184;
-const startLng = 106.9177;
-mapPicker = L.map('pickerMap').setView([startLat, startLng], 15);
+var startPt = new Array(47.9184, 106.9177);
+mapPicker = L.map('pickerMap').setView(startPt, 15);
 L.tileLayer(satUrl, { attribution: 'Хиймэл дагуулын зураг' }).addTo(mapPicker);
-markerPicker = L.marker([startLat, startLng], { draggable: true }).addTo(mapPicker);
+markerPicker = L.marker(startPt, { draggable: true }).addTo(mapPicker);
 mapPicker.on('click', function(e) {
 markerPicker.setLatLng(e.latlng);
 document.getElementById('inLat').value = e.latlng.lat;
@@ -657,14 +657,14 @@ name, category, price, phone, rating: "5.0", image, desc, slots, lat, lng,
 comments: new Array()
 };
 servicesList.unshift(newItem);
-localStorage.setItem('oirhon_v5_data', JSON.stringify(servicesList));
+localStorage.setItem('oirhon_v6_data', JSON.stringify(servicesList));
 saveToFirebaseREST(newItem);
 sendTelegramNotify(ШИНЭ ЗАР НЭМЭГДЛЭЭ:\nНэр: ${name}\nТөрөл: ${category}\nҮнэ: ${price}₮\nУтас: ${phone});
 alert("Таны үйлчилгээний зар амжилттай нийтлэгдлээ!");
 document.getElementById('newBizForm').reset();
 switchTab('services');
 drawServices(servicesList);
-if (activeUser) updateBgMapMarkers();
+updateBgMapMarkers();
 }
 function openModal(id) { document.getElementById(id).style.display = 'block'; }
 function closeModal(id) { document.getElementById(id).style.display = 'none'; }
