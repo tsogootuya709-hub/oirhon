@@ -462,164 +462,215 @@
             document.getElementById('sectionBusiness').style.display = tab === 'business' ? 'block' : 'none';
             document.getElementById('sectionSettings').style.display = tab === 'settings' ? 'block' : 'none';
 
+            document.getElementById('tabServices').classList.toggle('active', tab === 'services');
+            document.getElementById('tabBusiness').classList.toggle('active', tab === 'business');
+            document.getElementById('tabSettings').classList.toggle('active', tab === 'settings');
+            if (tab === 'business') setTimeout(loadPickerMap, 250);
+        }
+
+        function initBackgroundSatelliteMap() {
+            if (typeof L === 'undefined') return;
+            if (!bgMapInstance) {
+                var centerPt = new Array(47.9184, 106.9177);
+                bgMapInstance = L.map('bgSatelliteMap', { zoomControl: false }).setView(centerPt, 14);
+                L.tileLayer(satUrl, { attribution: 'Хиймэл дагуулын зураг' }).addTo(bgMapInstance);
+                L.control.zoom({ position: 'bottomright' }).addTo(bgMapInstance);
+                bgMarkersLayer = L.layerGroup().addTo(bgMapInstance);
+
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(function(pos) {
+                        var userPt = new Array(pos.coords.latitude, pos.coords.longitude);
+                        bgMapInstance.setView(userPt, 15);
+
+                        L.circleMarker(userPt, {
+                            radius: 9,
+                            fillColor: "#2D88FF",
+                            color: "#FFFFFF",
+                            weight: 3,
+                            opacity: 1,
+                            fillOpacity: 1
+                        }).addTo(bgMapInstance).bindPopup("<b>Таны одоо байгаа байршил</b>").openPopup();
+                    });
+                }
+            }
+            setTimeout(function() {
+                bgMapInstance.invalidateSize();
+                updateBgMapMarkers();
+            }, 250);
+        }
+
+        function updateBgMapMarkers() {
+            if (!bgMapInstance || !bgMarkersLayer) return;
+            bgMarkersLayer.clearLayers();
+            servicesList.forEach(function(item) {
+                if (item.lat && item.lng) {
+                    var pt = new Array(item.lat, item.lng);
+                    var m = L.marker(pt).addTo(bgMarkersLayer);
+                    var popupHtml = '<b>' + item.name + '</b><br>' + Number(item.price).toLocaleString() + '₮<br>' +
+                        '<button onclick="showDetailModal(\'' + item.id + '\')" style="margin-top:5px;padding:4px 8px;background:#FFD814;border:none;border-radius:4px;font-weight:bold;cursor:pointer;">Дэлгэрэнгүй</button>';
+                    m.bindPopup(popupHtml);
+                }
+            });
+        }
+
+        function drawServices(items) {
+            var grid = document.getElementById('servicesGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            if (items.length === 0) {
+                grid.innerHTML = '<p style="color: #B0B3B8;">Тохирох үйлчилгээ олдсонгүй.</p>';
+                return;
+            }
+
+            items.forEach(function(item) {
+                var count = item.slots ? item.slots.length : 0;
+                var slotText = count > 0 ? ('Өнөөдөр ' + count + ' сул цагтай') : 'Сул цаг дууссан';
+                var phoneText = item.phone || sysConfig.adminPhone;
+                var commentCount = item.comments ? item.comments.length : 0;
+
+                var card = document.createElement('div');
+                card.className = 'card';
+                card.onclick = function() { showDetailModal(item.id); };
+                card.innerHTML =
+                    '<div class="card-top">' +
+                        '<img src="' + item.image + '" alt="' + item.name + '" onerror="this.onerror=null;this.src=defaultSalonImg;">' +
+                        '<span class="slot-badge">' + slotText + '</span>' +
+                    '</div>' +
+                    '<div class="card-body">' +
+                        '<div>' +
+                            '<div class="card-cat">' + item.category + '</div>' +
+                            '<div class="card-title">' + item.name + ' <i class="fas fa-check-circle" style="color: #2D88FF; font-size: 14px;"></i></div>' +
+                            '<div style="font-size: 13px; color: #B0B3B8;"><i class="fas fa-phone"></i> Утас: ' + phoneText + '</div>' +
+                        '</div>' +
+                        '<div class="card-bottom">' +
+                            '<span style="font-weight: 700; font-size: 16px;">' + Number(item.price).toLocaleString() + '₮</span>' +
+                            '<span style="color: #FF9900; font-weight: 600; font-size: 14px;"><i class="fas fa-star"></i> ' + (item.rating || '5.0') + ' (' + commentCount + ')</span>' +
+                        '</div>' +
+                    '</div>';
+                grid.appendChild(card);
+            });
+        }
+
+        function applyFilters() {
+            var text = document.getElementById('searchBox').value.toLowerCase();
+            var cat = document.getElementById('catFilter').value;
+            var sort = document.getElementById('sortFilter').value;
+
+            var result = servicesList.filter(function(s) {
+                var matchText = s.name.toLowerCase().includes(text) || s.desc.toLowerCase().includes(text);
+                var matchCat = cat === 'all' || s.category === cat;
+                return matchText && matchCat;
+            });
+
+            if (sort === 'priceLow') result.sort(function(a, b) { return a.price - b.price; });
+            else if (sort === 'rating') result.sort(function(a, b) { return parseFloat(b.rating) - parseFloat(a.rating); });
+
+            drawServices(result);
+        }
+
+        function showDetailModal(id) {
+            var item = servicesList.find(function(s) { return s.id === id; });
+            if (!item) return;
+
+            currentServiceId = id;
+            chosenSlot = null;
+
+            var mImg = document.getElementById('mImg');
+            mImg.src = item.image;
+            mImg.onerror = function() { this.onerror = null; this.src = defaultSalonImg; };
+
+            document.getElementById('mCategory').textContent = item.category;
+            document.getElementById('mTitle').textContent = item.name;
+            document.getElementById('mDesc').textContent = item.desc;
+            document.getElementById('mPrice').textContent = Number(item.price).toLocaleString() + "₮";
+
+            var phoneNum = item.phone || sysConfig.adminPhone || "99112233";
+            var callBtn = document.getElementById('btnCallBiz');
+            callBtn.href = "tel:" + phoneNum;
+            callBtn.innerHTML = '<i class="fas fa-phone-alt"></i> Шууд залгах (' + phoneNum + ')';
+
+            var slotsWrap = document.getElementById('mSlots');
+            slotsWrap.innerHTML = '';
+            if (item.slots && item.slots.length > 0) {
+                item.slots.forEach(function(t) {
+                    var btn = document.createElement('button');
+                    btn.className = 'slot-item';
+                    btn.textContent = t;
+                    btn.onclick = function() {
+                        document.querySelectorAll('.slot-item').forEach(function(b) { b.classList.remove('active'); });
+                        btn.classList.add('active');
+                        chosenSlot = t;
+                    };
+                    slotsWrap.appendChild(btn);
+                });
+            } else {
+                slotsWrap.innerHTML = '<span style="color: #B0B3B8;">Өнөөдөр сул цаг үлдээгүй байна.</span>';
+            }
+
+            var gMaps = 'https://' + 'www.' + 'google.com' + '/maps/dir/?api=1&destination=' + item.lat + ',' + item.lng;
+            document.getElementById('btnMapDir').href = gMaps;
+
+            renderCommentList(item.comments || new Array());
+            openModal('detailModal');
+            setTimeout(function() { loadDetailMap(item.lat, item.lng, item.name); }, 250);
+        }
+
+        function bookSelectedSlot() {
+            if (!chosenSlot) {
+                alert("Та эхлээд дээрх сул цагуудаас нэгийг сонгоно уу!");
+                return;
+            }
+            var userName = activeUser ? activeUser.name : prompt("Захиалга баталгаажуулахын тулд нэрээ бичнэ үү:");
+            if (!userName) return;
+
+            var item = servicesList.find(function(s) { return s.id === currentServiceId; });
+            item.slots = item.slots.filter(function(t) { return t !== chosenSlot; });
+            localStorage.setItem('oirhon_v6_data', JSON.stringify(servicesList));
+
+            alert("Амжилттай! " + item.name + " дээр " + chosenSlot + " цагт " + userName + " таны захиалга баталгаажлаа.");
+            sendTelegramNotify("ШИНЭ ЗАХИАЛГА:\nҮйлчилгээ: " + item.name + "\nЦаг: " + chosenSlot + "\nЗахиалагч: " + userName);
+
+            showDetailModal(currentServiceId);
+            drawServices(servicesList);
+        }
+
+        function renderCommentList(list) {
+            var container = document.getElementById('mCommentsList');
+            container.innerHTML = '';
+            if (list.length === 0) {
+                container.innerHTML = '<p style="color: #B0B3B8; font-size: 14px;">Одоогоор сэтгэгдэл алга. Та хамгийн эхний сэтгэгдлийг бичээрэй!</p>';
+                return;
+            }
+            list.forEach(function(c) {
+                container.innerHTML +=
+                    '<div class="comment-box">' +
+                        '<div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;">' +
+                            '<span style="font-weight: 700; color: #2D88FF;">' + c.author + '</span>' +
 Use code with caution.
-document.getElementById('tabServices').classList.toggle('active', tab === 'services');
-document.getElementById('tabBusiness').classList.toggle('active', tab === 'business');
-document.getElementById('tabSettings').classList.toggle('active', tab === 'settings');
-if (tab === 'business') setTimeout(loadPickerMap, 250);
-}
-function initBackgroundSatelliteMap() {
-if (typeof L === 'undefined') return;
-if (!bgMapInstance) {
-var centerPt = new Array(47.9184, 106.9177);
-bgMapInstance = L.map('bgSatelliteMap', { zoomControl: false }).setView(centerPt, 14);
-L.tileLayer(satUrl, { attribution: 'Хиймэл дагуулын зураг' }).addTo(bgMapInstance);
-L.control.zoom({ position: 'bottomright' }).addTo(bgMapInstance);
-bgMarkersLayer = L.layerGroup().addTo(bgMapInstance);
-if (navigator.geolocation) {
-navigator.geolocation.getCurrentPosition(function(pos) {
-var userPt = new Array(pos.coords.latitude, pos.coords.longitude);
-bgMapInstance.setView(userPt, 15);
-L.circleMarker(userPt, {
-radius: 9,
-fillColor: "#2D88FF",
-color: "#FFFFFF",
-weight: 3,
-opacity: 1,
-fillOpacity: 1
-}).addTo(bgMapInstance).bindPopup("Таны одоо байгаа байршил").openPopup();
-});
-}
-}
-setTimeout(() => {
-bgMapInstance.invalidateSize();
-updateBgMapMarkers();
-}, 250);
-}
-function updateBgMapMarkers() {
-if (!bgMapInstance || !bgMarkersLayer) return;
-bgMarkersLayer.clearLayers();
-servicesList.forEach(item => {
-if (item.lat && item.lng) {
-var pt = new Array(item.lat, item.lng);
-const m = L.marker(pt).addTo(bgMarkersLayer);
-m.bindPopup(<b>${item.name}</b><br>${Number(item.price).toLocaleString()}₮<br><button onclick="showDetailModal('${item.id}')" style="margin-top:5px;padding:4px 8px;background:#FFD814;border:none;border-radius:4px;font-weight:bold;cursor:pointer;">Дэлгэрэнгүй</button>);
-}
-});
-}
-function drawServices(items) {
-const grid = document.getElementById('servicesGrid');
-if (!grid) return;
-grid.innerHTML = '';
-if (items.length === 0) {
-grid.innerHTML = 'Тохирох үйлчилгээ олдсонгүй.';
-return;
-}
-items.forEach(item => {
-const count = item.slots ? item.slots.length : 0;
-const card = document.createElement('div');
-card.className = 'card';
-card.onclick = () => showDetailModal(item.id);
-card.innerHTML = <div class="card-top"> <img src="${item.image}" alt="${item.name}" onerror="this.onerror=null;this.src=defaultSalonImg;"> <span class="slot-badge">${count > 0 ?Өнөөдөр ${count} сул цагтай: 'Сул цаг дууссан'}</span> </div> <div class="card-body"> <div> <div class="card-cat">${item.category}</div> <div class="card-title">${item.name} <i class="fas fa-check-circle" style="color: #2D88FF; font-size: 14px;"></i></div> <div style="font-size: 13px; color: #B0B3B8;"><i class="fas fa-phone"></i> Утас: ${item.phone || sysConfig.adminPhone}</div> </div> <div class="card-bottom"> <span style="font-weight: 700; font-size: 16px;">${Number(item.price).toLocaleString()}₮</span> <span style="color: #FF9900; font-weight: 600; font-size: 14px;"> <i class="fas fa-star"></i> ${item.rating || '5.0'} (${item.comments ? item.comments.length : 0}) </span> </div> </div>;
-grid.appendChild(card);
-});
-}
-function applyFilters() {
-const text = document.getElementById('searchBox').value.toLowerCase();
-const cat = document.getElementById('catFilter').value;
-const sort = document.getElementById('sortFilter').value;
-let result = servicesList.filter(s => {
-const matchText = s.name.toLowerCase().includes(text) || s.desc.toLowerCase().includes(text);
-const matchCat = cat === 'all' || s.category === cat;
-return matchText && matchCat;
-});
-if (sort === 'priceLow') result.sort((a, b) => a.price - b.price);
-else if (sort === 'rating') result.sort((a, b) => parseFloat(b.rating) - parseFloat(a.rating));
-drawServices(result);
-}
-function showDetailModal(id) {
-const item = servicesList.find(s => s.id === id);
-if (!item) return;
-currentServiceId = id;
-chosenSlot = null;
-const mImg = document.getElementById('mImg');
-mImg.src = item.image;
-mImg.onerror = function() { this.onerror=null; this.src=defaultSalonImg; };
-document.getElementById('mCategory').textContent = item.category;
-document.getElementById('mTitle').textContent = item.name;
-document.getElementById('mDesc').textContent = item.desc;
-document.getElementById('mPrice').textContent = Number(item.price).toLocaleString() + "₮";
-const phoneNum = item.phone || sysConfig.adminPhone || "99112233";
-const callBtn = document.getElementById('btnCallBiz');
-callBtn.href = "tel:" + phoneNum;
-callBtn.innerHTML = <i class="fas fa-phone-alt"></i> Шууд залгах (${phoneNum});
-const slotsWrap = document.getElementById('mSlots');
-slotsWrap.innerHTML = '';
-if (item.slots && item.slots.length > 0) {
-item.slots.forEach(t => {
-const btn = document.createElement('button');
-btn.className = 'slot-item';
-btn.textContent = t;
-btn.onclick = () => {
-document.querySelectorAll('.slot-item').forEach(b => b.classList.remove('active'));
-btn.classList.add('active');
-chosenSlot = t;
-};
-slotsWrap.appendChild(btn);
-});
-} else {
-slotsWrap.innerHTML = 'Өнөөдөр сул цаг үлдээгүй байна.';
-}
-const gMaps = 'https://' + 'www.' + 'google.com' + /maps/dir/?api=1&destination=${item.lat},${item.lng};
-document.getElementById('btnMapDir').href = gMaps;
-renderCommentList(item.comments || new Array());
-openModal('detailModal');
-setTimeout(() => loadDetailMap(item.lat, item.lng, item.name), 250);
-}
-function bookSelectedSlot() {
-if (!chosenSlot) {
-alert("Та эхлээд дээрх сул цагуудаас нэгийг сонгоно уу!");
-return;
-}
-const userName = activeUser ? activeUser.name : prompt("Захиалга баталгаажуулахын тулд нэрээ бичнэ үү:");
-if (!userName) return;
-const item = servicesList.find(s => s.id === currentServiceId);
-item.slots = item.slots.filter(t => t !== chosenSlot);
-localStorage.setItem('oirhon_v6_data', JSON.stringify(servicesList));
-alert(Амжилттай! ${item.name} дээр ${chosenSlot} цагт ${userName} таны захиалга баталгаажлаа.);
-sendTelegramNotify(ШИНЭ ЗАХИАЛГА:\nҮйлчилгээ: ${item.name}\nЦаг: ${chosenSlot}\nЗахиалагч: ${userName});
-showDetailModal(currentServiceId);
-drawServices(servicesList);
-}
-function renderCommentList(list) {
-const container = document.getElementById('mCommentsList');
-container.innerHTML = '';
-if (list.length === 0) {
-container.innerHTML = 'Одоогоор сэтгэгдэл алга. Та хамгийн эхний сэтгэгдлийг бичээрэй!';
-return;
-}
-list.forEach(c => {
-container.innerHTML += <div class="comment-box"> <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;"> <span style="font-weight: 700; color: #2D88FF;">${c.author}</span> <span style="color: #B0B3B8;">${c.date}</span> </div> <div style="font-size: 14px;">${c.text}</div> </div>;
+'' + c.date + '' +
+'' +
+'' + c.text + '' +
+'';
 });
 }
 function submitComment(e) {
 e.preventDefault();
-const authorVal = document.getElementById('cAuthor').value.trim();
-const textVal = document.getElementById('cText').value.trim();
+var authorVal = document.getElementById('cAuthor').value.trim();
+var textVal = document.getElementById('cText').value.trim();
 if (!textVal) return;
-const author = authorVal || (activeUser ? activeUser.name : "Зочин");
-const now = new Date();
-const timeStr = ${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')};
-const item = servicesList.find(s => s.id === currentServiceId);
+var author = authorVal || (activeUser ? activeUser.name : "Зочин");
+var now = new Date();
+var timeStr = now.getHours() + ":" + String(now.getMinutes()).padStart(2, '0');
+var item = servicesList.find(function(s) { return s.id === currentServiceId; });
 if (!item.comments) item.comments = new Array();
-item.comments.push({ author, text: textVal, date: "Өнөөдөр " + timeStr });
+item.comments.push({ author: author, text: textVal, date: "Өнөөдөр " + timeStr });
 localStorage.setItem('oirhon_v6_data', JSON.stringify(servicesList));
-sendTelegramNotify(ШИНЭ СЭТГЭГДЭЛ:\nГазар: ${item.name}\nХэнээс: ${author}\nСэтгэгдэл: ${textVal});
+sendTelegramNotify("ШИНЭ СЭТГЭГДЭЛ:\nГазар: " + item.name + "\nХэнээс: " + author + "\nСэтгэгдэл: " + textVal);
 document.getElementById('cText').value = '';
 renderCommentList(item.comments);
 drawServices(servicesList);
-}
-function loadDetailMap(lat, lng, title) {
+}function loadDetailMap(lat, lng, title) {
 if (typeof L === 'undefined') return;
 if (mapDetail) mapDetail.remove();
 var pt = new Array(lat, lng);
