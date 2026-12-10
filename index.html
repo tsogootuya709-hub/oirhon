@@ -703,13 +703,12 @@
             } while (dbUsers.some(function(u) { return u.inviteCode === code; }));
             return code;
         }
-
-        function handleRegisterSubmit(e) {
+                    function handleRegisterSubmit(e) {
             e.preventDefault();
             var name = document.getElementById('regName').value.trim();
             var phone = document.getElementById('regPhone').value.trim();
             var gmail = document.getElementById('regGmail').value.trim().toLowerCase();
-                        var password = document.getElementById('regPassword').value.trim();
+            var password = document.getElementById('regPassword').value.trim();
             var inviteCode = document.getElementById('regInviteCode').value.trim().toUpperCase();
 
             if (!isValidStrongPassword(password)) {
@@ -717,9 +716,22 @@
                 return;
             }
 
-            var dup = dbUsers.find(function(u) { return u.phone === phone || u.gmail === gmail || u.name.toLowerCase() === name.toLowerCase(); });
-            if (dup) {
-                alert("Энэ нэр, утасны дугаар эсвэл Gmail хаяг аль хэдийн бүртгэгдсэн байна!");
+            // Давхар хаяг шалгах (Бүх хэрэглэгчийн дундаас утас, Gmail, нэр давхардсан эсэхийг шалгана)
+            var dupPhone = dbUsers.find(function(u) { return u.phone === phone; });
+            if (dupPhone) {
+                alert("АНХААР: Энэ утасны дугаар (" + phone + ") дээр аль хэдийн бүртгэл үүссэн байна! Давхар хаяг нээхийг хориглоно.");
+                return;
+            }
+
+            var dupGmail = dbUsers.find(function(u) { return u.gmail === gmail; });
+            if (dupGmail) {
+                alert("АНХААР: Энэ Gmail хаяг (" + gmail + ") дээр аль хэдийн бүртгэл үүссэн байна! Давхар хаяг нээхийг хориглоно.");
+                return;
+            }
+
+            var dupName = dbUsers.find(function(u) { return u.name.toLowerCase() === name.toLowerCase(); });
+            if (dupName) {
+                alert("АНХААР: Энэ нэр (" + name + ") өөр бүртгэл дээр ашиглагдаж байна! Өөр нэр оруулна уу.");
                 return;
             }
 
@@ -727,7 +739,7 @@
             if (inviteCode) {
                 var inviter = dbUsers.find(function(u) { return u.inviteCode === inviteCode; });
                 if (!inviter) {
-                    alert("Оруулсан урилгын код буруу байна!");
+                    alert("Оруулсан урилгын код буруу байна! Кодоо шалгаад дахин оруулна уу (эсвэл хоосон орхино уу).");
                     return;
                 }
                 bonusCoins = 50;
@@ -739,11 +751,22 @@
 
             var myCode = generateUniqueInviteCode();
             var newUser = {
-                id: "u_" + Date.now(), name: name, phone: phone, gmail: gmail, password: password,
-                role: selectedAuthRole, coins: bonusCoins, inviteCode: myCode,
-                invitesToday: 0, lastFbShare: "", lastIgShare: "", blocked: false,
-                customerBonusGiven: false, providerSetupDone: false
+                id: "u_" + Date.now(),
+                name: name,
+                phone: phone,
+                gmail: gmail,
+                password: password,
+                role: selectedAuthRole,
+                coins: bonusCoins,
+                inviteCode: myCode,
+                invitesToday: 0,
+                lastFbShare: "",
+                lastIgShare: "",
+                blocked: false,
+                customerBonusGiven: false,
+                providerSetupDone: false
             };
+
             dbUsers.push(newUser);
             saveAllLocal();
             notifyAdminTelegram("ШИНЭ БҮРТГЭЛ (" + selectedAuthRole + "): " + name + " (" + phone + ")");
@@ -751,23 +774,39 @@
             document.getElementById('registerForm').reset();
             setAuthMode('login');
             document.getElementById('loginIdentifier').value = phone;
-            alert("Бүртгэл амжилттай! Одоо " + (selectedAuthRole === 'customer' ? "Үйлчилгээ авагч — Нэвтрэх" : "Үйлчилгээний газар — Нэвтрэх") + " хэсгээр нэвтэрч орно уу.");
+            document.getElementById('loginPassword').value = password;
+            alert("Бүртгэл амжилттай! Одоо Нэвтрэх товчийг дараад өөрийн нууц үгээр орно уу.");
         }
 
         function handleLoginSubmit(e) {
             e.preventDefault();
             var ident = document.getElementById('loginIdentifier').value.trim();
-                       var pw = document.getElementById('loginPassword').value.trim();
+            var pw = document.getElementById('loginPassword').value.trim();
 
             var usr = dbUsers.find(function(u) {
-                return u.role === selectedAuthRole && (u.phone === ident || u.name.toLowerCase() === ident.toLowerCase());
+                return u.phone === ident || u.name.toLowerCase() === ident.toLowerCase() || (u.gmail && u.gmail === ident.toLowerCase());
             });
+
             if (!usr) {
-                alert("Бүртгэл олдсонгүй! Та зөв төрөл (Үйлчилгээ авагч / Үйлчилгээний газар) сонгосон эсэхээ шалгана уу.");
+                alert("Бүртгэл олдсонгүй! Та эхлээд Бүртгүүлэх хэсгээр бүртгэл үүсгэнэ үү.");
                 return;
             }
-            if (usr.blocked) { alert("Таны бүртгэл зөрчлийн улмаас блоклогдсон байна!"); return; }
-            if (usr.password !== pw) { alert("Нууц үг буруу байна!"); return; }
+
+            if (usr.role !== selectedAuthRole) {
+                var roleName = usr.role === 'customer' ? "Үйлчилгээ авагч" : "Үйлчилгээний газар";
+                alert("Таны бүртгэл '" + roleName + "' төрлөөр бүртгэгдсэн байна! Дээд талын '" + roleName + "' товчийг сонгоод нэвтэрнэ үү.");
+                return;
+            }
+
+            if (usr.blocked) {
+                alert("Таны бүртгэл зөрчлийн улмаас блоклогдсон байна!");
+                return;
+            }
+
+            if (String(usr.password) !== String(pw)) {
+                alert("Нууц үг буруу байна! Та нууц үгээ шалгаад дахин оруулна уу.");
+                return;
+            }
 
             if (usr.role === 'customer' && !usr.customerBonusGiven) {
                 usr.coins += 5000;
@@ -778,14 +817,12 @@
             currentUser = usr;
             saveAllLocal();
             routeAfterLogin();
-        }
-
+      }
         function openForgotPassword() {
             var gmail = prompt("Бүртгэлтэй Gmail хаягаа оруулна уу:");
             if (!gmail) return;
             var usr = dbUsers.find(function(u) { return u.gmail === gmail.trim().toLowerCase() && u.role === selectedAuthRole; });
             if (!usr) { alert("Энэ Gmail хаягтай бүртгэл олдсонгүй!"); return; }
-
             var newPw = generateStrongPassword();
             usr.password = newPw;
             saveAllLocal();
