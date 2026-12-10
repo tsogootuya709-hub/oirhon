@@ -43,35 +43,95 @@ button.btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(37,99,235
 .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(15,23,42,.7);backdrop-filter:blur(4px);justify-content:center;align-items:center;z-index:9999;padding:12px}
 .mbox{background:#fff;padding:22px;border-radius:18px;width:100%;max-width:430px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 40px rgba(0,0,0,.25)}
 .sync-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:4px}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);color:#fff;padding:26px 20px;border-radius:20px;text-align:center;margin-bottom:16px;box-shadow:0 10px 25px rgba(15,23,42,.2)}
+.hero h1{margin:0 0 8px;font-size:23px;font-weight:800}
+.hero p{margin:0 auto 14px;font-size:13.5px;color:#cbd5e1;max-width:540px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:16px}
+.info-box{background:#fff;padding:16px;border-radius:14px;border:1px solid var(--brd);box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.info-box h4{margin:0 0 6px;font-size:15px;color:#1e3a8a}
+.info-box ul{margin:0;padding-left:18px;font-size:12.5px;color:#475569;line-height:1.6}
+.soc-btn{width:100%;padding:13px;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0;transition:.2s}
+.soc-fb{background:#1877f2;color:#fff;box-shadow:0 4px 12px rgba(24,119,242,.3)}
+.soc-gm{background:#fff;color:#1e293b;border:1.5px solid #cbd5e1;box-shadow:0 4px 12px rgba(0,0,0,.06)}
 </style>
 </head>
 <body>
 <div class="nav">
-<div class="brand">📍 Oirhon.mn <span class="sync-dot" title="Cloud Connected"></span></div>
-<div class="nav-btns">
+<div class="brand" style="cursor:pointer" onclick="goHome()">📍 Oirhon.mn <span class="sync-dot" title="Cloud Connected"></span></div>
+<div class="nav-btns" id="navMenu">
+<button onclick="tab('h')">🏠 Нүүр</button>
 <button onclick="tab('c')">🔍 Үйлчлүүлэх</button>
 <button onclick="tab('b')">💼 Бизнес</button>
 <button onclick="tab('k')">🪙 Койн (<span id="nc">50</span>)</button>
-<button id="lbtn" style="background:#2563eb;border:none" onclick="om('lm')">🔵 Нэвтрэх</button>
+<button id="lbtn" style="background:#2563eb;border:none" onclick="tab('h')">🔵 Нэвтрэх</button>
 <button id="pbtn" style="display:none;background:#059669;border:none" onclick="tab('p')">👤 <span id="un"></span></button>
 <button style="background:#334155;font-size:11px" onclick="adm()">🛡️ Админ (<span id="pb">0</span>)</button>
 </div>
 </div>
 
-<div class="modal" id="lm"><div class="mbox" style="text-align:center">
-<h3 style="margin-top:0">👋 Oirhon.mn Нэвтрэх</h3>
-<p style="font-size:13px;color:var(--mut)">Хэрэглэгчийн төрөл, нэр болон утасны дугаараа оруулна уу (таны койн хадгалагдана):</p>
-<select id="rl"><option value="c">🙋‍♂️ Үйлчлүүлэгч</option><option value="b">💼 Бизнес эрхлэгч</option></select>
+<div id="tab-h" class="sec act">
+<div class="hero">
+<h1>📍 Oirhon.mn — Ойрхон Үйлчилгээний Нэгдсэн Платформ</h1>
+<p>Таны яг одоо байгаа байршилд хамгийн ойр байрлах <b>гоо сайхан, авто угаалга, үсчин, засвар үйлчилгээг</b> хиймэл дагуулын газрын зураг дээрээс хайж олох, сул цагийг урьдчилан захиалах, шууд зам заалгах зориулалттай цахим зуучлалын систем.</p>
+</div>
+
+<div class="info-grid">
+<div class="info-box">
+<h4>🙋‍♂️ Үйлчлүүлэгч хэрхэн ашиглах вэ?</h4>
+<ul>
+<li>Шинээр нэвтрэхэд <b>+50 Койн ҮНЭГҮЙ</b> бэлэглэнэ (1 захиалга үнэгүй хийх эрх).</li>
+<li>Өөрт хамгийн ойр газрыг зайн хэмжээтэй нь харж, сул цагийг захиална.</li>
+<li>Захиалмагц тухайн газрын <b>утасны дугаар, хаяг нээгдэж</b>, газрын зураг дээр явах замыг зурж өгнө.</li>
+</ul>
+</div>
+<div class="info-box">
+<h4>💼 Бизнес эрхлэгч хэрхэн ашиглах вэ?</h4>
+<ul>
+<li>Бизнесээ бүртгүүлээд <b>7 хоног ҮНЭГҮЙ</b> байршуулах эрх авна.</li>
+<li>Үйлчилгээ, үнэ тариф, 3+ зураг болон сул цагаа оруулж ойр орчмын хэрэглэгчдээс захиалга авна.</li>
+<li>Найз урьж цуглуулсан Койноороо сарын PRO эрхээ хөнгөлүүлэх боломжтой.</li>
+</ul>
+</div>
+</div>
+
+<div class="card" style="max-width:460px;margin:0 auto">
+<h3 style="margin:0 0 4px;text-align:center">👋 Сайт руу нэвтрэх</h3>
+<p style="font-size:13px;color:var(--mut);text-align:center;margin:0 0 12px">Хэрэглэгчийн төрлөө сонгоод Facebook эсвэл Gmail-ээр шууд нэвтэрнэ үү:</p>
+
+<label style="font-size:12px;font-weight:700;color:#334155">1. Та хэн болж нэвтрэх вэ?</label>
+<select id="rl">
+<option value="c">🙋‍♂️ Үйлчлүүлэгч (Үйлчилгээ хайх, цаг захиалах)</option>
+<option value="b">💼 Бизнес эрхлэгч (Үйлчилгээгээ байршуулах)</option>
+</select>
+
+<div id="socChoice" style="margin-top:10px">
+<button class="soc-btn soc-fb" onclick="chooseProv('Facebook')">🔵 Facebook-ээр шууд нэвтрэх</button>
+<button class="soc-btn soc-gm" onclick="chooseProv('Gmail')">🔴 Gmail-ээр шууд нэвтрэх</button>
+</div>
+
+<div id="loginFormBox" style="display:none;background:#f8fafc;padding:14px;border-radius:14px;border:1.5px solid #93c5fd;margin-top:10px">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+<b id="provTitle" style="color:#1d4ed8;font-size:14px">🔵 Facebook-ээр нэвтрэх</b>
+<button onclick="resetLoginBox()" style="background:none;border:none;color:var(--mut);font-size:12px;cursor:pointer">← Буцах</button>
+</div>
+<p style="font-size:12px;color:#475569;margin:0 0 8px">Эргэж нэвтрэхэд таны койн болон захиалгыг танихын тулд <b>Нэр</b> болон <b>Утасны дугаараа</b> оруулна уу:</p>
 <input id="loginName" placeholder="Таны нэр (жнь: Болд)" style="font-size:15px">
 <input id="loginPhone" type="tel" placeholder="Утасны дугаар (жнь: 88112233)" style="font-size:15px">
-<button class="btn" style="font-size:15px" onclick="fbLogin()">🔵 Нэвтрэх / Бүртгүүлэх</button>
-<button onclick="cm('lm')" style="background:none;border:none;color:var(--mut);margin-top:10px;cursor:pointer;font-weight:600">Хаах</button>
-</div></div>
+<button class="btn" id="doLoginBtn" style="font-size:15px;margin-top:8px" onclick="fbLogin()">✅ Нэвтрэн орох</button>
+</div>
+
+<div style="text-align:center;margin-top:12px;border-top:1px solid var(--brd);padding-top:10px">
+<button onclick="tab('c')" style="background:none;border:none;color:#2563eb;font-size:13px;font-weight:700;cursor:pointer">👀 Нэвтрэхгүйгээр үйлчилгээнүүд харах →</button>
+</div>
+</div>
+</div>
 
 <div class="modal" id="bm"><div class="mbox">
 <h3 style="margin-top:0">🏢 Бизнесийн бүртгэл (7 хоног үнэгүй)</h3>
-<input id="bn" placeholder="Бизнесийн нэр"><input id="bp" placeholder="Утасны дугаар">
-<input id="bd" placeholder="Дүүрэг, байршил (жнь: Чингэлтэй дүүрэг)"><input id="bs" placeholder="Үйлчилгээ ба Үнэ (жнь: Маникюр - 35,000₮)">
+<input id="bn" placeholder="Бизнесийн нэр">
+<input id="bp" placeholder="Утасны дугаар">
+<input id="bd" placeholder="Дүүрэг, байршил (жнь: Чингэлтэй дүүрэг)">
+<input id="bs" placeholder="Үйлчилгээ ба Үнэ (жнь: Маникюр - 35,000₮)">
 <input id="bsl" placeholder="Сул цагууд (жнь: 11:00, 14:30, 17:00)">
 <input id="ba" placeholder="Дэлгэрэнгүй хаяг">
 <p style="font-size:12px;margin:8px 0 4px"><b>🛰️ Хиймэл дагуулын зураг дээр барилгаа дарж сонгоно уу:</b></p>
@@ -82,7 +142,7 @@ button.btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(37,99,235
 <button class="btn" id="saveBizBtn" style="background:linear-gradient(135deg,#16a34a,#15803d)" onclick="saveBiz()">✅ Бүртгэл баталгаажуулах</button>
 <button onclick="cm('bm')" style="background:none;border:none;color:var(--mut);width:100%;margin-top:6px;cursor:pointer;font-weight:600">Хаах</button>
 </div></div>
-<div id="tab-c" class="sec act"><div class="card">
+<div id="tab-c" class="sec"><div class="card">
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
 <h3 style="margin:0;font-size:17px">🛰️ Ойрхон үйлчилгээ (1 захиалга = 50 Койн)</h3>
 <button onclick="locateMe()" style="background:#2563eb;color:#fff;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer">🔵 Миний байршил</button>
@@ -173,7 +233,7 @@ const ADMIN_PIN="12867119";
 const BT="9295614275:AAHXKX8pZQDaGxyVrp4NLbMi5l4MmWDxHT8",CI="6868238631";
 
 let u=JSON.parse(localStorage.getItem('u'))||null;
-let c=50,isPro=false;
+let c=50,isPro=false,selProv='Facebook';
 let usersDb={},biz=new Array(),pays=new Array(),blk=new Array(),bks=new Array();
 let phs=new Array(),selCat='',myLat=47.9212,myLng=106.9055,plat=47.9212,plng=106.9055,pmk=null,cmapObj=null,pmapObj=null,mlayer=null,userMarker=null,routeLayer=null;
 
@@ -222,7 +282,7 @@ const giftTo=params.get('to');
 if(giftAmt>0&&giftId&&!localStorage.getItem('claimed_'+giftId)){
 localStorage.setItem('claimed_'+giftId,'true');
 setTimeout(async()=>{
-if(!u)return alert(`🎁 Танд +${giftAmt} Койн бэлэг ирсэн байна! Нэвтэрч ороод авна уу.`);
+if(!u)return alert(`🎁 Танд +${giftAmt} Койн бэлэг ирсэн байна! Нүүр хуудаснаас нэвтэрч ороод авна уу.`);
 await syncAll();
 c+=giftAmt;
 usersDb[u.id].c=c;
@@ -230,6 +290,23 @@ await fbPut(`oirhon/users/${u.id}`,usersDb[u.id]);
 ui();
 alert(`🎉 Баяр хүргэе ${giftTo||u.n}! Админаас танд +${giftAmt} Койн бэлэглэж дансанд тань орлоо!`);
 },1200);
+}
+
+function chooseProv(p){
+selProv=p;
+document.getElementById('socChoice').style.display='none';
+document.getElementById('loginFormBox').style.display='block';
+document.getElementById('provTitle').innerText=(p==='Facebook'?'🔵 Facebook-ээр нэвтрэх':'🔴 Gmail-ээр нэвтрэх');
+document.getElementById('loginName').focus();
+}
+
+function resetLoginBox(){
+document.getElementById('socChoice').style.display='block';
+document.getElementById('loginFormBox').style.display='none';
+}
+
+function goHome(){
+if(u){tab(u.r==='b'?'b':'c');}else{tab('h');}
 }
 
 function calcDist(lat1,lon1,lat2,lon2){
@@ -244,7 +321,6 @@ document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('act'));
 btn.classList.add('act');
 ren();
 }
-
 function initMaps(){
 if(typeof L==='undefined'){locStatus.innerText="⚠️ Газрын зургийн сан ачааллаж чадсангүй.";return;}
 const satUrl=['https://mt1.','google.','com/vt/lyrs=y&x={x}&y={y}&z={z}'].join('');
@@ -316,22 +392,26 @@ function clearRoute(){if(routeLayer&&cmapObj)cmapObj.removeLayer(routeLayer);rou
 function sendTg(txt){const u=['https://api.telegram.','org/bot',BT,'/sendMessage?chat_id=',CI,'&text=',encodeURIComponent(txt)].join('');fetch(u).catch(()=>{});}
 function om(id){document.getElementById(id).style.display='flex'}
 function cm(id){document.getElementById(id).style.display='none'}
-function tab(t){if(t!=='c'&&t!=='a'&&!u)return om('lm');document.querySelectorAll('.sec').forEach(x=>x.classList.remove('act'));document.getElementById('tab-'+t).classList.add('act');setTimeout(()=>{if(cmapObj)cmapObj.invalidateSize();if(pmapObj)pmapObj.invalidateSize();},300);}
+function tab(t){if(t!=='h'&&t!=='c'&&t!=='a'&&!u){alert("👋 Та эхлээд Нүүр хуудаснаас нэвтэрнэ үү!");return tab('h');}document.querySelectorAll('.sec').forEach(x=>x.classList.remove('act'));document.getElementById('tab-'+t).classList.add('act');setTimeout(()=>{if(cmapObj)cmapObj.invalidateSize();if(pmapObj)pmapObj.invalidateSize();},300);}
 
 async function fbLogin(){
 let n=document.getElementById('loginName').value.trim();
 let ph=document.getElementById('loginPhone').value.trim().replace(/\s+/g,'');
 if(!n||!ph)return alert("Та нэр болон утасны дугаараа оруулна уу!");
+doLoginBtn.innerText="⏳ Нэвтэрч байна...";
 let uid="U_"+ph;
 await syncAll();
 if(usersDb[uid]){
 u=usersDb[uid];
+u.n=n;
+u.prov=selProv;
 u.r=document.getElementById('rl').value;
 c=u.c!==undefined?u.c:50;
 isPro=!!u.pro;
 }else{
-u={id:uid,n:n,p:ph,r:document.getElementById('rl').value,c:50,pro:false};
+u={id:uid,n:n,p:ph,prov:selProv,r:document.getElementById('rl').value,c:50,pro:false};
 c=50;isPro=false;
+sendTg(`🆕 ШИНЭ ХЭРЭГЛЭГЧ (${selProv}): ${n} (${ph})`);
 let pref=localStorage.getItem('pending_ref');
 if(pref&&pref!==uid&&usersDb[pref]&&!localStorage.getItem('ref_done')){
 localStorage.setItem('ref_done','true');
@@ -343,8 +423,10 @@ sendTg(`🤝 НАЙЗ УРЬСАН (+50 Койн): ${usersDb[pref].n} хэрэг
 usersDb[uid]=u;
 await fbPut(`oirhon/users/${uid}`,u);
 localStorage.setItem('u',JSON.stringify(u));
-cm('lm');ui();ren();
+doLoginBtn.innerText="✅ Нэвтрэн орох";
+ui();ren();
 if(u.r==='b'){tab('b');om('bm');setTimeout(()=>{if(pmapObj)pmapObj.invalidateSize()},300);}
+else{tab('c');}
 }
 
 function prevPh(){
@@ -380,7 +462,6 @@ cm('bm');ren();
 sendTg(`🏢 ШИНЭ БИЗНЕС: ${bn.value} (${bp.value}) бүртгэгдлээ!`);
 alert("🎉 Таны бизнес 7 хоногийн үнэгүй эрхтэйгээр бүх хүмүүст харагдахаар нийтлэгдлээ!");
 }
-
 async function addSlot(id){
 let ns=prompt("Нэмэх сул цагаа бичнэ үү (жнь: 19:30):");
 if(!ns||!ns.trim())return;
@@ -398,7 +479,7 @@ ren();
 }
 
 async function book(id,sl){
-if(!u)return om('lm');
+if(!u){alert("👋 Захиалга өгөхийн тулд эхлээд нэвтэрнэ үү!");return tab('h');}
 await syncAll();
 if(c<50)return alert("❌ Койн хүрэлцэхгүй байна (1 захиалга = 50 Койн).");
 let b=biz.find(x=>x.id===id);
@@ -495,14 +576,14 @@ sendTg(`🪙 КОЙН: ${cn.value} (${cp.value}) - ${a} Койн`);ui();alert("�
 }
 
 function copyInvite(){
-if(!u)return om('lm');
+if(!u){alert("👋 Та эхлээд нэвтэрнэ үү!");return tab('h');}
 let link=window.location.origin+window.location.pathname+'?ref='+u.id;
 navigator.clipboard.writeText(link);
 alert("📋 Таны хувийн урилгын линк хуулагдлаа:\n"+link+"\n\nНайзууд руугаа явуулаарай (+50 Койн / 1 найз)!");
 }
 
 function shareSoc(p){
-if(!u)return om('lm');
+if(!u){alert("👋 Та эхлээд нэвтэрнэ үү!");return tab('h');}
 let link=window.location.origin+window.location.pathname+'?ref='+u.id;
 navigator.clipboard.writeText("Oirhon.mn дээр нэгдээрэй: "+link);
 if(p==='fb'){window.open(['https://www.facebook.','com/sharer/sharer.php?u=',encodeURIComponent(link)].join(''),'_blank');}
@@ -533,7 +614,8 @@ let foundKey=Object.keys(usersDb).find(k=>usersDb[k].p===target||usersDb[k].n.to
 if(foundKey){
 usersDb[foundKey].c=(usersDb[foundKey].c||50)+amt;
 await fbPut(`oirhon/users/${foundKey}`,usersDb[foundKey]);
-if(u&&u.id===foundKey)c=usersDb[foundKey].c;
+if(u&&u.id
+===foundKey)c=usersDb[foundKey].c;
 ui();renderAdmin();
 sendTg(`🎁 АДМИН БЭЛЭГ: "${usersDb[foundKey].n}" (${usersDb[foundKey].p})-д +${amt} Койн шууд нэмлээ!`);
 alert(`🎉 "${usersDb[foundKey].n}" (${usersDb[foundKey].p}) хэрэглэгчийн дансанд +${amt} Койн шууд нэмэгдлээ!`);
@@ -552,7 +634,7 @@ apay.innerHTML=pays.length?pays.map(p=>`<div class="biz">${p.n} (${p.p}) - <b>${
 aads.innerHTML=biz.map(b=>`<div class="biz">${b.n} (${b.p}) <button onclick="blkBiz('${b.p}')" style="background:#dc2626;color:#fff;border:none;padding:5px 12px;border-radius:8px;cursor:pointer;font-weight:700">🚫 Блок</button></div>`).join('');
 let uList=Object.values(usersDb);
 ucount.innerText=uList.length;
-ausers.innerHTML=uList.length?uList.map(x=>`<div style="padding:6px;border-bottom:1px solid #e2e8f0;font-size:13px">👤 <b>${x.n}</b> (${x.p}) — 🪙 <b>${x.c}</b></div>`).join(''):'Хэрэглэгч алга.';
+ausers.innerHTML=uList.length?uList.map(x=>`<div style="padding:6px;border-bottom:1px solid #e2e8f0;font-size:13px">👤 <b>${x.n}</b> (${x.p}) [${x.prov||'Web'}] — 🪙 <b>${x.c}</b></div>`).join(''):'Хэрэглэгч алга.';
 }
 
 async function app(id){
@@ -587,10 +669,11 @@ disc1.innerText=usable;
 fmnt.innerText=(29900-usable).toLocaleString();
 pb.innerText=pays.length;
 if(isPro)proBadge.innerText="🌟 PRO ЭРХ ИДЭВХТЭЙ (30 хоног)";
-if(u){lbtn.style.display='none';pbtn.style.display='inline-block';un.innerText=u.n;rlinkText.innerText=window.location.origin+window.location.pathname+'?ref='+u.id;pinfo.innerHTML=`<b>👤 Нэр:</b> ${u.n} | <b>📞 Утас:</b> ${u.p||''} | <b>🪙 Койн:</b> ${c}`;}
+if(u){lbtn.style.display='none';pbtn.style.display='inline-block';un.innerText=u.n;rlinkText.innerText=window.location.origin+window.location.pathname+'?ref='+u.id;pinfo.innerHTML=`<b>👤 Нэр:</b> ${u.n}<br><b>📞 Утас:</b> ${u.p||''}<br><b>🔐 Нэвтэрсэн суваг:</b> ${u.prov||'Web'}<br><b>🪙 Койн:</b> ${c}`;}
 }
 
 syncAll();
+if(u){tab(u.r==='b'?'b':'c');}
 setInterval(syncAll,8000);
 const lJs=document.createElement('script');
 lJs.src=['https://unpkg.','com/leaflet@1.9.4/dist/leaflet.js'].join('');
