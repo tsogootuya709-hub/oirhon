@@ -81,6 +81,19 @@
                 .pw-wrap { position: relative; display: flex; align-items: center; }
         .pw-wrap .input-dark { padding-right: 40px; }
         .pw-eye { position: absolute; right: 10px; background: none; border: none; color: #B0B3B8; cursor: pointer; font-size: 16px; }
+                .photo-slots { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+        .photo-slot-box { width: 95px; height: 95px; border: 2px dashed #4E4F50; border-radius: 12px; background: #18191A; display: flex; justify-content: center; align-items: center; position: relative; cursor: pointer; overflow: hidden; transition: 0.2s; }
+        .photo-slot-box:hover { border-color: #FFD814; }
+        .photo-slot-box .plus-sign { font-size: 32px; color: #B0B3B8; font-weight: bold; }
+        .photo-slot-box img { width: 100%; height: 100%; object-fit: cover; }
+        .photo-del-btn { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; background: rgba(220, 38, 38, 0.92); color: #fff; border: none; font-size: 12px; font-weight: bold; cursor: pointer; display: flex; justify-content: center; align-items: center; }
+        
+        .week-days-row { display: flex; justify-content: space-between; gap: 6px; margin: 12px 0; max-width: 380px; }
+        .day-circle { width: 42px; height: 42px; border-radius: 50%; background: #7C83FD; color: #FFFFFF; border: 2px solid transparent; font-weight: bold; font-size: 15px; cursor: pointer; display: flex; justify-content: center; align-items: center; transition: 0.2s; }
+        .day-circle.selected { border-color: #FFD814; transform: scale(1.1); box-shadow: 0 0 10px rgba(255, 216, 20, 0.5); }
+        .day-circle.saved-open { background: #31A24C; }
+        .day-circle.saved-rest { background: #dc2626; }
+        .day-editor-box { background: #242526; border: 1px solid #3E4042; border-radius: 12px; padding: 14px; margin-top: 10px; }
     </style>
 </head>
 <body>
@@ -219,24 +232,35 @@
                 <input type="hidden" id="setupLng" value="106.9177">
             </div>
 
-            <div class="form-row">
-                <label style="color: #FFD814;">Үйл ажиллагааны газрын 3-аас доошгүй зураг оруулна уу (Одоо: <span id="setupImgCount">0</span>/3+):</label>
-                <input type="file" id="setupPhotosInput" class="input-dark" accept="image/*" multiple onchange="handleSetupPhotos(event)">
-                <div id="setupPhotoPreview" class="gallery-grid"></div>
+                      <div class="form-row">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <label style="color: #FFD814; margin: 0;">Үйл ажиллагааны газрын зураг (Дор хаяж 3 зураг оруулна уу):</label>
+                    <button type="button" class="nav-btn" style="padding: 4px 10px; font-size: 12px;" onclick="addExtraPhotoSlot()">+ Зураг нэмэх</button>
+                </div>
+                <input type="file" id="singleSlotFileInput" accept="image/*" style="display: none;" onchange="handleSingleSlotFile(event)">
+                <div id="photoSlotsContainer" class="photo-slots"></div>
             </div>
 
-            <div class="box-item" style="border-color: #2D88FF;">
-                <label style="color: #2D88FF; font-weight: bold; display: block; margin-bottom: 8px;">Ажиллах цагийн хуваарь (Календарь дээрээс сонгох эсвэл гараар нэмэх):</label>
-                <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
-                    <input type="date" id="calDateInput" class="input-dark" style="flex: 1; min-width: 130px;">
-                    <input type="time" id="calTimeInput" class="input-dark" style="flex: 1; min-width: 110px;">
-                    <button type="button" class="btn-success" onclick="addCalendarSlot('setup')">Календариас нэмэх</button>
+            <div class="box-item" style="border-color: #7C83FD;">
+                <label style="color: #7C83FD; font-weight: bold; display: block; margin-bottom: 4px;">Ажиллах цагийн хуваарь (Гаригийн үсэг дээр дарж тохируулна уу):</label>
+                <div class="week-days-row" id="setupWeekDaysRow"></div>
+                <div id="dayEditorPanel" class="day-editor-box" style="display: none;">
+                    <h4 id="editingDayTitle" style="color: #FFD814; margin-bottom: 10px;">Даваа (M)</h4>
+                    <div id="openCloseInputsArea">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                            <span style="width: 60px; font-weight: bold; color: #4ade80;">Open:</span>
+                            <input type="time" id="dayOpenTime" class="input-dark" value="09:00" style="max-width: 150px;">
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+                            <span style="width: 60px; font-weight: bold; color: #f87171;">Close:</span>
+                            <input type="time" id="dayCloseTime" class="input-dark" value="18:00" style="max-width: 150px;">
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button type="button" class="btn-danger" id="btnToggleRestDay" onclick="toggleDayRestMode()">Амрана</button>
+                        <button type="button" class="btn-success" style="flex: 1;" onclick="saveCurrentDaySchedule()">Save (Хадгалах)</button>
+                    </div>
                 </div>
-                <div style="display: flex; gap: 8px; margin-bottom: 10px;">
-                    <input type="text" id="manualSlotInput" class="input-dark" placeholder="Гараар бичих (Жишээ: Маргааш 14:30 эсвэл 10:00)">
-                    <button type="button" class="nav-btn" onclick="addManualSlot('setup')">Гараар нэмэх</button>
-                </div>
-                <div id="setupSlotsList" class="slots-wrap"></div>
             </div>
 
             <div class="form-row">
@@ -852,13 +876,30 @@
             enterMainSystem();
         }
 
+                var WEEK_DAYS_META = new Array(
+            { key: 'mon', letter: 'M', name: 'Даваа' },
+            { key: 'tue', letter: 'T', name: 'Мягмар' },
+            { key: 'wed', letter: 'W', name: 'Лхагва' },
+            { key: 'thu', letter: 'T', name: 'Пүрэв' },
+            { key: 'fri', letter: 'F', name: 'Баасан' },
+            { key: 'sat', letter: 'S', name: 'Бямба' },
+            { key: 'sun', letter: 'S', name: 'Ням' }
+        );
+        var setupPhotoSlotsData = new Array(null, null, null);
+        var activePhotoSlotIdx = 0;
+        var setupWeekSchedule = {};
+        var editingDayIndex = 0;
+        var editingDayIsRest = false;
+
         function openProviderSetupPage() {
             document.getElementById('providerSetupPage').style.display = 'block';
             document.getElementById('setupName').value = currentUser.name;
             document.getElementById('setupPhone').value = currentUser.phone;
-            setupTempPhotos = new Array();
-            setupTempSlots = new Array("10:00", "12:00", "14:00", "16:00", "18:00");
-            renderSetupSlots();
+            setupPhotoSlotsData = new Array(null, null, null);
+            setupWeekSchedule = {};
+            renderPhotoSlots();
+            renderSetupWeekDays();
+            openDayEditor(0);
 
             setTimeout(function() {
                 if (typeof L === 'undefined') return;
@@ -875,60 +916,130 @@
             }, 250);
         }
 
-        function handleSetupPhotos(e) {
-            var files = e.target.files;
-            if (!files) return;
-            Array.from(files).forEach(function(file) {
-                var reader = new FileReader();
-                reader.onload = function(ev) {
-                    setupTempPhotos.push(ev.target.result);
-                    document.getElementById('setupImgCount').textContent = setupTempPhotos.length;
-                    var prev = document.getElementById('setupPhotoPreview');
-                    var img = document.createElement('img');
-                    img.src = ev.target.result;
-                    prev.appendChild(img);
-                };
-                reader.readAsDataURL(file);
+        function renderPhotoSlots() {
+            var box = document.getElementById('photoSlotsContainer');
+            box.innerHTML = '';
+            setupPhotoSlotsData.forEach(function(imgSrc, idx) {
+                var slot = document.createElement('div');
+                slot.className = 'photo-slot-box';
+                if (imgSrc) {
+                    var im = document.createElement('img');
+                    im.src = imgSrc;
+                    slot.appendChild(im);
+                    var delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.className = 'photo-del-btn';
+                    delBtn.textContent = '✕';
+                    delBtn.onclick = function(ev) {
+                        ev.stopPropagation();
+                        setupPhotoSlotsData[idx] = null;
+                        renderPhotoSlots();
+                    };
+                    slot.appendChild(delBtn);
+                } else {
+                    var plus = document.createElement('span');
+                    plus.className = 'plus-sign';
+                    plus.textContent = '+';
+                    slot.appendChild(plus);
+                    slot.onclick = function() {
+                        activePhotoSlotIdx = idx;
+                        document.getElementById('singleSlotFileInput').click();
+                    };
+                }
+                box.appendChild(slot);
             });
         }
 
-        function addCalendarSlot(mode) {
-            var d = document.getElementById('calDateInput').value;
-            var t = document.getElementById('calTimeInput').value;
-            if (!t) { alert("Цаг, минутаа сонгоно уу!"); return; }
-            var label = d ? (d + " " + t) : t;
-            if (setupTempSlots.indexOf(label) === -1) setupTempSlots.push(label);
-            renderSetupSlots();
+        function addExtraPhotoSlot() {
+            setupPhotoSlotsData.push(null);
+            renderPhotoSlots();
         }
 
-        function addManualSlot(mode) {
-            var val = document.getElementById('manualSlotInput').value.trim();
-            if (!val) return;
-            if (setupTempSlots.indexOf(val) === -1) setupTempSlots.push(val);
-            document.getElementById('manualSlotInput').value = '';
-            renderSetupSlots();
+        function handleSingleSlotFile(e) {
+            var file = e.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function(ev) {
+                setupPhotoSlotsData[activePhotoSlotIdx] = ev.target.result;
+                renderPhotoSlots();
+                e.target.value = '';
+            };
+            reader.readAsDataURL(file);
         }
 
-        function renderSetupSlots() {
-            var box = document.getElementById('setupSlotsList');
-            box.innerHTML = '';
-            setupTempSlots.forEach(function(s, idx) {
+        function renderSetupWeekDays() {
+            var row = document.getElementById('setupWeekDaysRow');
+            row.innerHTML = '';
+            WEEK_DAYS_META.forEach(function(d, idx) {
                 var btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = 'slot-free';
-                btn.textContent = s + " ✕";
-                btn.onclick = function() { setupTempSlots.splice(idx, 1); renderSetupSlots(); };
-                box.appendChild(btn);
+                var saved = setupWeekSchedule[d.key];
+                btn.className = 'day-circle' + (idx === editingDayIndex ? ' selected' : '') + (saved ? (saved.rest ? ' saved-rest' : ' saved-open') : '');
+                btn.textContent = d.letter;
+                btn.title = d.name;
+                btn.onclick = function() { openDayEditor(idx); };
+                row.appendChild(btn);
             });
+        }
+
+        function openDayEditor(idx) {
+            editingDayIndex = idx;
+            var d = WEEK_DAYS_META[idx];
+            var saved = setupWeekSchedule[d.key];
+            document.getElementById('dayEditorPanel').style.display = 'block';
+            document.getElementById('editingDayTitle').textContent = d.name + " (" + d.letter + ") — Цагийн тохиргоо";
+            editingDayIsRest = saved ? saved.rest : false;
+            document.getElementById('dayOpenTime').value = (saved && saved.open) ? saved.open : "09:00";
+            document.getElementById('dayCloseTime').value = (saved && saved.close) ? saved.close : "18:00";
+            updateRestUI();
+            renderSetupWeekDays();
+        }
+
+        function toggleDayRestMode() {
+            editingDayIsRest = !editingDayIsRest;
+            updateRestUI();
+        }
+
+        function updateRestUI() {
+            document.getElementById('openCloseInputsArea').style.display = editingDayIsRest ? 'none' : 'block';
+            var btn = document.getElementById('btnToggleRestDay');
+            btn.textContent = editingDayIsRest ? "Амрана (Идэвхтэй) — Ажиллах болгох" : "Амрана";
+        }
+
+        function saveCurrentDaySchedule() {
+            var d = WEEK_DAYS_META[editingDayIndex];
+            if (editingDayIsRest) {
+                setupWeekSchedule[d.key] = { rest: true, open: '', close: '' };
+            } else {
+                var op = document.getElementById('dayOpenTime').value;
+                var cl = document.getElementById('dayCloseTime').value;
+                if (!op || !cl) { alert("Open болон Close цагаа сонгоно уу!"); return; }
+                setupWeekSchedule[d.key] = { rest: false, open: op, close: cl };
+            }
+            renderSetupWeekDays();
+            alert(d.name + " гаригийн хуваарь хадгалагдлаа!");
+        }
+
+        function buildSlotsFromWeekSchedule(weekSched) {
+            var slots = new Array();
+            WEEK_DAYS_META.forEach(function(d) {
+                var info = weekSched[d.key];
+                if (info && !info.rest) {
+                    slots.push({ time: d.name + " (" + info.open + " - " + info.close + ")", busy: false });
+                }
+            });
+            if (slots.length === 0) slots.push({ time: "10:00 - 18:00", busy: false });
+            return slots;
         }
 
         function completeProviderSetup() {
-            if (setupTempPhotos.length < 3) {
-                alert("Үйл ажиллагааны газрын 3-аас доошгүй зураг оруулах шаардлагатай! (Одоо " + setupTempPhotos.length + " зураг байна)");
+            var validPhotos = setupPhotoSlotsData.filter(function(x) { return x !== null; });
+            if (validPhotos.length < 3) {
+                alert("Дор хаяж 3 ширхэг зураг оруулах шаардлагатай! (Одоо " + validPhotos.length + " зураг байна)");
                 return;
             }
-            if (setupTempSlots.length === 0) {
-                alert("Ажиллах цагийн хуваарь дор хаяж 1 цаг оруулна уу!");
+            if (Object.keys(setupWeekSchedule).length === 0) {
+                alert("Долоо хоногийн гаригийн үсэг дээр дарж Open / Close эсвэл Амрана тохиргоог хадгална уу!");
                 return;
             }
 
@@ -937,7 +1048,7 @@
 
             currentUser.coins += 30000;
             if (currentUser.coins < cost) {
-                alert("PRO эрх (50,000 койн) авахад таны койн хүрэлцэхгүй тул Энгийн эрх (29,900 койн)-ээр байршууллаа. Танд 30,000 койн орж 29,900 койн хасагдлаа.");
+                alert("PRO эрх (50,000 койн) авахад таны койн хүрэлцэхгүй тул Энгийн эрх (29,900 койн)-ээр байршууллаа.");
                 plan = 'normal';
                 cost = 29900;
             }
@@ -947,7 +1058,7 @@
             var uDb = dbUsers.find(function(u) { return u.phone === currentUser.phone; });
             if (uDb) { uDb.coins = currentUser.coins; uDb.providerSetupDone = true; }
 
-            var sched = setupTempSlots.map(function(t) { return { time: t, busy: false }; });
+            var sched = buildSlotsFromWeekSchedule(setupWeekSchedule);
             dbServices.unshift({
                 id: "srv_" + Date.now(),
                 ownerPhone: currentUser.phone,
@@ -955,7 +1066,8 @@
                 category: document.getElementById('setupCategory').value,
                 price: Number(document.getElementById('setupPrice').value),
                 phone: document.getElementById('setupPhone').value.trim(),
-                images: setupTempPhotos,
+                images: validPhotos,
+                weekSchedule: setupWeekSchedule,
                 isPro: plan === 'pro',
                 expiresAt: Date.now() + FOURTEEN_DAYS_MS,
                 expiredNotified: false,
@@ -969,6 +1081,8 @@
             saveAllLocal();
             document.getElementById('providerSetupPage').style.display = 'none';
             alert("Бүртгэл үүсэж 30,000 койн орлоо! Таны зар 14 хоногийн хугацаатай амжилттай нийтлэгдлээ.");
+            enterMainSystem();
+        }
             enterMainSystem();
         }
         function checkExpiredServices() {
