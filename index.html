@@ -421,7 +421,7 @@
             setTimeout(initBackgroundSatelliteMap, 400);
         });
 
-        function refreshUserUI() {
+               function refreshUserUI() {
             const badge = document.getElementById('userNameBadge');
             const btn = document.getElementById('btnAuth');
 
@@ -437,39 +437,6 @@
                 btn.onclick = () => openModal('authModal');
             }
             initBackgroundSatelliteMap();
-        }
-
-        function initBackgroundSatelliteMap() {
-            if (typeof L === 'undefined') return;
-            if (!bgMapInstance) {
-                bgMapInstance = L.map('bgSatelliteMap', { zoomControl: false }).setView([47.9184, 106.9177], 14);
-                L.tileLayer(satUrl, { attribution: 'Хиймэл дагуулын зураг' }).addTo(bgMapInstance);
-                L.control.zoom({ position: 'bottomright' }).addTo(bgMapInstance);
-                bgMarkersLayer = L.layerGroup().addTo(bgMapInstance);
-
-                // Хэрэглэгчийн өөрийн яг одоо байгаа байршлыг (GPS) олж харуулах
-                if (navigator.geolocation) {
-                    navigator.geolocation.getCurrentPosition(function(pos) {
-                        var uLat = pos.coords.latitude;
-                        var uLng = pos.coords.longitude;
-                        bgMapInstance.setView([uLat, uLng], 15);
-
-                        // Хэрэглэгчийн байршлыг тод цэнхэр тойргоор тэмдэглэх
-                        L.circleMarker([uLat, uLng], {
-                            radius: 9,
-                            fillColor: "#2D88FF",
-                            color: "#FFFFFF",
-                            weight: 3,
-                            opacity: 1,
-                            fillOpacity: 1
-                        }).addTo(bgMapInstance).bindPopup("<b>Таны одоо байгаа байршил</b>").openPopup();
-                    });
-                }
-            }
-            setTimeout(() => {
-                bgMapInstance.invalidateSize();
-                updateBgMapMarkers();
-            }, 250);
         }
 
         function loginUser(e) {
@@ -492,15 +459,15 @@
 
         function switchTab(tab) {
             document.getElementById('sectionServices').style.display = tab === 'services' ? 'block' : 'none';
-document.getElementById('sectionBusiness').style.display = tab === 'business' ? 'block' : 'none';
-document.getElementById('sectionSettings').style.display = tab === 'settings' ? 'block' : 'none';
-document.getElementById('tabServices').classList.toggle('active', tab === 'services');
-document.getElementById('tabBusiness').classList.toggle('active', tab === 'business');
-document.getElementById('tabSettings').classList.toggle('active', tab === 'settings');
-if (tab === 'business') setTimeout(loadPickerMap, 250);
-}
- {
-if (typeof L === 'undefined') return;
+            document.getElementById('sectionBusiness').style.display = tab === 'business' ? 'block' : 'none';
+            document.getElementById('sectionSettings').style.display = tab === 'settings' ? 'block' : 'none';
+
+            document.getElementById('tabServices').classList.toggle('active', tab === 'services');
+            document.getElementById('tabBusiness').classList.toggle('active', tab === 'business');
+            document.getElementById('tabSettings').classList.toggle('active', tab === 'settings');
+            if (tab === 'business') setTimeout(loadPickerMap, 250);
+        }
+
         function initBackgroundSatelliteMap() {
             if (typeof L === 'undefined') return;
             if (!bgMapInstance) {
@@ -508,6 +475,23 @@ if (typeof L === 'undefined') return;
                 L.tileLayer(satUrl, { attribution: 'Хиймэл дагуулын зураг' }).addTo(bgMapInstance);
                 L.control.zoom({ position: 'bottomright' }).addTo(bgMapInstance);
                 bgMarkersLayer = L.layerGroup().addTo(bgMapInstance);
+
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(function(pos) {
+                        var uLat = pos.coords.latitude;
+                        var uLng = pos.coords.longitude;
+                        bgMapInstance.setView([uLat, uLng], 15);
+
+                        L.circleMarker([uLat, uLng], {
+                            radius: 9,
+                            fillColor: "#2D88FF",
+                            color: "#FFFFFF",
+                            weight: 3,
+                            opacity: 1,
+                            fillOpacity: 1
+                        }).addTo(bgMapInstance).bindPopup("<b>Таны одоо байгаа байршил</b>").openPopup();
+                    });
+                }
             }
             setTimeout(() => {
                 bgMapInstance.invalidateSize();
