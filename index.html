@@ -728,7 +728,7 @@ if (mapDetail) mapDetail.remove();
 var pt = new Array(lat, lng);
 mapDetail = L.map('detailMap').setView(pt, 16);
 L.tileLayer(satUrl, { attribution: 'Хиймэл дагуулын зураг' }).addTo(mapDetail);
-L.marker(pt).addTo(mapDetail).bindPopup(<b>${title}</b>).openPopup();
+L.marker(pt).addTo(mapDetail).bindPopup(title).openPopup();
 }
 function loadPickerMap() {
 if (typeof L === 'undefined' || mapPicker) return;
