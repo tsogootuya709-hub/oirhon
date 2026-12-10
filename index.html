@@ -428,8 +428,7 @@
 
             if (activeUser) {
                 badge.style.display = 'inline-block';
-                badge.innerHTML = `<i class="fas fa-user-circle"></i> ${activeUser.name}`;
-                btn.textContent = "Гарах";
+                badge.textContent = activeUser.name;
                 btn.onclick = logoutUser;
                 if (document.getElementById('cAuthor')) document.getElementById('cAuthor').value = activeUser.name;
             } else {
@@ -508,7 +507,7 @@
                     var m = L.marker(pt).addTo(bgMarkersLayer);
                     var popupHtml = '<b>' + item.name + '</b><br>' + Number(item.price).toLocaleString() + '₮<br>' +
                         '<button onclick="showDetailModal(\'' + item.id + '\')" style="margin-top:5px;padding:4px 8px;background:#FFD814;border:none;border-radius:4px;font-weight:bold;cursor:pointer;">Дэлгэрэнгүй</button>';
-                    m.bindPopup(popupHtml);
+                   m.bindPopup(item.name + " - " + item.price + "₮");
                 }
             });
         }
@@ -588,8 +587,7 @@
             var phoneNum = item.phone || sysConfig.adminPhone || "99112233";
             var callBtn = document.getElementById('btnCallBiz');
             callBtn.href = "tel:" + phoneNum;
-            callBtn.innerHTML = '<i class="fas fa-phone-alt"></i> Шууд залгах (' + phoneNum + ')';
-
+           callBtn.textContent = "Шууд залгах (" + phoneNum + ")";
             var slotsWrap = document.getElementById('mSlots');
             slotsWrap.innerHTML = '';
             if (item.slots && item.slots.length > 0) {
