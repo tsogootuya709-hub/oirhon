@@ -4,13 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Oirhon.mn - Үйлчилгээний Нэгдсэн Платформ</title>
-    <link rel="stylesheet" href="https://unpkg.com" />
+        <link rel="stylesheet" href="https://unpkg.com" />
     <link href="https://googleapis.com" rel="stylesheet">
     <link rel="stylesheet" href="https://cloudflare.com">
+
     <style>
         :root {
-            --bg-main: #18191A;
+            --bg-dark: #18191A;
             --bg-card: #242526;
+            --bg-glass: rgba(36, 37, 38, 0.92);
             --bg-input: #3A3B3C;
             --text-white: #E4E6EB;
             --text-gray: #B0B3B8;
@@ -26,13 +28,26 @@
             box-sizing: border-box;
             font-family: 'Inter', sans-serif;
         }
-        body {
-            background-color: var(--bg-main);
+        body, html {
+            min-height: 100%;
+            background-color: var(--bg-dark);
             color: var(--text-white);
-            line-height: 1.5;
+            overflow-x: hidden;
         }
+        /* Дэлгэц дүүрэн хиймэл дагуулын зураг (Зөвхөн нэвтэрсний дараа харагдана) */
+        #bgSatelliteMap {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+        }
+        /* Дээд цэс */
         header {
-            background-color: var(--bg-card);
+            background-color: rgba(24, 25, 26, 0.96);
+            backdrop-filter: blur(8px);
             border-bottom: 1px solid var(--border);
             position: sticky;
             top: 0;
@@ -92,13 +107,29 @@
         .btn-amazon:hover {
             background: #F7CA00;
         }
+        /* Нэвтэрсэн үед арын зураг дээр дарах боломж олгох */
+        .app-layer {
+            position: relative;
+            z-index: 10;
+        }
+        body.logged-in-mode .app-layer {
+            pointer-events: none;
+        }
+        body.logged-in-mode header,
+        body.logged-in-mode .filter-bar,
+        body.logged-in-mode .card,
+        body.logged-in-mode #sectionBusiness,
+        body.logged-in-mode .modal {
+            pointer-events: auto;
+        }
         .container {
             max-width: 1200px;
             margin: 20px auto;
             padding: 0 15px;
         }
         .filter-bar {
-            background-color: var(--bg-card);
+            background-color: var(--bg-glass);
+            backdrop-filter: blur(8px);
             padding: 15px;
             border-radius: 12px;
             border: 1px solid var(--border);
@@ -106,6 +137,7 @@
             flex-wrap: wrap;
             gap: 12px;
             margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
         }
         .input-dark {
             background-color: var(--bg-input);
@@ -123,9 +155,11 @@
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 20px;
+            padding-bottom: 50px;
         }
         .card {
-            background-color: var(--bg-card);
+            background-color: var(--bg-glass);
+            backdrop-filter: blur(8px);
             border: 1px solid var(--border);
             border-radius: 12px;
             overflow: hidden;
@@ -133,16 +167,16 @@
             transition: 0.2s;
             display: flex;
             flex-direction: column;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
         }
         .card:hover {
             transform: translateY(-4px);
             border-color: var(--amazon-orange);
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
         }
         .card-top {
             position: relative;
             height: 185px;
-            background: #111;
+            background: #2c2f33;
         }
         .card-top img {
             width: 100%;
@@ -242,7 +276,7 @@
             z-index: 1;
         }
         .comment-box {
-            background: var(--bg-main);
+            background: var(--bg-dark);
             padding: 12px;
             border-radius: 10px;
             border: 1px solid var(--border);
@@ -261,88 +295,93 @@
     </style>
 </head>
 <body>
-    <!-- Дээд цэс (Navbar) -->
-    <header>
-        <div class="nav-wrap">
-            <a href="#" class="logo" onclick="switchTab('services')">
-                <i class="fas fa-location-dot"></i> Oirhon.mn
-            </a>
-            <div class="nav-menu">
-                <button class="nav-btn active" id="tabServices" onclick="switchTab('services')">Үйлчилгээ</button>
-                <button class="nav-btn" id="tabBusiness" onclick="switchTab('business')">Үйлчилгээний газар</button>
-                <span id="userNameBadge" style="color: var(--fb-blue); font-weight: 700; display: none; font-size: 14px;"></span>
-                <button class="btn-amazon" id="btnAuth" onclick="openModal('authModal')">Нэвтрэх</button>
+    <!-- НЭВТЭРСНИЙ ДАРАА ТОМООР ГАРАХ ХИЙМЭЛ ДАГУУЛЫН ГАЗРЫН ЗУРАГ -->
+    <div id="bgSatelliteMap"></div>
+
+    <div class="app-layer">
+        <!-- Дээд цэс -->
+        <header>
+            <div class="nav-wrap">
+                <a href="#" class="logo" onclick="switchTab('services')">
+                    <i class="fas fa-location-dot"></i> Oirhon.mn
+                </a>
+                <div class="nav-menu">
+                    <button class="nav-btn active" id="tabServices" onclick="switchTab('services')">Үйлчилгээ</button>
+                    <button class="nav-btn" id="tabBusiness" onclick="switchTab('business')">Үйлчилгээний газар</button>
+                    <span id="userNameBadge" style="color: var(--fb-blue); font-weight: 700; display: none; font-size: 14px;"></span>
+                    <button class="btn-amazon" id="btnAuth" onclick="openModal('authModal')">Нэвтрэх</button>
+                </div>
             </div>
-        </div>
-    </header>
+        </header>
 
-    <!-- 1. ҮЙЛЧИЛГЭЭНИЙ ЖАГСААЛТ (Unegui.mn + Amazon карт хэлбэр) -->
-    <div class="container" id="sectionServices">
-        <div class="filter-bar">
-            <input type="text" id="searchBox" class="input-dark" style="flex: 1; min-width: 220px;" placeholder="Үйлчилгээний нэр, хаяг, төрлөөр хайх..." onkeyup="applyFilters()">
-            <select id="catFilter" class="input-dark" onchange="applyFilters()">
-                <option value="all">Бүх төрөл</option>
-                <option value="Гоо сайхан & Үсчин">Гоо сайхан & Үсчин</option>
-                <option value="Авто засвар & Угаалга">Авто засвар & Угаалга</option>
-                <option value="Эрүүл мэнд & Эмнэлэг">Эрүүл мэнд & Эмнэлэг</option>
-                <option value="Сургалт & Боловсрол">Сургалт & Боловсрол</option>
-                <option value="Бусад үйлчилгээ">Бусад үйлчилгээ</option>
-            </select>
-            <select id="sortFilter" class="input-dark" onchange="applyFilters()">
-                <option value="newest">Шинэ нь эхэндээ</option>
-                <option value="rating">Өндөр үнэлгээтэй</option>
-                <option value="priceLow">Хямд нь эхэндээ</option>
-            </select>
-        </div>
+        <!-- 1. ҮЙЛЧИЛГЭЭНИЙ ЖАГСААЛТ (Нүүр хуудас) -->
+        <div class="container" id="sectionServices">
+            <div class="filter-bar">
+                <input type="text" id="searchBox" class="input-dark" style="flex: 1; min-width: 220px;" placeholder="Үйлчилгээний нэр, хаяг, төрлөөр хайх..." onkeyup="applyFilters()">
+                <select id="catFilter" class="input-dark" onchange="applyFilters()">
+                    <option value="all">Бүх төрөл</option>
+                    <option value="Гоо сайхан & Үсчин">Гоо сайхан & Үсчин</option>
+                    <option value="Авто засвар & Угаалга">Авто засвар & Угаалга</option>
+                    <option value="Эрүүл мэнд & Эмнэлэг">Эрүүл мэнд & Эмнэлэг</option>
+                    <option value="Сургалт & Боловсрол">Сургалт & Боловсрол</option>
+                    <option value="Бусад үйлчилгээ">Бусад үйлчилгээ</option>
+                </select>
+                <select id="sortFilter" class="input-dark" onchange="applyFilters()">
+                    <option value="newest">Шинэ нь эхэндээ</option>
+                    <option value="rating">Өндөр үнэлгээтэй</option>
+                    <option value="priceLow">Хямд нь эхэндээ</option>
+                </select>
+            </div>
 
-        <div class="grid-list" id="servicesGrid"></div>
-    </div>
-    <!-- 2. ҮЙЛЧИЛГЭЭНИЙ ГАЗАР БҮРТГҮҮЛЭХ ХЭСЭГ -->
-    <div class="container" id="sectionBusiness" style="display: none;">
-        <div class="modal-card" style="margin-top: 0;">
-            <h2 style="margin-bottom: 8px;"><i class="fas fa-store"></i> Үйлчилгээний газраа бүртгүүлэх</h2>
-            <p style="color: var(--text-gray); font-size: 14px; margin-bottom: 20px;">
-                Мэдээллээ оруулснаар таны үйлчилгээ нүүр хуудсан дээр шууд байршиж, хэрэглэгчид сул цагаас тань захиалга өгнө.
-            </p>
-            <form id="newBizForm" onsubmit="createNewService(event)">
-                <div class="form-row">
-                    <label>Үйлчилгээний газрын нэр</label>
-                    <input type="text" id="inName" class="input-dark w-100" placeholder="Жишээ: Ану Гоо Сайхны Салон" required>
-                </div>
-                <div class="form-row">
-                    <label>Үйлчилгээний төрөл</label>
-                    <select id="inCategory" class="input-dark w-100" required>
-                        <option value="Гоо сайхан & Үсчин">Гоо сайхан & Үсчин</option>
-                        <option value="Авто засвар & Угаалга">Авто засвар & Угаалга</option>
-                        <option value="Эрүүл мэнд & Эмнэлэг">Эрүүл мэнд & Эмнэлэг</option>
-                        <option value="Сургалт & Боловсрол">Сургалт & Боловсрол</option>
-                        <option value="Бусад үйлчилгээ">Бусад үйлчилгээ</option>
-                    </select>
-                </div>
-                <div class="form-row">
-                    <label>Үндсэн үнэ (Төгрөгөөр)</label>
-                    <input type="number" id="inPrice" class="input-dark w-100" placeholder="35000" required>
-                </div>
-                <div class="form-row">
-                    <label>Зургийн холбоос (URL)</label>
-                    <input type="url" id="inImage" class="input-dark w-100" placeholder="https://unsplash.com" required>
-                </div>
-                <div class="form-row">
-                    <label>Өнөөдрийн сул цагууд (Таслалаар тусгаарлана уу)</label>
-                    <input type="text" id="inSlots" class="input-dark w-100" placeholder="11:00, 14:30, 16:00, 18:30" required>
-                </div>
-                <div class="form-row">
-                    <label>Хийдэг үйлчилгээ, хаяг, утасны дугаар</label>
-                    <textarea id="inDesc" class="input-dark w-100" rows="3" placeholder="Дэлгэрэнгүй мэдээлэл..." required></textarea>
-                </div>
-                <div class="form-row">
-                    <label>Байршил сонгох (Хиймэл дагуулын газрын зураг дээр дарж цэг тавина уу)</label>
-                    <div id="pickerMap"></div>
-                    <input type="hidden" id="inLat" value="47.9184">
-                    <input type="hidden" id="inLng" value="106.9177">
-                </div>
-                <button type="submit" class="btn-amazon w-100" style="padding: 12px; font-size: 16px;">Зарыг нийтлэх</button>
-            </form>
+            <div class="grid-list" id="servicesGrid"></div>
+        </div>
+        <!-- 2. ҮЙЛЧИЛГЭЭНИЙ ГАЗАР БҮРТГҮҮЛЭХ ХЭСЭГ -->
+        <div class="container" id="sectionBusiness" style="display: none;">
+            <div class="modal-card" style="margin-top: 0;">
+                <h2 style="margin-bottom: 8px;"><i class="fas fa-store"></i> Үйлчилгээний газраа бүртгүүлэх</h2>
+                <p style="color: var(--text-gray); font-size: 14px; margin-bottom: 20px;">
+                    Мэдээллээ оруулснаар таны үйлчилгээ нүүр хуудсан дээр болон хиймэл дагуулын газрын зураг дээр шууд байршина.
+                </p>
+                <form id="newBizForm" onsubmit="createNewService(event)">
+                    <div class="form-row">
+                        <label>Үйлчилгээний газрын нэр</label>
+                        <input type="text" id="inName" class="input-dark w-100" placeholder="Жишээ: Ану Гоо Сайхны Салон" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Үйлчилгээний төрөл</label>
+                        <select id="inCategory" class="input-dark w-100" required>
+                            <option value="Гоо сайхан & Үсчин">Гоо сайхан & Үсчин</option>
+                            <option value="Авто засвар & Угаалга">Авто засвар & Угаалга</option>
+                            <option value="Эрүүл мэнд & Эмнэлэг">Эрүүл мэнд & Эмнэлэг</option>
+                            <option value="Сургалт & Боловсрол">Сургалт & Боловсрол</option>
+                            <option value="Бусад үйлчилгээ">Бусад үйлчилгээ</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label>Үндсэн үнэ (Төгрөгөөр)</label>
+                        <input type="number" id="inPrice" class="input-dark w-100" placeholder="35000" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Зургийн холбоос (URL)</label>
+                        <input type="url" id="inImage" class="input-dark w-100" placeholder="https://unsplash.com" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Өнөөдрийн сул цагууд (Таслалаар тусгаарлана уу)</label>
+                        <input type="text" id="inSlots" class="input-dark w-100" placeholder="11:00, 14:30, 16:00, 18:30" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Хийдэг үйлчилгээ, хаяг, утасны дугаар</label>
+                        <textarea id="inDesc" class="input-dark w-100" rows="3" placeholder="Дэлгэрэнгүй мэдээлэл..." required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <label>Байршил сонгох (Хиймэл дагуулын газрын зураг дээр дарж цэг тавина уу)</label>
+                        <div id="pickerMap"></div>
+                        <input type="hidden" id="inLat" value="47.9184">
+                        <input type="hidden" id="inLng" value="106.9177">
+                    </div>
+                    <button type="submit" class="btn-amazon w-100" style="padding: 12px; font-size: 16px;">Зарыг нийтлэх</button>
+                </form>
+            </div>
         </div>
     </div>
     <!-- 3. ҮЙЛЧИЛГЭЭНИЙ ДЭЛГЭРЭНГҮЙ ЦОНХ -->
@@ -388,7 +427,7 @@
             <button class="close-btn" onclick="closeModal('authModal')">&times;</button>
             <h3 style="margin-bottom: 12px;">Хэрэглэгчийн бүртгэл</h3>
             <p style="font-size: 13px; color: var(--text-gray); margin-bottom: 15px;">
-                Нэрээ оруулж нэвтэрснээр дээд буланд таны өөрийн нэр харагдаж, захиалга болон сэтгэгдэл бичихэд хялбар болно.
+                Нэвтэрсний дараа арын дэвсгэр дээр хиймэл дагуулын газрын зураг томоор нээгдэж, дээд буланд таны нэр харагдана.
             </p>
             <form onsubmit="loginUser(event)">
                 <div class="form-row">
@@ -439,7 +478,7 @@
         window.firestoreFuncs = { collection, addDoc, getDocs, doc, updateDoc, arrayUnion };
     </script>
     <script>
-        window.servicesList = JSON.parse(localStorage.getItem('oirhon_v2_data')) || [
+        window.servicesList = JSON.parse(localStorage.getItem('oirhon_v3_data')) || [
             {
                 id: "1",
                 name: "Ану Гоо Сайхны Салон",
@@ -472,9 +511,11 @@
             }
         ];
 
-        let activeUser = JSON.parse(localStorage.getItem('oirhon_v2_user')) || null;
+        let activeUser = JSON.parse(localStorage.getItem('oirhon_v3_user')) || null;
         let currentServiceId = null;
         let chosenSlot = null;
+        let bgMapInstance = null;
+        let bgMarkersLayer = null;
         let mapDetail = null;
         let mapPicker = null;
         let markerPicker = null;
@@ -484,21 +525,33 @@
             drawServices(window.servicesList);
             await syncFromFirebase();
             drawServices(window.servicesList);
+            if (activeUser) updateBgMapMarkers();
         });
 
         function refreshUserUI() {
             const badge = document.getElementById('userNameBadge');
             const btn = document.getElementById('btnAuth');
+            const bgMapDiv = document.getElementById('bgSatelliteMap');
+
             if (activeUser) {
                 badge.style.display = 'inline-block';
                 badge.innerHTML = `<i class="fas fa-user-circle"></i> ${activeUser.name}`;
                 btn.textContent = "Гарах";
                 btn.onclick = logoutUser;
                 document.getElementById('cAuthor').value = activeUser.name;
+
+                // Нэвтэрсэн үед арын хиймэл дагуулын зургийг томоор нээх
+                document.body.classList.add('logged-in-mode');
+                bgMapDiv.style.display = 'block';
+                initBackgroundSatelliteMap();
             } else {
                 badge.style.display = 'none';
                 btn.textContent = "Нэвтрэх";
                 btn.onclick = () => openModal('authModal');
+
+                // Гарах үед энгийн Dark Mode нүүр хуудас руу буцах
+                document.body.classList.remove('logged-in-mode');
+                bgMapDiv.style.display = 'none';
             }
         }
 
@@ -508,7 +561,7 @@
             const phone = document.getElementById('uPhoneInput').value.trim();
             if (name && phone) {
                 activeUser = { name, phone };
-                localStorage.setItem('oirhon_v2_user', JSON.stringify(activeUser));
+                localStorage.setItem('oirhon_v3_user', JSON.stringify(activeUser));
                 refreshUserUI();
                 closeModal('authModal');
             }
@@ -516,7 +569,7 @@
 
         function logoutUser() {
             activeUser = null;
-            localStorage.removeItem('oirhon_v2_user');
+            localStorage.removeItem('oirhon_v3_user');
             refreshUserUI();
         }
 
@@ -529,12 +582,39 @@
         }
     </script>
     <script>
+        function initBackgroundSatelliteMap() {
+            if (typeof L === 'undefined') return;
+            if (!bgMapInstance) {
+                bgMapInstance = L.map('bgSatelliteMap', { zoomControl: false }).setView([47.9184, 106.9177], 14);
+                L.tileLayer('https://arcgisonline.com{z}/{y}/{x}', {
+                    attribution: 'Хиймэл дагуулын зураг'
+                }).addTo(bgMapInstance);
+                L.control.zoom({ position: 'bottomright' }).addTo(bgMapInstance);
+                bgMarkersLayer = L.layerGroup().addTo(bgMapInstance);
+            }
+            setTimeout(() => {
+                bgMapInstance.invalidateSize();
+                updateBgMapMarkers();
+            }, 200);
+        }
+
+        function updateBgMapMarkers() {
+            if (!bgMapInstance || !bgMarkersLayer) return;
+            bgMarkersLayer.clearLayers();
+            window.servicesList.forEach(item => {
+                if (item.lat && item.lng) {
+                    const m = L.marker([item.lat, item.lng]).addTo(bgMarkersLayer);
+                    m.bindPopup(`<b>${item.name}</b><br>${Number(item.price).toLocaleString()}₮<br><button onclick="showDetailModal('${item.id}')" style="margin-top:5px;padding:4px 8px;background:#FFD814;border:none;border-radius:4px;font-weight:bold;cursor:pointer;">Дэлгэрэнгүй</button>`);
+                }
+            });
+        }
+
         function drawServices(items) {
             const grid = document.getElementById('servicesGrid');
             grid.innerHTML = '';
 
             if (items.length === 0) {
-                grid.innerHTML = '<p style="color: #B0B3B8;">Тохирох үйлчилгээ олдсонгүй.</p>';
+                grid.innerHTML = '<p style="color: #B0B3B8; background: #242526; padding: 15px; border-radius: 8px;">Тохирох үйлчилгээ олдсонгүй.</p>';
                 return;
             }
 
@@ -545,7 +625,7 @@
                 card.onclick = () => showDetailModal(item.id);
                 card.innerHTML = `
                     <div class="card-top">
-                        <img src="${item.image}" alt="${item.name}" onerror="this.src='https://placeholder.com'">
+                        <img src="${item.image}" alt="${item.name}" onerror="this.onerror=null;this.src='https://placehold.co';">
                         <span class="slot-badge">${count > 0 ? `Өнөөдөр ${count} сул цагтай` : 'Сул цаг дууссан'}</span>
                     </div>
                     <div class="card-body">
@@ -591,7 +671,10 @@
             currentServiceId = id;
             chosenSlot = null;
 
-            document.getElementById('mImg').src = item.image;
+            const mImg = document.getElementById('mImg');
+            mImg.src = item.image;
+            mImg.onerror = function() { this.onerror=null; this.src='https://placehold.co'; };
+
             document.getElementById('mCategory').textContent = item.category;
             document.getElementById('mTitle').textContent = item.name;
             document.getElementById('mDesc').textContent = item.desc;
@@ -631,7 +714,7 @@
 
             const item = window.servicesList.find(s => s.id === currentServiceId);
             item.slots = item.slots.filter(t => t !== chosenSlot);
-            localStorage.setItem('oirhon_v2_data', JSON.stringify(window.servicesList));
+            localStorage.setItem('oirhon_v3_data', JSON.stringify(window.servicesList));
 
             alert(`Амжилттай! ${item.name} дээр ${chosenSlot} цагт ${userName} таны захиалга баталгаажлаа.`);
 
@@ -678,7 +761,7 @@
             const item = window.servicesList.find(s => s.id === currentServiceId);
             if (!item.comments) item.comments = [];
             item.comments.push(newComment);
-            localStorage.setItem('oirhon_v2_data', JSON.stringify(window.servicesList));
+            localStorage.setItem('oirhon_v3_data', JSON.stringify(window.servicesList));
 
             if (window.useFirebase) {
                 const { doc, updateDoc, arrayUnion } = window.firestoreFuncs;
@@ -747,11 +830,12 @@
             }
 
             window.servicesList.unshift(newItem);
-            localStorage.setItem('oirhon_v2_data', JSON.stringify(window.servicesList));
+            localStorage.setItem('oirhon_v3_data', JSON.stringify(window.servicesList));
             alert("Таны үйлчилгээний зар амжилттай нийтлэгдлээ!");
             document.getElementById('newBizForm').reset();
             switchTab('services');
             drawServices(window.servicesList);
+            if (activeUser) updateBgMapMarkers();
         }
 
         async function syncFromFirebase() {
