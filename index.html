@@ -1359,22 +1359,39 @@
             saveAllLocal(); renderServiceComments(srv.comments); renderListings();
         }
 
+               var profActivePhotoIdx = 0;
+
         function renderProfilePanel() {
             var container = document.getElementById('profileContent'); container.innerHTML = '';
             if (!currentUser.inviteCode) { currentUser.inviteCode = generateUniqueInviteCode(); saveAllLocal(); }
 
+            var mySrv = dbServices.find(function(s) { return s.ownerPhone === currentUser.phone; });
+
             var infoBox = document.createElement('div'); infoBox.className = 'box-item'; infoBox.style.borderColor = '#2D88FF';
-            infoBox.innerHTML = "<p style='font-size:15px; margin-bottom:10px;'>Нэр: <b>" + currentUser.name + "</b> | Үлдэгдэл: <b style='color:#FFD814;'>" + Number(currentUser.coins).toLocaleString() + " Койн</b></p>" +
+            var infoHtml = "<p style='font-size:15px; margin-bottom:10px;'>Нэр: <b>" + currentUser.name + "</b> | Үлдэгдэл: <b style='color:#FFD814;'>" + Number(currentUser.coins).toLocaleString() + " Койн</b></p>" +
                 "<div class='form-row'><label>Утасны дугаар (Солих боломжтой)</label><input type='tel' id='editProfPhone' class='input-dark' value='" + (currentUser.phone || '') + "'></div>" +
                 "<div class='form-row'><label>Gmail хаяг (Солих боломжтой)</label><input type='email' id='editProfGmail' class='input-dark' value='" + (currentUser.gmail || '') + "'></div>" +
-                "<button type='button' class='btn-amazon' style='margin-bottom:10px;' onclick='updateProfileContacts()'>Утас / Gmail шинэчлэх</button>" +
-                "<div style='padding-top:10px; border-top:1px solid #3E4042; display:flex; justify-content:space-between; align-items:center;'>" +
+                "<button type='button' class='btn-amazon' style='margin-bottom:12px;' onclick='updateProfileContacts()'>Утас / Gmail шинэчлэх</button>";
+
+            if (mySrv) {
+                infoHtml += "<div style='padding-top:10px; border-top:1px solid #3E4042; margin-bottom:10px;'>" +
+                    "<div style='display:flex; justify-content:space-between; align-items:center;'>" +
+                    "<label style='font-size:12px; color:#FFD814; margin:0;'>Үйлчилгээний газрын зургууд (✕ дарж устгаад + дээр дарж солино уу):</label>" +
+                    "<button type='button' class='nav-btn' style='padding:3px 9px; font-size:11px;' onclick='addProfileExtraPhotoSlot()'>+ Зураг нэмэх</button></div>" +
+                    "<input type='file' id='profSinglePhotoInput' accept='image/*' style='display:none;' onchange='handleProfileSlotFile(event)'>" +
+                    "<div id='profilePhotoSlotsBox' class='photo-slots'></div></div>";
+            }
+
+            infoHtml += "<div style='padding-top:10px; border-top:1px solid #3E4042; display:flex; justify-content:space-between; align-items:center;'>" +
                 "<span>Найзаа урих код: <b style='color:#FFD814; font-size:16px; letter-spacing:2px;'>" + currentUser.inviteCode + "</b> (+50 койн)</span>" +
                 "<button type='button' class='nav-btn' onclick='copyMyInviteCode()'>Код хуулах</button></div>";
+
+            infoBox.innerHTML = infoHtml;
             container.appendChild(infoBox);
 
+            if (mySrv) renderProfilePhotoSlots();
+
             if (currentUser.role === 'provider' || isAdminMode) {
-                var mySrv = dbServices.find(function(s) { return s.ownerPhone === currentUser.phone; });
                 if (mySrv) {
                     var isExpired = mySrv.expiresAt && Date.now() > mySrv.expiresAt;
                     var manageDiv = document.createElement('div'); manageDiv.className = 'box-item';
@@ -1384,10 +1401,8 @@
                     var html = "<h3 style='margin-bottom:8px;'>Миний үйлчилгээ: " + mySrv.name + " " + statusTxt + "</h3>";
                     html += "<p style='font-size:12px; color:#B0B3B8; margin-bottom:6px;'>Цагийн хуваарь дээр дарж Сул/Ажилтай төлөв солих:</p>";
                     html += "<div id='provManageSlots' class='slots-wrap'></div>";
-                    html += "<div class='form-row' style='margin-top:10px;'><label>3-аас доошгүй зургаа шинэчлэх (Одоо: " + (mySrv.images ? mySrv.images.length : 0) + " зураг):</label>" +
-                            "<input type='file' accept='image/*' multiple class='input-dark' onchange='updateServicePhotos(event)'></div>";
-                    html += "<button type='button' class='btn-amazon' style='margin-right:8px;' onclick=\"upgradeToPro('" + mySrv.id + "', 50000)\">PRO эрх авах (50,000 койн)</button>" +
-                            "<button type='button' class='nav-btn' onclick=\"extendNormalListing('" + mySrv.id + "', 29900)\">14 хоног сунгах (29,900 койн)</button>";
+                    html += "<div style='margin-top:10px;'><button type='button' class='btn-amazon' style='margin-right:8px;' onclick=\"upgradeToPro('" + mySrv.id + "', 50000)\">PRO эрх авах (50,000 койн)</button>" +
+                            "<button type='button' class='nav-btn' onclick=\"extendNormalListing('" + mySrv.id + "', 29900)\">14 хоног сунгах (29,900 койн)</button></div>";
                     manageDiv.innerHTML = html;
                     container.appendChild(manageDiv);
 
@@ -1451,20 +1466,67 @@
             renderProfilePanel();
         }
 
-               function updateServicePhotos(e) {
-            var files = e.target.files;
-            if (!files || files.length < 3) { alert("Шинэчлэхдээ 3-аас доошгүй зураг зэрэг сонгоно уу!"); return; }
-            var newImgs = new Array();
-            var loaded = 0;
-            Array.from(files).forEach(function(file) {
-                compressImageFile(file, function(compressedDataUrl) {
-                    newImgs.push(compressedDataUrl);
-                    loaded++;
-                    if (loaded === files.length) {
-                        var mySrv = dbServices.find(function(s) { return s.ownerPhone === currentUser.phone; });
-                        if (mySrv) { mySrv.images = newImgs; saveAllLocal(); alert("Зургууд амжилттай шинэчлэгдлээ!"); renderProfilePanel(); renderListings(); }
-                    }
-                });
+                      function renderProfilePhotoSlots() {
+            var box = document.getElementById('profilePhotoSlotsBox');
+            if (!box) return;
+            var mySrv = dbServices.find(function(s) { return s.ownerPhone === currentUser.phone; });
+            if (!mySrv) return;
+            if (!mySrv.images) mySrv.images = new Array(null, null, null);
+            while (mySrv.images.length < 3) mySrv.images.push(null);
+
+            box.innerHTML = '';
+            mySrv.images.forEach(function(imgSrc, idx) {
+                var slot = document.createElement('div');
+                slot.className = 'photo-slot-box';
+                if (imgSrc) {
+                    var im = document.createElement('img');
+                    im.src = imgSrc;
+                    slot.appendChild(im);
+                    var delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.className = 'photo-del-btn';
+                    delBtn.textContent = '✕';
+                    delBtn.onclick = function(ev) {
+                        ev.stopPropagation();
+                        mySrv.images[idx] = null;
+                        saveAllLocal();
+                        renderProfilePhotoSlots();
+                        renderListings();
+                    };
+                    slot.appendChild(delBtn);
+                } else {
+                    var plus = document.createElement('span');
+                    plus.className = 'plus-sign';
+                    plus.textContent = '+';
+                    slot.appendChild(plus);
+                    slot.onclick = function() {
+                        profActivePhotoIdx = idx;
+                        document.getElementById('profSinglePhotoInput').click();
+                    };
+                }
+                box.appendChild(slot);
+            });
+        }
+
+        function addProfileExtraPhotoSlot() {
+            var mySrv = dbServices.find(function(s) { return s.ownerPhone === currentUser.phone; });
+            if (!mySrv) return;
+            if (!mySrv.images) mySrv.images = new Array();
+            mySrv.images.push(null);
+            renderProfilePhotoSlots();
+        }
+
+        function handleProfileSlotFile(e) {
+            var file = e.target.files[0];
+            if (!file) return;
+            var mySrv = dbServices.find(function(s) { return s.ownerPhone === currentUser.phone; });
+            if (!mySrv) return;
+            compressImageFile(file, function(compressedDataUrl) {
+                mySrv.images[profActivePhotoIdx] = compressedDataUrl;
+                saveAllLocal();
+                renderProfilePhotoSlots();
+                renderListings();
+                e.target.value = '';
             });
         }
 
