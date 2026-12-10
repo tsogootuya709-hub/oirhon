@@ -387,7 +387,8 @@
             };
             localStorage.setItem('oirhon_sys_cfg', JSON.stringify(sysConfig));
             alert("Тохиргоо амжилттай хадгалагдлаа!");
-            sendTelegramNotify("Oirhon.mn: Telegram Bot холболт амжилттай идэвхэжлээ!");
+            sendTelegramNotify("ШИНЭ ЗАР НЭМЭГДЛЭЭ: " + name + " | Төрөл: " + category + " | Үнэ: " + price + "₮ | Утас: " + phone);
+
             switchTab('services');
         }
 
@@ -517,7 +518,8 @@
                             weight: 3,
                             opacity: 1,
                             fillOpacity: 1
-                        }).addTo(bgMapInstance).bindPopup("<b>Таны одоо байгаа байршил</b>").openPopup();
+                        L.marker(pt).addTo(mapDetail).bindPopup(title).openPopup();
+
                     });
                 }
             }
