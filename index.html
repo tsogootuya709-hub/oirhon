@@ -165,29 +165,45 @@
         </div>
         <div class="center-panel" id="panelProfile" style="display: none;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-                <h2>Миний бүртгэл ба Үйл ажиллагаа</h2>
-                <button class="nav-btn" onclick="showMainView('map')">Газрын зураг руу буцах</button>
-            </div>
-            <div id="profileContent"></div>
-        </div>
-
-        <div class="center-panel" id="panelCoins" style="display: none;">
+                       <div class="center-panel" id="panelCoins" style="display: none;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-                <h2>Койн хэтэвч &amp; Урамшуулал</h2>
+                <h2>Койн худалдан авах &amp; Урамшуулал</h2>
                 <button class="nav-btn" onclick="showMainView('map')">Буцах</button>
             </div>
             <div class="box-item" style="border-color: #FF9900;">
-                <p style="font-size: 16px; margin-bottom: 6px;">Таны одоогийн үлдэгдэл: <b style="color: #FFD814; font-size: 20px;" id="walletCoinText">0 Койн</b></p>
-                <p style="font-size: 13px; color: #B0B3B8;">1 Койн = 1 Төгрөг. Доод цэнэглэх дүн: 5,000₮ (5,000 койн). Гүйлгээний утга дээр <b>зөвхөн бүртгэлтэй утасны дугаараа</b> бичвэл 6 секундийн дотор автоматаар цэнэглэгдэнэ!</p>
-                <div style="margin-top: 12px; padding: 12px; background: #242526; border-radius: 8px; border: 1px dashed #FF9900;">
-                    <b style="color: #FF9900;">Хаан Банк шилжүүлэх данс:</b><br>
-                    Дансны дугаар: <b style="color: #fff; font-size: 16px;">5751341520</b><br>
-                    Хүлээн авагч: <b style="color: #fff;">Эрдэнэцогт Нууцхантуяа</b><br>
-                    Гүйлгээний утга: <b style="color: #4ade80; font-size: 16px;" id="transferMemoPhone">Таны утасны дугаар</b>
+                <p style="font-size: 16px; margin-bottom: 10px;">Таны одоогийн үлдэгдэл: <b style="color: #FFD814; font-size: 20px;" id="walletCoinText">0 Койн</b></p>
+                
+                <div class="form-row">
+                    <label>Худалдан авах дүн (1 Койн = 1₮ | Доод дүн 5,000₮)</label>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
+                        <button type="button" class="nav-btn" onclick="document.getElementById('buyCoinAmount').value=5000">5,000₮</button>
+                        <button type="button" class="nav-btn" onclick="document.getElementById('buyCoinAmount').value=10000">10,000₮</button>
+                        <button type="button" class="nav-btn" onclick="document.getElementById('buyCoinAmount').value=30000">30,000₮</button>
+                        <button type="button" class="nav-btn" onclick="document.getElementById('buyCoinAmount').value=50000">50,000₮ (PRO)</button>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="number" id="buyCoinAmount" class="input-dark" value="5000" min="5000" placeholder="Худалдан авах дүн (₮)">
+                        <button type="button" class="btn-amazon" style="white-space: nowrap;" onclick="showBankAccountBox()">Худалдан авах</button>
+                    </div>
                 </div>
-                <div style="margin-top: 12px; display: flex; gap: 10px;">
-                    <input type="number" id="buyCoinAmount" class="input-dark" value="5000" min="5000" placeholder="Койны хэмжээ">
-                    <button class="btn-amazon" onclick="requestCoinTopup()">Мөнгө шилжүүлсэн (Шалгах)</button>
+
+                <div id="bankTransferBox" style="display: none; margin-top: 14px; padding: 14px; background: #242526; border-radius: 10px; border: 1px solid #4ade80;">
+                    <p style="color: #4ade80; font-weight: bold; margin-bottom: 8px;">Доорх данс руу <span id="selectedPayAmtText">5,000</span>₮ шилжүүлнэ үү:</p>
+                    
+                    <div style="display: flex; align-items: center; justify-content: space-between; background: #18191A; padding: 10px; border-radius: 8px; margin-bottom: 8px; border: 1px solid #3E4042;">
+                        <div>
+                            <span style="font-size: 12px; color: #B0B3B8;">Хаан Банкны данс:</span><br>
+                            <b style="color: #fff; font-size: 18px;">5751341520</b>
+                            <span style="color: #FFD814; font-size: 13px; margin-left: 6px;">(Эрдэнэцогт Нууцхантуяа)</span>
+                        </div>
+                        <button type="button" class="btn-amazon" onclick="copyBankAcc()">Copy (Хуулах)</button>
+                    </div>
+
+                    <p style="font-size: 13px; color: #E4E6EB; margin-bottom: 12px;">
+                        <b>Гүйлгээний утга дээр утасны дугаараа бичнэ үү:</b> <b style="color: #4ade80; font-size: 15px;" id="transferMemoPhone">Таны утасны дугаар</b>
+                    </p>
+
+                    <button type="button" class="btn-success" style="width: 100%; padding: 10px; font-size: 14px;" onclick="requestCoinTopup()">Мөнгө шилжүүлсэн (Шалгах)</button>
                 </div>
             </div>
 
@@ -200,6 +216,7 @@
                 </div>
             </div>
         </div>
+
 
         <div class="center-panel" id="panelComplaint" style="display: none;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
@@ -915,9 +932,19 @@
             var uDb = dbUsers.find(function(u) { return u.phone === currentUser.phone; });
             if (uDb) uDb.coins = currentUser.coins;
             var srv = dbServices.find(function(s) { return s.id === srvId; });
-            if (srv) srv.isPro = true;
-            saveAllLocal();
-            document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
+                   function showBankAccountBox() {
+            var amt = Number(document.getElementById('buyCoinAmount').value);
+            if (amt < 5000) { alert("Хамгийн багадаа 5,000₮-өөр койн худалдан авна!"); return; }
+            document.getElementById('selectedPayAmtText').textContent = amt.toLocaleString();
+            document.getElementById('transferMemoPhone').textContent = currentUser.phone;
+            document.getElementById('bankTransferBox').style.display = 'block';
+        }
+
+        function copyBankAcc() {
+            if (navigator.clipboard) navigator.clipboard.writeText("5751341520");
+            alert("Дансны дугаар (5751341520) хуулагдлаа! Гүйлгээний утга дээр " + currentUser.phone + " гэж бичнэ үү.");
+        }
+
             alert("PRO эрх идэвхэжлээ!"); renderProfilePanel(); renderListings();
         }
 
