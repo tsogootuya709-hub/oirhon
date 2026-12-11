@@ -1479,23 +1479,12 @@
             container.appendChild(bkTitle);
 
             var myBookings = dbBookings.filter(function(b) { return b.custPhone === currentUser.phone || b.provPhone === currentUser.phone; });
-            if (myBookings.length === 0) {
-                                                if (bk.status === 'active') {
-                        var btnGroup = document.createElement('div');
-                        btnGroup.style.display = 'flex'; btnGroup.style.gap = '6px'; btnGroup.style.flexWrap = 'wrap';
-
-                        var doneBtn = document.createElement('button'); doneBtn.type = 'button'; doneBtn.className = 'btn-success';
-                        doneBtn.textContent = "Үйлчилгээ авсан (Дуусгах)";
-                        doneBtn.onclick = function() { completeServiceBooking(bk.id); };
-
-                        var cancelBtn = document.createElement('button'); cancelBtn.type = 'button'; cancelBtn.className = 'btn-danger';
-                        cancelBtn.textContent = "Цаг цуцлах (-1,000 койн)";
-                        cancelBtn.onclick = function() { cancelBookingWithPenalty(bk.id); };
-
-                        btnGroup.appendChild(doneBtn);
-                        btnGroup.appendChild(cancelBtn);
-                        bBox.appendChild(btnGroup);
-                    }
+                       if (myBookings.length === 0) {
+                var emptyP = document.createElement('p'); emptyP.style.color = '#B0B3B8';
+                emptyP.textContent = "Одоогоор захиалсан цаг байхгүй байна.";
+                container.appendChild(emptyP);
+            } else {
+                myBookings.forEach(function(bk) {
 
                     var bBox = document.createElement('div'); bBox.className = 'box-item';
                     bBox.style.display = 'flex'; bBox.style.justifyContent = 'space-between'; bBox.style.alignItems = 'center'; bBox.style.flexWrap = 'wrap'; bBox.style.gap = '8px';
