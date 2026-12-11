@@ -2174,13 +2174,12 @@
                     '<div><b>' + b.serviceName + '</b> — <span style="color:#4ade80;">' + b.time + '</span>' +
                     '<div style="font-size:12px; color:#B0B3B8; margin-top:3px;">Төлөв: ' + (b.status === 'active' ? 'Идэвхтэй' : 'Дууссан') + '</div></div>' +
                     '<button type="button" onclick="showMainView(\'map\'); openServiceDetail(\'' + b.serviceId + '\');" style="background:#2D88FF; color:#fff; border:none; padding:6px 10px; border-radius:7px; cursor:pointer; font-size:12px;">Утас & Байршил харах</button>';
-                box.appendChild(item);
-            });
+                                   box.appendChild(item);
+                });
+            }
         }
-                }
     };
 </script>
-<!-- СЕРВЕРИЙН УДИРДЛАГА (АДМИН САМБАР) -->
 <div id="panelAdmin" style="display:none; position:fixed; top:66px; left:50%; transform:translateX(-50%); width:95%; max-width:860px; max-height:calc(100vh - 80px); overflow-y:auto; background:#18191A; border:1px solid #FF9900; border-radius:14px; padding:18px; color:#E4E6EB; z-index:2500;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid #3A3B3C; padding-bottom:10px;">
         <h3 style="margin:0; color:#FF9900;">⚙️ Серверийн удирдлага (Бүх хяналт)</h3>
