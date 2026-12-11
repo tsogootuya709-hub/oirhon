@@ -2195,13 +2195,11 @@
                 incoming.forEach(function(b) {
                     var item = document.createElement('div');
                     item.style.cssText = 'background:#242526; border:1px solid #3A3B3C; border-radius:10px; padding:10px 12px; margin-bottom:8px;';
-                                        item.innerHTML = '<b>' + b.custName + '</b> (' + b.custPhone + ') — ' + b.serviceName + ' [' + b.time + ']';
-                    box.appendChild(item);
-                });
-            }
-        }
-    };
-    // 1. 6 оронтой урилгын код үүсгэх ба харуулах
+                                       <script>
+    // 1. Давхардсан алдаатай функцүүдийг зогсоох
+    window.injectReferralInputToRegister = function() {};
+
+    // 2. 6 оронтой урилгын код үүсгэх
     function ensureUserInviteCode() {
         if (!currentUser) return;
         if (!currentUser.inviteCode || currentUser.inviteCode === '------') {
@@ -2217,222 +2215,30 @@
         }
     }
 
-    // 2. "Койн +" цонхыг нээхэд 6 оронтой код болон үлдэгдлийг яг зөв харуулах
-    var origRenderCoins = window.renderCoinsPanel;
+    // 3. Койн & Урилгын код цонхыг зөв харуулах (давталтгүй)
     window.renderCoinsPanel = function() {
         ensureUserInviteCode();
-        if (typeof origRenderCoins === 'function') origRenderCoins();
-
-        // Дэлгэц дээрх бүх "------" эсвэл код харуулах хэсгийг шинэчлэх
-        var codeEl = document.getElementById('myInviteCodeText');
-        if (codeEl && currentUser) codeEl.textContent = currentUser.inviteCode;
-
-        var panel = document.getElementById('panelCoins');
-        if (panel && currentUser) {
-            panel.innerHTML = panel.innerHTML.replace(/------/g, currentUser.inviteCode);
-            // Үлдэгдэл 0 гэж харагдаж байвал жинхэнэ койноор солино
-            var zeroMatches = panel.querySelectorAll('span, b, div');
-            zeroMatches.forEach(function(el) {
-                if (el.children.length === 0 && el.textContent.trim() === '0 Койн') {
-                    el.textContent = Number(currentUser.coins).toLocaleString() + ' Койн';
-                }
-            });
-        }
-    };
-
-    // 3. Шинээр бүртгүүлэх цонх дээр "Урилгын код" оруулах нүд байхгүй бол нэмэх
-    function injectReferralInputToRegister() {
-        if (document.getElementById('regReferralCodeInput')) return;
-        var regForms = document.querySelectorAll('#landingPage form, #registerModal form, #authModal form');
-        regForms.forEach(function(f) {
-            var txt = f.textContent || '';
-            if (txt.indexOf('Бүртгүүлэх') !== -1 && !f.querySelector('#regReferralCodeInput')) {
-                var btn = f.querySelector('button[type="submit"], button');
-                var inp = document.createElement('input');
-                inp.type = 'text';
-                inp.id = 'regReferralCodeInput';
-                inp.placeholder = 'Найзын урилгын код (6 оронтой - заавал биш)';
-                inp.maxLength = 6;
-                inp.style.cssText = 'width:100%; padding:10px; margin-bottom:10px; border-radius:8px; border:1px dashed #FFD814; background:#242526; color:#FFD814; text-transform:uppercase; font-weight:bold;';
-                if (btn) f.insertBefore(inp, btn);
-                else f.appendChild(inp);
-            }
-        });
-    }
-    setInterval(injectReferralInputToRegister, 800);
-
-    // 4. Шинэ хэрэглэгч бүртгэгдэх үед урилгын кодыг шалгаж хоёр талд +50 койн өгөх
-    var lastCheckedUserCount = dbUsers.length;
-    setInterval(function() {
-        ensureUserInviteCode();
-        if (dbUsers.length > lastCheckedUserCount) {
-            lastCheckedUserCount = dbUsers.length;
-            var newestUser = dbUsers[0] || dbUsers[dbUsers.length - 1];
-            var refInp = document.getElementById('regReferralCodeInput');
-            var enteredCode = refInp ? refInp.value.trim().toUpperCase() : '';
-
-            if (newestUser && enteredCode.length === 6 && !newestUser._referralProcessed) {
-                newestUser._referralProcessed = true;
-                var inviter = dbUsers.find(function(u) {
-                    return u.inviteCode && u.inviteCode.toUpperCase() === enteredCode && u.phone !== newestUser.phone;
-                });
-
-                if (inviter) {
-                    var today = new Date().toISOString().slice(0, 10);
-                    if (inviter.lastInviteDate !== today) {
-                        inviter.lastInviteDate = today;
-                        inviter.invitesToday = 0;
-                    }
-                    if ((inviter.invitesToday || 0) < 10) {
-                        inviter.invitesToday = (inviter.invitesToday || 0) + 1;
-                        inviter.coins = Number(inviter.coins || 0) + 50;
-                        newestUser.coins = Number(newestUser.coins || 0) + 50;
-                        if (currentUser && currentUser.phone === newestUser.phone) {
-                            currentUser.coins = newestUser.coins;
-                            var topC = document.getElementById('topCoinDisplay');
-                            if (topC) topC.textContent = Number(currentUser.coins).toLocaleString();
-                        }
-                        if (typeof saveAllLocal === 'function') saveAllLocal();
-                        alert("Урилгын код амжилттай! Танд +50 койн, урьсан найзад тань +50 койн орлоо!");
-                    }
-                }
-            }
-        }
-    }, 600);
-</script>
-    </script>
-<script>
-    // 1. 6 оронтой урилгын код үүсгэх ба харуулах
-    function ensureUserInviteCode() {
         if (!currentUser) return;
-        if (!currentUser.inviteCode || currentUser.inviteCode === '------') {
-            var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-            var code = '';
-            for (var i = 0; i < 6; i++) {
-                code += chars.charAt(Math.floor(Math.random() * chars.length));
-            }
-            currentUser.inviteCode = code;
-            var uDb = dbUsers.find(function(u) { return u.phone === currentUser.phone; });
-            if (uDb) uDb.inviteCode = code;
-            if (typeof saveAllLocal === 'function') saveAllLocal();
-        }
-    }
-
-    // 2. "Койн +" цонхыг нээхэд 6 оронтой код болон үлдэгдлийг яг зөв харуулах
-    var origRenderCoins = window.renderCoinsPanel;
-    window.renderCoinsPanel = function() {
-        ensureUserInviteCode();
-        if (typeof origRenderCoins === 'function') origRenderCoins();
 
         var codeEl = document.getElementById('myInviteCodeText');
-        if (codeEl && currentUser) codeEl.textContent = currentUser.inviteCode;
+        if (codeEl) codeEl.textContent = currentUser.inviteCode;
+
+        var countEl = document.getElementById('todayInvitesCount');
+        if (countEl) countEl.textContent = currentUser.invitesToday || 0;
 
         var panel = document.getElementById('panelCoins');
-        if (panel && currentUser) {
-            panel.innerHTML = panel.innerHTML.replace(/------/g, currentUser.inviteCode);
-            var zeroMatches = panel.querySelectorAll('span, b, div');
-            zeroMatches.forEach(function(el) {
-                if (el.children.length === 0 && el.textContent.trim() === '0 Койн') {
-                    el.textContent = Number(currentUser.coins).toLocaleString() + ' Койн';
+        if (panel) {
+            panel.querySelectorAll('span, b, div').forEach(function(el) {
+                if (el.children.length === 0) {
+                    var t = el.textContent.trim();
+                    if (t === '------') el.textContent = currentUser.inviteCode;
+                    if (t === '0 Койн') el.textContent = Number(currentUser.coins).toLocaleString() + ' Койн';
                 }
             });
         }
     };
 
-    // 3. Миний бүртгэл доторх бүх мэдээлэл + захиалгуудыг бүрэн харуулах
-    window.renderProfilePanel = function() {
-        var box = document.getElementById('profileContentBox');
-        if (!box || !currentUser) return;
-        box.innerHTML = '';
-
-        var infoDiv = document.createElement('div');
-        infoDiv.style.cssText = 'background:#242526; border:1px solid #3A3B3C; border-radius:10px; padding:12px; margin-bottom:14px;';
-        infoDiv.innerHTML =
-            '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">' +
-            '<div><b style="font-size:17px;">' + currentUser.name + '</b>' +
-            '<div style="color:#B0B3B8; font-size:13px; margin-top:4px;">Утас: <b>' + currentUser.phone + '</b> | Gmail: <b>' + (currentUser.gmail || 'Бүртгэлгүй') + '</b></div></div>' +
-            '<div style="color:#FFD814; font-weight:bold; font-size:16px;">Үлдэгдэл: ' + Number(currentUser.coins).toLocaleString() + ' койн</div>' +
-            '</div>';
-        box.appendChild(infoDiv);
-
-        if (currentUser.role === 'provider') {
-            var mySrvs = dbServices.filter(function(s) { return s.ownerPhone === currentUser.phone; });
-            var srvHeader = document.createElement('div');
-            srvHeader.style.cssText = 'display:flex; justify-content:space-between; align-items:center; margin:12px 0 8px 0;';
-            srvHeader.innerHTML = '<h4 style="margin:0;">🏪 Миний байршуулсан зарууд (' + mySrvs.length + ')</h4>' +
-                '<button type="button" onclick="openProviderSetup()" style="background:#22c55e; color:#000; border:none; padding:6px 12px; border-radius:8px; font-weight:bold; cursor:pointer; font-size:12px;">+ Шинэ зар нэмэх</button>';
-            box.appendChild(srvHeader);
-
-            mySrvs.forEach(function(srv) {
-                var daysLeft = srv.expiresAt ? Math.max(0, Math.ceil((srv.expiresAt - Date.now()) / (24 * 60 * 60 * 1000))) : 14;
-                var isExp = srv.expiresAt && Date.now() > srv.expiresAt;
-                var card = document.createElement('div');
-                card.style.cssText = 'background:#242526; border:1px solid #3A3B3C; border-radius:10px; padding:12px; margin-bottom:10px;';
-                card.innerHTML =
-                    '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">' +
-                    '<div><b>' + srv.name + '</b> ' + (srv.isPro ? '<span style="color:#FF9900; font-weight:bold;">[PRO]</span>' : '') +
-                    '<div style="font-size:12px; color:' + (isExp ? '#ff6b6b' : '#4ade80') + '; margin-top:4px;">' +
-                    (isExp ? 'Хугацаа дууссан (Жагсаалтаас хасагдсан)' : 'Хүчинтэй хугацаа: ' + daysLeft + ' хоног үлдсэн') + '</div></div>' +
-                    '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
-                    '<button type="button" onclick="renewMyService(\'' + srv.id + '\')" style="background:#FF9900; color:#000; border:none; padding:6px 10px; border-radius:7px; font-weight:bold; cursor:pointer; font-size:12px;">14 хоног сунгах (29,900 койн)</button>' +
-                    (!srv.isPro ? '<button type="button" onclick="upgradeServiceToPro(\'' + srv.id + '\')" style="background:#2D88FF; color:#fff; border:none; padding:6px 10px; border-radius:7px; font-weight:bold; cursor:pointer; font-size:12px;">PRO болгох (50,000 койн)</button>' : '') +
-                    '</div></div>';
-                box.appendChild(card);
-            });
-        }
-
-        var myBookings = dbBookings.filter(function(b) { return b.custPhone === currentUser.phone; });
-        var bkTitle = document.createElement('h4');
-        bkTitle.style.cssText = 'margin:14px 0 8px 0;';
-        bkTitle.textContent = '📅 Миний захиалсан цагууд (' + myBookings.length + ')';
-        box.appendChild(bkTitle);
-
-        if (myBookings.length === 0) {
-            var emptyBk = document.createElement('p');
-            emptyBk.style.cssText = 'color:#B0B3B8; font-size:13px;';
-            emptyBk.textContent = 'Одоогоор захиалсан цаг байхгүй байна.';
-            box.appendChild(emptyBk);
-        } else {
-            myBookings.forEach(function(b) {
-                var item = document.createElement('div');
-                item.style.cssText = 'background:#242526; border:1px solid #3A3B3C; border-radius:10px; padding:10px 12px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;';
-                item.innerHTML =
-                    '<div><b>' + b.serviceName + '</b> — <span style="color:#4ade80;">' + b.time + '</span>' +
-                    '<div style="font-size:12px; color:#B0B3B8; margin-top:3px;">Төлөв: ' + (b.status === 'active' ? 'Идэвхтэй' : 'Дууссан') + '</div></div>' +
-                    '<button type="button" onclick="showMainView(\'map\'); openServiceDetail(\'' + b.serviceId + '\');" style="background:#2D88FF; color:#fff; border:none; padding:6px 10px; border-radius:7px; cursor:pointer; font-size:12px;">Утас & Байршил харах</button>';
-                box.appendChild(item);
-            });
-        }
-
-        if (currentUser.role === 'provider') {
-            var incoming = dbBookings.filter(function(b) { return b.provPhone === currentUser.phone; });
-            var incTitle = document.createElement('h4');
-            incTitle.style.cssText = 'margin:14px 0 8px 0;';
-            incTitle.textContent = '🔔 Надад ирсэн захиалгууд (' + incoming.length + ')';
-            box.appendChild(incTitle);
-
-            if (incoming.length === 0) {
-                var emptyInc = document.createElement('p');
-                emptyInc.style.cssText = 'color:#B0B3B8; font-size:13px;';
-                emptyInc.textContent = 'Одоогоор ирсэн захиалга алга.';
-                box.appendChild(emptyInc);
-            } else {
-                incoming.forEach(function(b) {
-                    var item = document.createElement('div');
-                    item.style.cssText = 'background:#242526; border:1px solid #3A3B3C; border-radius:10px; padding:10px 12px; margin-bottom:8px;';
-                    item.innerHTML = '<b>' + b.custName + '</b> (' + b.custPhone + ') — ' + b.serviceName + ' [' + b.time + ']';
-                    box.appendChild(item);
-                });
-            }
-        }
-    };
-
-    // Хэрэв одоо "Миний бүртгэл" нээлттэй байвал шууд зурж гаргана
-    if (document.getElementById('panelProfile') && document.getElementById('panelProfile').style.display !== 'none') {
-        renderProfilePanel();
-    }
-</script>
-    <script>
+    // 4. Хуулах функц ба Хаан Банкны данс (5751341520) харуулах
     window.copyTextDirect = function(txt, label) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(txt);
@@ -2461,7 +2267,7 @@
             if (panel) panel.appendChild(box);
         }
 
-        var myPhone = (typeof currentUser !== 'undefined' && currentUser) ? currentUser.phone : '';
+        var myPhone = currentUser ? currentUser.phone : '';
         box.innerHTML =
             '<div style="color:#4ade80; font-weight:bold; font-size:15px; margin-bottom:8px;">🏦 Хаан Банкаар шилжүүлэх мэдээлэл:</div>' +
             '<div style="margin-bottom:6px;">Банк: <b>Хаан Банк</b></div>' +
@@ -2489,6 +2295,35 @@
             }
         }
     };
+
+    // 5. Гомдол мэдээлэх хэсгийн null алдааг засах
+    window.renderComplaintsPanel = function() {
+        var box = document.getElementById('myComplaintsList');
+        if (!box) {
+            var pComp = document.getElementById('panelComplaint');
+            if (!pComp) return;
+            box = document.createElement('div');
+            box.id = 'myComplaintsList';
+            box.style.marginTop = '12px';
+            pComp.appendChild(box);
+        }
+        box.innerHTML = '';
+        if (!currentUser || typeof dbComplaints === 'undefined') return;
+        var mine = dbComplaints.filter(function(c) { return c.fromPhone === currentUser.phone; });
+        if (mine.length === 0) {
+            box.innerHTML = '<p style="color:#B0B3B8; font-size:13px;">Илгээсэн гомдол байхгүй байна.</p>';
+            return;
+        }
+        mine.forEach(function(c) {
+            var d = document.createElement('div');
+            d.style.cssText = 'background:#242526; border:1px solid #3A3B3C; border-radius:8px; padding:10px; margin-bottom:8px;';
+            d.innerHTML = '<b>Хэнд: ' + c.target + '</b> <span style="color:#777; font-size:12px;">(' + c.time + ')</span><p style="margin-top:4px; font-size:13px;">' + c.text + '</p>';
+            box.appendChild(d);
+        });
+    };
+
+    ensureUserInviteCode();
+    renderCoinsPanel();
 </script>
 </body>
 </html>
