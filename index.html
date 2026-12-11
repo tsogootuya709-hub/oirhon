@@ -2731,5 +2731,57 @@
     ensureInviteCode();
 })();
 </script>
+    <script>
+    // 1. Хамгийн багадаа 5,000 койн авдаг болгох + 5751341520 данс харуулах
+    window.showBankAccountBox = function() {
+        var inp = document.getElementById('coinAmountInput');
+        var amt = inp ? Number(inp.value) : 5000;
+        if (!amt || amt < 5000) { alert("Хамгийн багадаа 5,000 койн оруулна уу!"); return; }
+
+        var box = document.getElementById('bankTransferInfoBox');
+        if (!box) {
+            box = document.createElement('div');
+            box.id = 'bankTransferInfoBox';
+            box.style.cssText = 'background:#143622; border:1px solid #22c55e; border-radius:10px; padding:14px; margin-top:12px; font-size:13px; color:#E4E6EB;';
+            var panel = document.getElementById('panelCoins');
+            if (panel) panel.appendChild(box);
+        }
+
+        var myPhone = (typeof currentUser !== 'undefined' && currentUser) ? currentUser.phone : '';
+        box.innerHTML =
+            '<div style="color:#4ade80; font-weight:bold; font-size:15px; margin-bottom:8px;">🏦 Хаан Банкаар шилжүүлэх мэдээлэл:</div>' +
+            '<div style="margin-bottom:6px;">Банк: <b>Хаан Банк</b></div>' +
+            '<div style="display:flex; align-items:center; justify-content:space-between; background:#0d2416; padding:8px 10px; border-radius:8px; margin-bottom:6px; gap:8px;">' +
+                '<div>Дансны дугаар: <b style="color:#FFD814; font-size:16px;">5751341520</b></div>' +
+                '<button type="button" onclick="copyTextDirect(\'5751341520\', \'Дансны дугаар\')" style="background:#FFD814; color:#000; border:none; padding:5px 10px; border-radius:6px; font-weight:bold; cursor:pointer; font-size:12px;">📋 Данс хуулах</button>' +
+            '</div>' +
+            '<div style="margin-bottom:6px;">Хүлээн авагч: <b>Эрдэнэцог Нууцхантуяа</b></div>' +
+            '<div style="margin-bottom:6px;">Шилжүүлэх дүн: <b style="color:#FFD814;">' + amt.toLocaleString() + '₮ (' + amt.toLocaleString() + ' койн)</b></div>' +
+            '<div style="display:flex; align-items:center; justify-content:space-between; background:#0d2416; padding:8px 10px; border-radius:8px; margin-bottom:8px; gap:8px;">' +
+                '<div>Гүйлгээний утга: <b style="color:#4ade80; font-size:15px;">' + myPhone + '</b></div>' +
+                '<button type="button" onclick="copyTextDirect(\'' + myPhone + '\', \'Гүйлгээний утга\')" style="background:#22c55e; color:#000; border:none; padding:5px 10px; border-radius:6px; font-weight:bold; cursor:pointer; font-size:12px;">📋 Утга хуулах</button>' +
+            '</div>' +
+            '<div style="font-size:11px; color:#B0B3B8;">* Гүйлгээний утга дээр зөвхөн утасны дугаараа бичнэ үү. Хаан Банкны орлого ормогц таны койн автоматаар нэмэгдэнэ.</div>';
+        box.style.display = 'block';
+
+        if (typeof dbPayments !== 'undefined' && currentUser) {
+            dbPayments.unshift({
+                id: "pay_" + Date.now(), userName: currentUser.name, userPhone: currentUser.phone,
+                amount: amt, status: "pending", time: new Date().toLocaleTimeString()
+            });
+            if (typeof saveAllLocal === 'function') saveAllLocal();
+        }
+    };
+
+    // 2. Дэлгэц дээрх доод дүнг 5,000₮ болгох
+    setInterval(function() {
+        var inp = document.getElementById('coinAmountInput');
+        if (inp && (inp.placeholder === '1000' || inp.placeholder === '500')) inp.placeholder = '5000';
+        var panel = document.getElementById('panelCoins');
+        if (panel) {
+            panel.innerHTML = panel.innerHTML.replace(/Доод дүн (1,000|500)₮/g, 'Доод дүн 5,000₮');
+        }
+    }, 600);
+</script>
 </body>
 </html>
