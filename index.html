@@ -1505,17 +1505,26 @@
                         "<span style='font-size:12px; color:#B0B3B8;'>Төлөв: " + (bk.status === 'active' ? 'Баталгаажсан' : bk.status) + "</span>";
                     bBox.appendChild(infoDiv);
 
-                    if (bk.status === 'active') {
+                                       if (bk.status === 'active') {
+                        var btnGroup = document.createElement('div');
+                        btnGroup.style.display = 'flex'; btnGroup.style.gap = '6px'; btnGroup.style.flexWrap = 'wrap';
+
+                        var doneBtn = document.createElement('button'); doneBtn.type = 'button'; doneBtn.className = 'btn-success';
+                        doneBtn.textContent = "Үйлчилгээ авсан (Дуусгах)";
+                        doneBtn.onclick = function() { completeServiceBooking(bk.id); };
+
                         var cancelBtn = document.createElement('button'); cancelBtn.type = 'button'; cancelBtn.className = 'btn-danger';
                         cancelBtn.textContent = "Цаг цуцлах (-1,000 койн)";
                         cancelBtn.onclick = function() { cancelBookingWithPenalty(bk.id); };
-                        bBox.appendChild(cancelBtn);
+
+                        btnGroup.appendChild(doneBtn);
+                        btnGroup.appendChild(cancelBtn);
+                        bBox.appendChild(btnGroup);
                     }
                     container.appendChild(bBox);
                 });
             }
         }
-
         function updateProfileContacts() {
             var newPhone = document.getElementById('editProfPhone').value.trim();
             var newGmail = document.getElementById('editProfGmail').value.trim().toLowerCase();
