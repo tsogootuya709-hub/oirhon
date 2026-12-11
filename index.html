@@ -784,7 +784,6 @@
             if (isUnlocked) L.marker(pt).addTo(detMap).bindPopup(srv.name).openPopup();
             else L.circle(pt, { radius: 500, color: '#FF9900', fillColor: '#FF9900', fillOpacity: 0.25 }).addTo(detMap);
         }, 250);
-    }
 }
     function toggleFavoriteCurrent() {
         if (!currentUser || !activeDetailId) return;
