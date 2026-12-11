@@ -1777,6 +1777,78 @@
         object-fit: cover !important;
     }
 </style>
+<style>
+    /* Компьютер дээрх хэмжээ */
+    #rightSidebar {
+        position: fixed !important;
+        top: 66px !important;
+        right: 12px !important;
+        bottom: 12px !important;
+        width: 340px !important;
+        background: rgba(24, 25, 26, 0.92) !important;
+        backdrop-filter: blur(8px) !important;
+        border: 1px solid #3A3B3C !important;
+        border-radius: 12px !important;
+        padding: 10px !important;
+        overflow-y: auto !important;
+        z-index: 1000 !important;
+    }
 
+    /* Гар утсан дээрх тусгай тохиргоо (Баруун талд нарийхан, зүүн талын map чөлөөтэй) */
+    @media (max-width: 768px) {
+        #rightSidebar {
+            top: 98px !important;
+            right: 6px !important;
+            bottom: 6px !important;
+            width: 47vw !important;
+            min-width: 165px !important;
+            max-width: 210px !important;
+            padding: 6px !important;
+            border-radius: 10px !important;
+        }
+        #rightSidebar input,
+        #rightSidebar select {
+            font-size: 11px !important;
+            padding: 6px 8px !important;
+            margin-bottom: 6px !important;
+        }
+        #rightSidebar .card {
+            margin-bottom: 8px !important;
+            border-radius: 8px !important;
+        }
+        #rightSidebar .card-top {
+            height: 75px !important;
+        }
+        #rightSidebar .badge-slot,
+        #rightSidebar .badge-pro {
+            font-size: 9px !important;
+            padding: 2px 5px !important;
+        }
+        #rightSidebar .card-body {
+            padding: 6px !important;
+        }
+        #rightSidebar .card-cat {
+            font-size: 9px !important;
+            line-height: 1.2 !important;
+        }
+        #rightSidebar .card-cat span {
+            float: none !important;
+            display: block !important;
+            margin-top: 2px !important;
+        }
+        #rightSidebar .card-title {
+            font-size: 12px !important;
+            margin: 3px 0 !important;
+            line-height: 1.25 !important;
+        }
+        #rightSidebar .card-body div[style*="font-size:12px"] {
+            display: none !important; /* Утсан дээр илүү тайлбар мөрийг нууж цэвэрхэн болгоно */
+        }
+        #rightSidebar .card-bottom {
+            font-size: 11px !important;
+            margin-top: 4px !important;
+        }
+    }
+</style>
 </body>
 </html>
