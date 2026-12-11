@@ -992,7 +992,54 @@
                 cb.innerHTML += '<div class="box-item"><b>' + c.fromName + ' -> ' + c.target + ':</b> ' + c.text + '</div>';
             });
         }
+        // НҮҮР ХУУДАСНЫ ТАНИЛЦУУЛГА, ГАРЫН АВЛАГА & САЙТ АШИГЛАХ ЗААВАР
+        (function injectLandingGuide() {
+            var lp = document.getElementById('landingPage');
+            if (!lp || document.getElementById('landingGuideBox')) return;
 
+            lp.style.flexDirection = 'column';
+            lp.style.gap = '20px';
+            lp.style.padding = '30px 16px';
+
+            var guide = document.createElement('div');
+            guide.id = 'landingGuideBox';
+            guide.style.cssText = 'width:100%; max-width:860px; background:#18191A; border:1px solid #3A3B3C; border-radius:16px; padding:22px; color:#E4E6EB; box-shadow:0 12px 35px rgba(0,0,0,0.5);';
+            guide.innerHTML =
+                '<h2 style="color:#FF9900; font-size:20px; margin-bottom:8px;">📖 Oirhon.mn — Танилцуулга & Гарын авлага</h2>' +
+                '<p style="color:#B0B3B8; font-size:13px; line-height:1.5; margin-bottom:16px;">' +
+                    '<b>Oirhon.mn</b> нь таны одоо байгаа байршилд хамгийн ойр байрлах гоо сайхан, үсчин, авто угаалга, засвар, эмнэлэг болон бусад бүх төрлийн үйлчилгээг хиймэл дагуулын газрын зураг дээрээс харж, дугаар авалгүйгээр шууд цаг захиалах нэгдсэн систем юм.' +
+                '</p>' +
+                '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; margin-bottom:16px;">' +
+                    '<div style="background:#242526; border:1px solid #3A3B3C; border-radius:12px; padding:14px;">' +
+                        '<div style="color:#4ade80; font-weight:bold; font-size:14px; margin-bottom:6px;">👤 1. Үйлчлүүлэгч ашиглах заавар</div>' +
+                        '<ul style="font-size:12px; color:#D1D5DB; padding-left:16px; line-height:1.6;">' +
+                            '<li>Шинэ бүртгэл үүсгэхэд <b>+1,000 койн</b> үнэгүй орно.</li>' +
+                            '<li>Газрын зураг дээрх шар тойрог бүр дээр үйлчилгээний чиглэл, үнэ харагдана.</li>' +
+                            '<li>Гариг дээр дарж сул цагаа сонгоод <b>1,000 койноор</b> баталгаажуулна.</li>' +
+                            '<li>Захиалсны дараа байгууллагын <b>утас болон яг нарийн байршил</b> нээгдэнэ.</li>' +
+                        '</ul>' +
+                    '</div>' +
+                    '<div style="background:#242526; border:1px solid #3A3B3C; border-radius:12px; padding:14px;">' +
+                        '<div style="color:#FFD814; font-weight:bold; font-size:14px; margin-bottom:6px;">🏪 2. Үйлчилгээ үзүүлэгч ашиглах заавар</div>' +
+                        '<ul style="font-size:12px; color:#D1D5DB; padding-left:16px; line-height:1.6;">' +
+                            '<li>Бүртгүүлэхдээ <b>«Үйлчилгээ үзүүлэгч»</b> сонговол <b>+30,000 койн</b> бэлэгтэй.</li>' +
+                            '<li>7 хоногийн гариг бүрээр <b>Open / Close</b> эсвэл <b>Амрана</b> хуваариа оруулна.</li>' +
+                            '<li>Энгийн зар <b>29,900 койн</b> (14 хоног), <b>PRO зар 50,000 койн</b> (хамгийн дээр гарна).</li>' +
+                            '<li>Миний бүртгэл хэсгээс ирсэн захиалгаа хянаж, хугацаагаа сунгана.</li>' +
+                        '</ul>' +
+                    '</div>' +
+                    '<div style="background:#242526; border:1px solid #3A3B3C; border-radius:12px; padding:14px;">' +
+                        '<div style="color:#60a5fa; font-weight:bold; font-size:14px; margin-bottom:6px;">⚖️ 3. Цагийн хариуцлага & Урамшуулал</div>' +
+                        '<ul style="font-size:12px; color:#D1D5DB; padding-left:16px; line-height:1.6;">' +
+                            '<li>Цагтаа очсон бол <b>«Цаг баталгаажсан»</b> товчийг дарна.</li>' +
+                            '<li>Цуцлах бол шалтгаанаа илгээнэ; зөвшөөрвөл <b>торгуульгүй</b>.</li>' +
+                            '<li>Хэл сураггүй ирээгүй тал <b>1,000 койны торгууль</b> төлнө.</li>' +
+                            '<li>Найзаа урихад болон FB/IG Share хийхэд тус бүр <b>+50 койн</b> авна.</li>' +
+                        '</ul>' +
+                    '</div>' +
+                '</div>';
+            lp.appendChild(guide);
+        })();
         if (currentUser) enterMainSystem();
     </script>
 </body>
