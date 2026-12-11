@@ -1926,5 +1926,147 @@
     window.addEventListener('resize', lockSidebarRight);
     setInterval(lockSidebarRight, 1000);
 </script>
+    <style>
+    /* Компьютер дээр баруун талд цэвэрхэн */
+    #rightSidebar {
+        left: auto !important;
+        right: 10px !important;
+        top: 66px !important;
+        bottom: 10px !important;
+        width: 235px !important;
+        max-width: 235px !important;
+        background: rgba(20, 21, 22, 0.90) !important;
+        backdrop-filter: blur(8px) !important;
+        border: 1px solid #3A3B3C !important;
+        border-radius: 12px !important;
+        padding: 8px !important;
+        overflow-y: auto !important;
+        z-index: 1000 !important;
+    }
+
+    /* Гар утсан дээр илүү нарийхан + дээд цэснээс доош буулгасан */
+    @media (max-width: 768px) {
+        #rightSidebar {
+            left: auto !important;
+            right: 4px !important;
+            top: 124px !important;
+            bottom: 4px !important;
+            width: 34vw !important;
+            min-width: 122px !important;
+            max-width: 142px !important;
+            padding: 4px !important;
+            border-radius: 8px !important;
+        }
+        #rightSidebar input,
+        #rightSidebar select {
+            font-size: 9px !important;
+            padding: 3px 5px !important;
+            margin-bottom: 4px !important;
+        }
+        #rightSidebar .card {
+            margin-bottom: 5px !important;
+            border-radius: 6px !important;
+        }
+        #rightSidebar .card-top { height: 46px !important; }
+        #rightSidebar .badge-slot,
+        #rightSidebar .badge-pro {
+            font-size: 7px !important;
+            padding: 1px 3px !important;
+        }
+        #rightSidebar .card-body { padding: 4px !important; }
+        #rightSidebar .card-cat { font-size: 7.5px !important; line-height: 1.1 !important; }
+        #rightSidebar .card-cat span { float: none !important; display: block !important; margin-top: 1px !important; }
+        #rightSidebar .card-title { font-size: 9.5px !important; margin: 2px 0 !important; line-height: 1.15 !important; }
+        #rightSidebar .card-body div[style*="font-size:12px"] { display: none !important; }
+        #rightSidebar .card-bottom { font-size: 9px !important; margin-top: 2px !important; }
+    }
+
+    /* Газрын зураг дээрх шар тойргийн байнгын шошгоны загвар */
+    .oirhon-map-label {
+        background: rgba(20, 21, 22, 0.92) !important;
+        border: 1.5px solid #FF9900 !important;
+        color: #FFFFFF !important;
+        border-radius: 8px !important;
+        padding: 3px 7px !important;
+        font-size: 11px !important;
+        line-height: 1.25 !important;
+        text-align: center !important;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.6) !important;
+        pointer-events: auto !important;
+        cursor: pointer !important;
+    }
+    .oirhon-map-label::before {
+        border-top-color: #FF9900 !important;
+    }
+    @media (max-width: 768px) {
+        .oirhon-map-label {
+            font-size: 9.5px !important;
+            padding: 2px 5px !important;
+        }
+    }
+</style>
+
+<script>
+    // 1. Самбарын байрлал болон хэмжээг түгжих
+    function lockSidebarRight() {
+        var sb = document.getElementById('rightSidebar');
+        if (!sb) return;
+        var isMobile = window.innerWidth <= 768;
+        sb.style.setProperty('left', 'auto', 'important');
+        sb.style.setProperty('right', isMobile ? '4px' : '10px', 'important');
+        sb.style.setProperty('top', isMobile ? '124px' : '66px', 'important');
+        sb.style.setProperty('width', isMobile ? '34vw' : '235px', 'important');
+        if (isMobile) {
+            sb.style.setProperty('min-width', '122px', 'important');
+            sb.style.setProperty('max-width', '142px', 'important');
+        }
+    }
+    lockSidebarRight();
+    window.addEventListener('resize', lockSidebarRight);
+    setInterval(lockSidebarRight, 1000);
+
+    // 2. Шар тойрог бүр дээр Үйлчилгээний чиглэл + Үнэ ханш байнга харагдуулах
+    window.refreshMapMarkers = function() {
+        if (!bgMap || !bgMarkers) return;
+        bgMarkers.clearLayers();
+        var now = Date.now();
+        dbServices.forEach(function(srv) {
+            if (srv.expiresAt && now > srv.expiresAt) return;
+            var isBookedByMe = dbBookings.some(function(b) {
+                return b.serviceId === srv.id && currentUser && b.custPhone === currentUser.phone && b.status === 'active';
+            });
+            var pt = [srv.lat, srv.lng];
+            var priceText = Number(srv.price || 0).toLocaleString() + "₮";
+            var labelHtml =
+                '<div style="color:#FF9900; font-weight:bold;">' + (srv.category || 'Үйлчилгээ') + '</div>' +
+                '<div style="color:#FFD814; font-weight:bold;">' + priceText + '</div>';
+
+            var layerObj;
+            if (isBookedByMe || isAdminMode || (currentUser && srv.ownerPhone === currentUser.phone)) {
+                layerObj = L.marker(pt).addTo(bgMarkers);
+            } else {
+                layerObj = L.circle(pt, {
+                    radius: 500,
+                    color: '#FF9900',
+                    fillColor: '#FF9900',
+                    fillOpacity: 0.24
+                }).addTo(bgMarkers);
+            }
+
+            layerObj.bindTooltip(labelHtml, {
+                permanent: true,
+                direction: 'top',
+                className: 'oirhon-map-label',
+                offset: [0, -6]
+            });
+
+            layerObj.on('click', function() {
+                openServiceDetail(srv.id);
+            });
+        });
+    };
+
+    if (typeof refreshMapMarkers === 'function') refreshMapMarkers();
+</script>
 </body>
 </html>
