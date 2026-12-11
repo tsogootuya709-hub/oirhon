@@ -1743,5 +1743,40 @@
     .slot-free.selected { background: #22c55e; color: #000; box-shadow: 0 0 0 2px #fff; }
     .slot-busy { background: #3f1d1d; color: #f87171; border: 1px solid #ef4444; padding: 8px 12px; border-radius: 8px; cursor: not-allowed; opacity: 0.7; }
 </style>
+    <style>
+    #rightSidebar {
+        position: fixed !important;
+        top: 66px !important;
+        right: 14px !important;
+        bottom: 14px !important;
+        width: 360px !important;
+        max-width: calc(100vw - 28px) !important;
+        background: rgba(24, 25, 26, 0.94) !important;
+        backdrop-filter: blur(10px) !important;
+        border: 1px solid #3A3B3C !important;
+        border-radius: 14px !important;
+        padding: 14px !important;
+        overflow-y: auto !important;
+        z-index: 1000 !important;
+    }
+    #rightSidebar .card {
+        background: #242526 !important;
+        border: 1px solid #3A3B3C !important;
+        border-radius: 12px !important;
+        overflow: hidden !important;
+        margin-bottom: 12px !important;
+        cursor: pointer !important;
+    }
+    #rightSidebar .card-top {
+        position: relative !important;
+        height: 140px !important;
+    }
+    #rightSidebar .card-top img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+    }
+</style>
+
 </body>
 </html>
