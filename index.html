@@ -1479,13 +1479,12 @@
             container.appendChild(bkTitle);
 
             var myBookings = dbBookings.filter(function(b) { return b.custPhone === currentUser.phone || b.provPhone === currentUser.phone; });
-                       if (myBookings.length === 0) {
+                                   if (myBookings.length === 0) {
                 var emptyP = document.createElement('p'); emptyP.style.color = '#B0B3B8';
                 emptyP.textContent = "Одоогоор захиалсан цаг байхгүй байна.";
                 container.appendChild(emptyP);
             } else {
                 myBookings.forEach(function(bk) {
-
                     var bBox = document.createElement('div'); bBox.className = 'box-item';
                     bBox.style.display = 'flex'; bBox.style.justifyContent = 'space-between'; bBox.style.alignItems = 'center'; bBox.style.flexWrap = 'wrap'; bBox.style.gap = '8px';
                     var infoDiv = document.createElement('div');
@@ -1494,7 +1493,7 @@
                         "<span style='font-size:12px; color:#B0B3B8;'>Төлөв: " + (bk.status === 'active' ? 'Баталгаажсан' : bk.status) + "</span>";
                     bBox.appendChild(infoDiv);
 
-                                       if (bk.status === 'active') {
+                    if (bk.status === 'active') {
                         var btnGroup = document.createElement('div');
                         btnGroup.style.display = 'flex'; btnGroup.style.gap = '6px'; btnGroup.style.flexWrap = 'wrap';
 
@@ -1511,10 +1510,9 @@
                         bBox.appendChild(btnGroup);
                     }
                     container.appendChild(bBox);
-                               });
+                });
             }
         }
-            }
         function updateProfileContacts() {
             var newPhone = document.getElementById('editProfPhone').value.trim();
             var newGmail = document.getElementById('editProfGmail').value.trim().toLowerCase();
