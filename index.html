@@ -1209,7 +1209,7 @@
             setTimeout(function() { bgMap.invalidateSize(); refreshMapMarkers(); }, 250);
         }
 
-        function refreshMapMarkers() {
+               function refreshMapMarkers() {
             if (!bgMap || !bgMarkers) return;
             bgMarkers.clearLayers();
             var now = Date.now();
@@ -1217,11 +1217,15 @@
                 if (srv.expiresAt && now > srv.expiresAt) return;
                 var isBookedByMe = dbBookings.some(function(b) { return b.serviceId === srv.id && b.custPhone === currentUser.phone && b.status === 'active'; });
                 var pt = new Array(srv.lat, srv.lng);
+                var layerObj;
                 if (isBookedByMe || isAdminMode || srv.ownerPhone === currentUser.phone) {
-                    L.marker(pt).addTo(bgMarkers).bindPopup(srv.name + " (" + srv.price + "₮)");
+                    layerObj = L.marker(pt).addTo(bgMarkers).bindTooltip(srv.name + " (" + Number(srv.price).toLocaleString() + "₮)");
                 } else {
-                    L.circle(pt, { radius: 500, color: '#FF9900', fillColor: '#FF9900', fillOpacity: 0.2 }).addTo(bgMarkers).bindPopup(srv.name + " (500м бүс)");
+                    layerObj = L.circle(pt, { radius: 500, color: '#FF9900', fillColor: '#FF9900', fillOpacity: 0.22 }).addTo(bgMarkers).bindTooltip(srv.name + " — Дэлгэрэнгүй үзэх");
                 }
+                layerObj.on('click', function() {
+                    openServiceDetail(srv.id);
+                });
             });
         }
 
