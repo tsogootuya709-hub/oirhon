@@ -586,7 +586,7 @@
                 card.className = srv.isPro ? 'card pro-card' : 'card';
                 card.onclick = function() { openServiceDetail(srv.id); };
                 card.innerHTML =
-                    '<div class="card-top"><img src="' + (srv.image || defaultImg) + '" onerror="this.src=defaultImg">' +
+                                       '<div class="card-top"><img src="' + (srv.image || defaultImg) + '" onerror="this.style.display=\'none\'">' +
                     '<span class="badge-slot">Цаг захиалах</span>' +
                     (srv.isPro ? '<span class="badge-pro">PRO</span>' : '') + '</div>' +
                     '<div class="card-body"><div class="card-cat">' + srv.category + '</div>' +
