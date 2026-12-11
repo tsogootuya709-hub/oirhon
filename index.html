@@ -1681,5 +1681,67 @@
             document.getElementById(id).style.display = 'none';
         }
     </script>
+    <div id="detailModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:99999; overflow-y:auto; padding:20px;">
+    <div style="max-width:680px; margin:20px auto; background:#18191A; border:1px solid #3A3B3C; border-radius:14px; padding:20px; color:#E4E6EB; position:relative;">
+        <button type="button" onclick="closeModal('detailModal')" style="position:absolute; top:14px; right:14px; background:#3A3B3C; color:#fff; border:none; border-radius:8px; padding:6px 12px; cursor:pointer; font-weight:bold;">✕ Хаах</button>
+
+        <div id="detGallery" style="display:flex; gap:10px; overflow-x:auto; margin-bottom:14px; padding-top:10px;"></div>
+
+        <div id="detCat" style="color:#FF9900; font-size:12px; font-weight:bold; text-transform:uppercase;"></div>
+        <h2 id="detName" style="margin:4px 0 8px 0; font-size:22px;"></h2>
+        <div style="font-size:18px; font-weight:bold; color:#FFD814; margin-bottom:10px;">Үнэ: <span id="detPrice"></span></div>
+        <p id="detDesc" style="color:#B0B3B8; font-size:14px; line-height:1.5; margin-bottom:16px;"></p>
+
+        <!-- Нууцлагдсан хэсэг (Захиалахаас өмнө) -->
+        <div id="lockedContactBox" style="background:#242526; border:1px dashed #FF9900; padding:12px; border-radius:10px; margin-bottom:16px; font-size:13px; color:#FFD814;">
+            🔒 Утасны дугаар болон яг нарийн байршил нь <b>1,000 койноор цаг захиалсны дараа</b> шууд нээгдэнэ.
+        </div>
+
+        <!-- Нээгдсэн хэсэг (Захиалсны дараа) -->
+        <div id="unlockedContactBox" style="display:none; background:#143622; border:1px solid #22c55e; padding:12px; border-radius:10px; margin-bottom:16px;">
+            <div style="font-size:14px; margin-bottom:8px;">📞 Утас: <b id="detPhone" style="font-size:16px; color:#4ade80;"></b></div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a id="detCallBtn" href="#" style="background:#22c55e; color:#000; padding:8px 14px; border-radius:8px; text-decoration:none; font-weight:bold; font-size:13px;">📞 Шууд залгах</a>
+                <a id="detRouteBtn" href="#" target="_blank" style="background:#2D88FF; color:#fff; padding:8px 14px; border-radius:8px; text-decoration:none; font-weight:bold; font-size:13px;">🗺️ Google Maps зам заах</a>
+            </div>
+        </div>
+
+        <!-- Цагийн хуваарь ба Сул цагууд -->
+        <h4 style="margin-bottom:8px; font-size:15px;">🕒 Ажиллах хуваарь ба Сул цаг сонгох:</h4>
+        <div id="detSlots" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;"></div>
+
+        <button type="button" onclick="confirmBooking()" style="width:100%; background:#FF9900; color:#000; border:none; padding:12px; border-radius:10px; font-weight:bold; font-size:15px; cursor:pointer; margin-bottom:18px;">
+            ✅ Сонгосон цагийг баталгаажуулах (1,000 койн)
+        </button>
+
+        <!-- Газрын зураг -->
+        <div id="detMapTitle" style="font-size:13px; color:#B0B3B8; margin-bottom:6px;"></div>
+        <div id="detailMap" style="height:220px; width:100%; border-radius:10px; margin-bottom:18px; border:1px solid #3A3B3C;"></div>
+
+        <!-- Сэтгэгдэл -->
+        <h4 style="margin-bottom:8px; font-size:15px;">⭐ Сэтгэгдэл ба Үнэлгээ</h4>
+        <form onsubmit="addServiceComment(event)" style="margin-bottom:12px;">
+            <div id="commentStarPicker" style="margin-bottom:6px;">
+                <button type="button" class="star-btn active" onclick="setCommentRating(1)">⭐</button>
+                <button type="button" class="star-btn active" onclick="setCommentRating(2)">⭐</button>
+                <button type="button" class="star-btn active" onclick="setCommentRating(3)">⭐</button>
+                <button type="button" class="star-btn active" onclick="setCommentRating(4)">⭐</button>
+                <button type="button" class="star-btn active" onclick="setCommentRating(5)">⭐</button>
+            </div>
+            <div style="display:flex; gap:8px;">
+                <input type="text" id="newCommentInput" placeholder="Сэтгэгдэл бичих..." style="flex:1; padding:8px 12px; border-radius:8px; border:1px solid #3A3B3C; background:#242526; color:#fff;">
+                <button type="submit" style="background:#2D88FF; color:#fff; border:none; padding:8px 14px; border-radius:8px; font-weight:bold; cursor:pointer;">Илгээх</button>
+            </div>
+        </form>
+        <div id="detComments"></div>
+    </div>
+</div>
+
+<style>
+    #detGallery img { width: 150px; height: 110px; object-fit: cover; border-radius: 8px; border: 1px solid #3A3B3C; }
+    .slot-free { background: #14532d; color: #4ade80; border: 1px solid #22c55e; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    .slot-free.selected { background: #22c55e; color: #000; box-shadow: 0 0 0 2px #fff; }
+    .slot-busy { background: #3f1d1d; color: #f87171; border: 1px solid #ef4444; padding: 8px 12px; border-radius: 8px; cursor: not-allowed; opacity: 0.7; }
+</style>
 </body>
 </html>
