@@ -2195,5 +2195,105 @@
                 incoming.forEach(function(b) {
                     var item = document.createElement('div');
                     item.style.cssText = 'background:#242526; border:1px solid #3A3B3C; border-radius:10px; padding:10px 12px; margin-bottom:8px;';
+                    <script>
+    // 1. 6 оронтой урилгын код үүсгэх ба харуулах
+    function ensureUserInviteCode() {
+        if (!currentUser) return;
+        if (!currentUser.inviteCode || currentUser.inviteCode === '------') {
+            var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            var code = '';
+            for (var i = 0; i < 6; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            currentUser.inviteCode = code;
+            var uDb = dbUsers.find(function(u) { return u.phone === currentUser.phone; });
+            if (uDb) uDb.inviteCode = code;
+            if (typeof saveAllLocal === 'function') saveAllLocal();
+        }
+    }
+
+    // 2. "Койн +" цонхыг нээхэд 6 оронтой код болон үлдэгдлийг яг зөв харуулах
+    var origRenderCoins = window.renderCoinsPanel;
+    window.renderCoinsPanel = function() {
+        ensureUserInviteCode();
+        if (typeof origRenderCoins === 'function') origRenderCoins();
+
+        // Дэлгэц дээрх бүх "------" эсвэл код харуулах хэсгийг шинэчлэх
+        var codeEl = document.getElementById('myInviteCodeText');
+        if (codeEl && currentUser) codeEl.textContent = currentUser.inviteCode;
+
+        var panel = document.getElementById('panelCoins');
+        if (panel && currentUser) {
+            panel.innerHTML = panel.innerHTML.replace(/------/g, currentUser.inviteCode);
+            // Үлдэгдэл 0 гэж харагдаж байвал жинхэнэ койноор солино
+            var zeroMatches = panel.querySelectorAll('span, b, div');
+            zeroMatches.forEach(function(el) {
+                if (el.children.length === 0 && el.textContent.trim() === '0 Койн') {
+                    el.textContent = Number(currentUser.coins).toLocaleString() + ' Койн';
+                }
+            });
+        }
+    };
+
+    // 3. Шинээр бүртгүүлэх цонх дээр "Урилгын код" оруулах нүд байхгүй бол нэмэх
+    function injectReferralInputToRegister() {
+        if (document.getElementById('regReferralCodeInput')) return;
+        var regForms = document.querySelectorAll('#landingPage form, #registerModal form, #authModal form');
+        regForms.forEach(function(f) {
+            var txt = f.textContent || '';
+            if (txt.indexOf('Бүртгүүлэх') !== -1 && !f.querySelector('#regReferralCodeInput')) {
+                var btn = f.querySelector('button[type="submit"], button');
+                var inp = document.createElement('input');
+                inp.type = 'text';
+                inp.id = 'regReferralCodeInput';
+                inp.placeholder = 'Найзын урилгын код (6 оронтой - заавал биш)';
+                inp.maxLength = 6;
+                inp.style.cssText = 'width:100%; padding:10px; margin-bottom:10px; border-radius:8px; border:1px dashed #FFD814; background:#242526; color:#FFD814; text-transform:uppercase; font-weight:bold;';
+                if (btn) f.insertBefore(inp, btn);
+                else f.appendChild(inp);
+            }
+        });
+    }
+    setInterval(injectReferralInputToRegister, 800);
+
+    // 4. Шинэ хэрэглэгч бүртгэгдэх үед урилгын кодыг шалгаж хоёр талд +50 койн өгөх
+    var lastCheckedUserCount = dbUsers.length;
+    setInterval(function() {
+        ensureUserInviteCode();
+        if (dbUsers.length > lastCheckedUserCount) {
+            lastCheckedUserCount = dbUsers.length;
+            var newestUser = dbUsers[0] || dbUsers[dbUsers.length - 1];
+            var refInp = document.getElementById('regReferralCodeInput');
+            var enteredCode = refInp ? refInp.value.trim().toUpperCase() : '';
+
+            if (newestUser && enteredCode.length === 6 && !newestUser._referralProcessed) {
+                newestUser._referralProcessed = true;
+                var inviter = dbUsers.find(function(u) {
+                    return u.inviteCode && u.inviteCode.toUpperCase() === enteredCode && u.phone !== newestUser.phone;
+                });
+
+                if (inviter) {
+                    var today = new Date().toISOString().slice(0, 10);
+                    if (inviter.lastInviteDate !== today) {
+                        inviter.lastInviteDate = today;
+                        inviter.invitesToday = 0;
+                    }
+                    if ((inviter.invitesToday || 0) < 10) {
+                        inviter.invitesToday = (inviter.invitesToday || 0) + 1;
+                        inviter.coins = Number(inviter.coins || 0) + 50;
+                        newestUser.coins = Number(newestUser.coins || 0) + 50;
+                        if (currentUser && currentUser.phone === newestUser.phone) {
+                            currentUser.coins = newestUser.coins;
+                            var topC = document.getElementById('topCoinDisplay');
+                            if (topC) topC.textContent = Number(currentUser.coins).toLocaleString();
+                        }
+                        if (typeof saveAllLocal === 'function') saveAllLocal();
+                        alert("Урилгын код амжилттай! Танд +50 койн, урьсан найзад тань +50 койн орлоо!");
+                    }
+                }
+            }
+        }
+    }, 600);
+</script>
 </body>
 </html>
