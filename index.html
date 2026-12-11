@@ -2068,5 +2068,132 @@
 
     if (typeof refreshMapMarkers === 'function') refreshMapMarkers();
 </script>
+    <!-- МИНИЙ БҮРТГЭЛ ЦОНХ (#panelProfile) -->
+<div id="panelProfile" style="display:none; position:fixed; top:66px; left:50%; transform:translateX(-50%); width:94%; max-width:760px; max-height:calc(100vh - 80px); overflow-y:auto; background:#18191A; border:1px solid #3A3B3C; border-radius:14px; padding:18px; color:#E4E6EB; z-index:2000;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="margin:0; font-size:19px;">👤 Миний бүртгэл</h3>
+        <button type="button" onclick="showMainView('map')" style="background:#3A3B3C; color:#fff; border:none; padding:6px 12px; border-radius:8px; cursor:pointer; font-weight:bold;">✕ Газрын зураг руу буцах</button>
+    </div>
+    <div id="profileContentBox"></div>
+</div>
+
+<!-- КОЙН ЦЭНЭГЛЭХ БА УРИЛГЫН КОД ЦОНХ (#panelCoins) -->
+<div id="panelCoins" style="display:none; position:fixed; top:66px; left:50%; transform:translateX(-50%); width:94%; max-width:640px; max-height:calc(100vh - 80px); overflow-y:auto; background:#18191A; border:1px solid #3A3B3C; border-radius:14px; padding:18px; color:#E4E6EB; z-index:2000;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="margin:0; font-size:19px;">🪙 Койн цэнэглэх & Урамшуулал</h3>
+        <button type="button" onclick="showMainView('map')" style="background:#3A3B3C; color:#fff; border:none; padding:6px 12px; border-radius:8px; cursor:pointer; font-weight:bold;">✕ Хаах</button>
+    </div>
+
+    <div class="box-item" style="margin-bottom:12px;">
+        <div style="font-size:13px; color:#B0B3B8;">Таны урилгын код (Найзаа уриад койн аваарай):</div>
+        <div style="display:flex; align-items:center; gap:10px; margin-top:6px;">
+            <b id="myInviteCodeText" style="font-size:18px; color:#FFD814; letter-spacing:1px;"></b>
+            <button type="button" onclick="copyMyInviteCode()" style="background:#2D88FF; color:#fff; border:none; padding:5px 10px; border-radius:6px; cursor:pointer; font-size:12px;">Хуулах</button>
+        </div>
+        <div style="font-size:12px; color:#4ade80; margin-top:4px;">Өнөөдөр урьсан тоо: <b id="todayInvitesCount">0</b></div>
+    </div>
+
+    <div class="box-item" style="margin-bottom:12px;">
+        <div style="font-size:13px; margin-bottom:8px;">Өдөр бүр шэйр хийгээд <b>+100 койн</b> авах:</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" onclick="claimSocialShare('facebook')" style="background:#1877F2; color:#fff; border:none; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:bold;">Facebook шэйр (+100)</button>
+            <button type="button" onclick="claimSocialShare('instagram')" style="background:#E1306C; color:#fff; border:none; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:bold;">Instagram шэйр (+100)</button>
+        </div>
+    </div>
+
+    <form onsubmit="submitCoinRequest(event)" class="box-item">
+        <div style="font-size:13px; margin-bottom:8px;">Дансаар шилжүүлж койн авах (1₮ = 1 койн):</div>
+        <input type="number" id="coinAmountInput" placeholder="Авах койны дүн (жишээ нь: 5000)" style="width:100%; padding:9px; border-radius:8px; border:1px solid #3A3B3C; background:#242526; color:#fff; margin-bottom:8px;">
+        <button type="submit" style="width:100%; background:#FF9900; color:#000; border:none; padding:10px; border-radius:8px; font-weight:bold; cursor:pointer;">Хүсэлт илгээх</button>
+    </form>
+</div>
+
+<script>
+    // Миний бүртгэл доторх бүх мэдээлэл + захиалгуудыг бүрэн харуулах шинэчилсэн функц
+    window.renderProfilePanel = function() {
+        var box = document.getElementById('profileContentBox');
+        if (!box || !currentUser) return;
+        box.innerHTML = '';
+
+        // 1. Хэрэглэгчийн үндсэн мэдээлэл
+        var infoDiv = document.createElement('div');
+        infoDiv.className = 'box-item';
+        infoDiv.style.cssText = 'background:#242526; border:1px solid #3A3B3C; border-radius:10px; padding:12px; margin-bottom:14px;';
+        infoDiv.innerHTML =
+            '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">' +
+            '<div><b style="font-size:17px;">' + currentUser.name + '</b>' +
+            '<div style="color:#B0B3B8; font-size:13px; margin-top:4px;">Утас: <b>' + currentUser.phone + '</b> | Gmail: <b>' + (currentUser.gmail || 'Бүртгэлгүй') + '</b></div></div>' +
+            '<div style="color:#FFD814; font-weight:bold; font-size:16px;">Үлдэгдэл: ' + Number(currentUser.coins).toLocaleString() + ' койн</div>' +
+            '</div>';
+        box.appendChild(infoDiv);
+
+        // 2. Үйлчилгээ үзүүлэгчийн зарууд + сунгалт + PRO
+        if (currentUser.role === 'provider') {
+            var mySrvs = dbServices.filter(function(s) { return s.ownerPhone === currentUser.phone; });
+            var srvHeader = document.createElement('div');
+            srvHeader.style.cssText = 'display:flex; justify-content:space-between; align-items:center; margin:12px 0 8px 0;';
+            srvHeader.innerHTML = '<h4 style="margin:0;">🏪 Миний байршуулсан зарууд (' + mySrvs.length + ')</h4>' +
+                '<button type="button" onclick="openProviderSetup()" style="background:#22c55e; color:#000; border:none; padding:6px 12px; border-radius:8px; font-weight:bold; cursor:pointer; font-size:12px;">+ Шинэ зар нэмэх</button>';
+            box.appendChild(srvHeader);
+
+            mySrvs.forEach(function(srv) {
+                var daysLeft = srv.expiresAt ? Math.max(0, Math.ceil((srv.expiresAt - Date.now()) / (24 * 60 * 60 * 1000))) : 14;
+                var isExp = srv.expiresAt && Date.now() > srv.expiresAt;
+                var card = document.createElement('div');
+                card.style.cssText = 'background:#242526; border:1px solid #3A3B3C; border-radius:10px; padding:12px; margin-bottom:10px;';
+                card.innerHTML =
+                    '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">' +
+                    '<div><b>' + srv.name + '</b> ' + (srv.isPro ? '<span style="color:#FF9900; font-weight:bold;">[PRO]</span>' : '') +
+                    '<div style="font-size:12px; color:' + (isExp ? '#ff6b6b' : '#4ade80') + '; margin-top:4px;">' +
+                    (isExp ? 'Хугацаа дууссан (Жагсаалтаас хасагдсан)' : 'Хүчинтэй хугацаа: ' + daysLeft + ' хоног үлдсэн') + '</div></div>' +
+                    '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+                    '<button type="button" onclick="renewMyService(\'' + srv.id + '\')" style="background:#FF9900; color:#000; border:none; padding:6px 10px; border-radius:7px; font-weight:bold; cursor:pointer; font-size:12px;">14 хоног сунгах (29,900 койн)</button>' +
+                    (!srv.isPro ? '<button type="button" onclick="upgradeServiceToPro(\'' + srv.id + '\')" style="background:#2D88FF; color:#fff; border:none; padding:6px 10px; border-radius:7px; font-weight:bold; cursor:pointer; font-size:12px;">PRO болгох (50,000 койн)</button>' : '') +
+                    '</div></div>';
+                box.appendChild(card);
+            });
+        }
+
+        // 3. Миний захиалсан цагууд (Үйлчлүүлэгч)
+        var myBookings = dbBookings.filter(function(b) { return b.custPhone === currentUser.phone; });
+        var bkTitle = document.createElement('h4');
+        bkTitle.style.cssText = 'margin:14px 0 8px 0;';
+        bkTitle.textContent = '📅 Миний захиалсан цагууд (' + myBookings.length + ')';
+        box.appendChild(bkTitle);
+
+        if (myBookings.length === 0) {
+            var emptyBk = document.createElement('p');
+            emptyBk.style.cssText = 'color:#B0B3B8; font-size:13px;';
+            emptyBk.textContent = 'Одоогоор захиалсан цаг байхгүй байна.';
+            box.appendChild(emptyBk);
+        } else {
+            myBookings.forEach(function(b) {
+                var item = document.createElement('div');
+                item.style.cssText = 'background:#242526; border:1px solid #3A3B3C; border-radius:10px; padding:10px 12px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;';
+                item.innerHTML =
+                    '<div><b>' + b.serviceName + '</b> — <span style="color:#4ade80;">' + b.time + '</span>' +
+                    '<div style="font-size:12px; color:#B0B3B8; margin-top:3px;">Төлөв: ' + (b.status === 'active' ? 'Идэвхтэй' : 'Дууссан') + '</div></div>' +
+                    '<button type="button" onclick="showMainView(\'map\'); openServiceDetail(\'' + b.serviceId + '\');" style="background:#2D88FF; color:#fff; border:none; padding:6px 10px; border-radius:7px; cursor:pointer; font-size:12px;">Утас & Байршил харах</button>';
+                box.appendChild(item);
+            });
+        }
+
+        // 4. Надад ирсэн захиалгууд (Үйлчилгээ үзүүлэгч)
+        if (currentUser.role === 'provider') {
+            var incoming = dbBookings.filter(function(b) { return b.provPhone === currentUser.phone; });
+            var incTitle = document.createElement('h4');
+            incTitle.style.cssText = 'margin:14px 0 8px 0;';
+            incTitle.textContent = '🔔 Надад ирсэн захиалгууд (' + incoming.length + ')';
+            box.appendChild(incTitle);
+
+            if (incoming.length === 0) {
+                var emptyInc = document.createElement('p');
+                emptyInc.style.cssText = 'color:#B0B3B8; font-size:13px;';
+                emptyInc.textContent = 'Одоогоор ирсэн захиалга алга.';
+                box.appendChild(emptyInc);
+            } else {
+                incoming.forEach(function(b) {
+                    var item = document.createElement('div');
+                    item.style.cssText = 'background:#242526; border:1px solid #3A3B3C; border-radius:10px; padding:10px 12px; margin-bottom:8px;';
 </body>
 </html>
