@@ -94,6 +94,15 @@
         .day-circle.saved-open { background: #31A24C; }
         .day-circle.saved-rest { background: #dc2626; }
         .day-editor-box { background: #242526; border: 1px solid #3E4042; border-radius: 12px; padding: 14px; margin-top: 10px; }
+                .star-picker { display: flex; gap: 6px; margin-bottom: 8px; }
+        .star-btn { background: #18191A; border: 1px solid #3E4042; color: #777; font-size: 20px; padding: 4px 10px; border-radius: 8px; cursor: pointer; }
+        .star-btn.active { color: #FFD814; border-color: #FFD814; background: rgba(255, 216, 20, 0.12); }
+        @media (max-width: 768px) {
+            .right-sidebar { position: fixed; top: auto; bottom: 0; left: 0; right: 0; width: 100%; max-width: 100%; max-height: 48vh; border-radius: 18px 18px 0 0; padding: 12px; z-index: 900; }
+            .center-panel { margin: 10px; padding: 15px; }
+            .modal-card { padding: 15px; margin: 5px; }
+            .nav-wrap { justify-content: center; }
+        }
     </style>
 </head>
 <body>
@@ -473,27 +482,17 @@
                 <b style="color: #4ade80;">Таны захиалга баталгаажлаа!</b><br>
                 Утасны дугаар: <b id="detPhone" style="color: #fff; font-size: 16px;"></b><br>
                 <div style="display: flex; gap: 8px; margin-top: 8px;">
-                    <a id="detCallBtn" href="#" class="btn-amazon" style="flex: 1; text-align: center; text-decoration: none; background: #2D88FF; color: #fff;">Шууд залгах</a>
-                    <a id="detRouteBtn" href="#" target="_blank" class="btn-amazon" style="flex: 1; text-align: center; text-decoration: none; background: #31A24C; color: #fff;">Зам заалгах (Maps)</a>
+                                    <div class="star-picker" id="commentStarPicker">
+                    <button type="button" class="star-btn active" onclick="setCommentRating(1)">★</button>
+                    <button type="button" class="star-btn active" onclick="setCommentRating(2)">★</button>
+                    <button type="button" class="star-btn active" onclick="setCommentRating(3)">★</button>
+                    <button type="button" class="star-btn active" onclick="setCommentRating(4)">★</button>
+                    <button type="button" class="star-btn active" onclick="setCommentRating(5)">★</button>
                 </div>
-            </div>
-
-            <div id="lockedContactBox" style="background: #2c241d; border: 1px solid #FF9900; padding: 10px; border-radius: 10px; margin-bottom: 14px; font-size: 13px; color: #FFD814;">
-                Нууцлалын хамгаалалт: Цаг захиалж <b>1,000 койн</b> төлөхөөс өмнө тухайн газрын утасны дугаар болон яг байршил нууцлагдаж, зөвхөн <b>500м радиус</b> бүс харагдана.
-            </div>
-
-            <h4>Цагийн хуваарь (Ногоон = Сул цаг, Улаан = Ажилтай цаг):</h4>
-            <div class="slots-wrap" id="detSlots"></div>
-            <button type="button" class="btn-amazon" id="btnBookSlot" onclick="confirmBooking()" style="width: 100%; padding: 11px; margin-bottom: 16px;">Сонгосон цагийг захиалах (1,000 койн)</button>
-
-            <h4 id="detMapTitle">Байршил (500м радиус бүс):</h4>
-            <div id="detailMap"></div>
-
-            <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #3E4042;">
-                <h4 style="margin-bottom: 10px;">Үйлчлүүлэгчдийн сэтгэгдэл</h4>
-                <div id="detComments"></div>
-                <form onsubmit="addServiceComment(event)" style="margin-top: 10px; display: flex; gap: 8px;">
+                <form onsubmit="addServiceComment(event)" style="display: flex; gap: 8px;">
                     <input type="text" id="newCommentInput" class="input-dark" placeholder="Сэтгэгдэл бичих..." required>
+                    <button type="submit" class="btn-amazon">Илгээх</button>
+                </form>
                     <button type="submit" class="btn-amazon">Илгээх</button>
                 </form>
             </div>
@@ -1158,10 +1157,38 @@
             if (view === 'admin') renderAdminPanel();
         }
 
+              var userCurrentLat = 47.9184;
+        var userCurrentLng = 106.9177;
+
+        function calcDistanceMeters(lat1, lng1, lat2, lng2) {
+            var R = 6371000;
+            var dLat = (lat2 - lat1) * Math.PI / 180;
+            var dLng = (lng2 - lng1) * Math.PI / 180;
+            var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                    Math.sin(dLng / 2) * Math.sin(dLng / 2);
+            return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+        }
+
+        function formatDistanceText(meters) {
+            if (meters < 1000) return meters + "м зайтай";
+            return (meters / 1000).toFixed(1) + " км зайтай";
+        }
+
+        function getServiceAverageRating(srv) {
+            if (!srv.comments || srv.comments.length === 0) return "Шинэ";
+            var sum = 0, cnt = 0;
+            srv.comments.forEach(function(c) {
+                if (c.rating) { sum += Number(c.rating); cnt++; }
+            });
+            if (cnt === 0) return "5.0";
+            return (sum / cnt).toFixed(1);
+        }
+
         function initSatelliteMap() {
             if (typeof L === 'undefined') return;
             if (!bgMap) {
-                var pt = new Array(47.9184, 106.9177);
+                var pt = new Array(userCurrentLat, userCurrentLng);
                 bgMap = L.map('bgSatelliteMap', { zoomControl: false }).setView(pt, 14);
                 L.tileLayer(satUrl, { attribution: 'Хиймэл дагуулын зураг' }).addTo(bgMap);
                 L.control.zoom({ position: 'bottomleft' }).addTo(bgMap);
@@ -1169,10 +1196,13 @@
 
                 if (navigator.geolocation) {
                     navigator.geolocation.getCurrentPosition(function(pos) {
-                        var uPt = new Array(pos.coords.latitude, pos.coords.longitude);
+                        userCurrentLat = pos.coords.latitude;
+                        userCurrentLng = pos.coords.longitude;
+                        var uPt = new Array(userCurrentLat, userCurrentLng);
                         bgMap.setView(uPt, 15);
                         L.circleMarker(uPt, { radius: 9, fillColor: "#2D88FF", color: "#FFFFFF", weight: 3, fillOpacity: 1 })
                             .addTo(bgMap).bindPopup("Таны одоо байгаа байршил").openPopup();
+                        renderListings();
                     });
                 }
             }
@@ -1205,15 +1235,22 @@
             var filtered = dbServices.filter(function(s) {
                 var active = !s.expiresAt || now <= s.expiresAt;
                 return active && (s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q)) && (cat === 'all' || s.category === cat);
+            }).map(function(s) {
+                s._distMeters = calcDistanceMeters(userCurrentLat, userCurrentLng, s.lat, s.lng);
+                return s;
             });
 
-            var proList = filtered.filter(function(s) { return s.isPro; });
-            var normalList = filtered.filter(function(s) { return !s.isPro; }).sort(function() { return Math.random() - 0.5; });
+            var proList = filtered.filter(function(s) { return s.isPro; }).sort(function(a, b) { return a._distMeters - b._distMeters; });
+            var normalList = filtered.filter(function(s) { return !s.isPro; }).sort(function(a, b) { return a._distMeters - b._distMeters; });
             var finalList = proList.concat(normalList);
 
             finalList.forEach(function(srv) {
                 var freeCount = srv.schedule.filter(function(x) { return !x.busy; }).length;
-                var coverImg = (srv.images && srv.images.length > 0) ? srv.images[0] : (srv.image || imgSalon);
+                var validImgs = (srv.images || new Array()).filter(function(x) { return x !== null; });
+                var coverImg = validImgs.length > 0 ? validImgs[0] : (srv.image || imgSalon);
+                var distLabel = formatDistanceText(srv._distMeters);
+                var avgStar = getServiceAverageRating(srv);
+
                 var card = document.createElement('div');
                 card.className = srv.isPro ? 'card pro-card' : 'card';
                 card.onclick = function() { openServiceDetail(srv.id); };
@@ -1231,14 +1268,16 @@
                 }
 
                 var body = document.createElement('div'); body.className = 'card-body';
-                var cCat = document.createElement('div'); cCat.className = 'card-cat'; cCat.textContent = srv.category;
+                var cCat = document.createElement('div'); cCat.className = 'card-cat';
+                cCat.innerHTML = srv.category + " <span style='color:#4ade80; float:right;'>📍 " + distLabel + "</span>";
                 var cTitle = document.createElement('div'); cTitle.className = 'card-title'; cTitle.textContent = srv.name;
                 var cSub = document.createElement('div'); cSub.style.fontSize = '12px'; cSub.style.color = '#B0B3B8';
-                cSub.textContent = "500м бүсэд байршилтай (Захиалбал хаяг нээгдэнэ)";
+                cSub.textContent = "Танд " + distLabel + " (Захиалбал яг байршил нээгдэнэ)";
 
                 var bot = document.createElement('div'); bot.className = 'card-bottom';
                 var pSpan = document.createElement('b'); pSpan.textContent = Number(srv.price).toLocaleString() + "₮";
-                var rSpan = document.createElement('span'); rSpan.style.color = '#FF9900'; rSpan.textContent = "Сэтгэгдэл (" + (srv.comments ? srv.comments.length : 0) + ")";
+                var rSpan = document.createElement('span'); rSpan.style.color = '#FFD814'; rSpan.style.fontWeight = 'bold';
+                rSpan.textContent = "⭐ " + avgStar + " (" + (srv.comments ? srv.comments.length : 0) + ")";
                 bot.appendChild(pSpan); bot.appendChild(rSpan);
 
                 body.appendChild(cCat); body.appendChild(cTitle); body.appendChild(cSub); body.appendChild(bot);
@@ -1333,6 +1372,16 @@
             renderListings(); refreshMapMarkers(); openServiceDetail(srv.id);
         }
 
+               var selectedCommentStars = 5;
+
+        function setCommentRating(n) {
+            selectedCommentStars = n;
+            var btns = document.querySelectorAll('#commentStarPicker .star-btn');
+            btns.forEach(function(b, idx) {
+                b.classList.toggle('active', idx < n);
+            });
+        }
+
         function renderServiceComments(comments) {
             var box = document.getElementById('detComments'); box.innerHTML = '';
             if (!comments || comments.length === 0) {
@@ -1340,8 +1389,9 @@
                 return;
             }
             comments.forEach(function(c) {
+                var starsStr = "⭐".repeat(c.rating || 5);
                 var item = document.createElement('div'); item.className = 'box-item'; item.style.padding = '8px 12px';
-                item.innerHTML = '<b style="color:#2D88FF; font-size:13px;">' + c.author + '</b> <span style="color:#777; font-size:11px;">(' + (c.date || 'Саяхан') + ')</span><p style="font-size:13px; margin-top:4px;">' + c.text + '</p>';
+                item.innerHTML = '<b style="color:#2D88FF; font-size:13px;">' + c.author + '</b> <span style="font-size:12px;">' + starsStr + '</span> <span style="color:#777; font-size:11px;">(' + (c.date || 'Саяхан') + ')</span><p style="font-size:13px; margin-top:4px;">' + c.text + '</p>';
                 box.appendChild(item);
             });
         }
@@ -1354,10 +1404,12 @@
             var srv = dbServices.find(function(s) { return s.id === activeDetailId; });
             if (!srv) return;
             if (!srv.comments) srv.comments = new Array();
-            srv.comments.unshift({ author: currentUser.name, text: txt, date: "Саяхан" });
+            srv.comments.unshift({ author: currentUser.name, rating: selectedCommentStars, text: txt, date: "Саяхан" });
             inp.value = '';
+            setCommentRating(5);
             saveAllLocal(); renderServiceComments(srv.comments); renderListings();
         }
+
 
                var profActivePhotoIdx = 0;
 
@@ -1424,11 +1476,23 @@
 
             var myBookings = dbBookings.filter(function(b) { return b.custPhone === currentUser.phone || b.provPhone === currentUser.phone; });
             if (myBookings.length === 0) {
-                var emptyP = document.createElement('p'); emptyP.style.color = '#B0B3B8';
-                emptyP.textContent = "Одоогоор захиалсан цаг байхгүй байна.";
-                container.appendChild(emptyP);
-            } else {
-                myBookings.forEach(function(bk) {
+                                                if (bk.status === 'active') {
+                        var btnGroup = document.createElement('div');
+                        btnGroup.style.display = 'flex'; btnGroup.style.gap = '6px'; btnGroup.style.flexWrap = 'wrap';
+
+                        var doneBtn = document.createElement('button'); doneBtn.type = 'button'; doneBtn.className = 'btn-success';
+                        doneBtn.textContent = "Үйлчилгээ авсан (Дуусгах)";
+                        doneBtn.onclick = function() { completeServiceBooking(bk.id); };
+
+                        var cancelBtn = document.createElement('button'); cancelBtn.type = 'button'; cancelBtn.className = 'btn-danger';
+                        cancelBtn.textContent = "Цаг цуцлах (-1,000 койн)";
+                        cancelBtn.onclick = function() { cancelBookingWithPenalty(bk.id); };
+
+                        btnGroup.appendChild(doneBtn);
+                        btnGroup.appendChild(cancelBtn);
+                        bBox.appendChild(btnGroup);
+                    }
+
                     var bBox = document.createElement('div'); bBox.className = 'box-item';
                     bBox.style.display = 'flex'; bBox.style.justifyContent = 'space-between'; bBox.style.alignItems = 'center'; bBox.style.flexWrap = 'wrap'; bBox.style.gap = '8px';
                     var infoDiv = document.createElement('div');
