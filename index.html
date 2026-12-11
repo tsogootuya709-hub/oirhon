@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="mn">
 <head>
@@ -34,6 +33,11 @@
         .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 12px; margin-top: 14px; }
         .guide-card { background: #242526; border: 1px solid #3A3B3C; border-radius: 12px; padding: 14px; }
         .guide-card ul { padding-left: 16px; font-size: 12.5px; color: #D1D5DB; line-height: 1.65; margin-top: 6px; }
+
+        /* Зураг оруулах хэсэг */
+        .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+        .photo-slot { height: 90px; border: 1.5px dashed #3A3B3C; border-radius: 10px; background: #242526; display: flex; align-items: center; justify-content: center; color: #B0B3B8; font-size: 12px; cursor: pointer; overflow: hidden; text-align: center; padding: 4px; }
+        .photo-slot img { width: 100%; height: 100%; object-fit: cover; }
 
         /* Дээд цэс */
         #topNavbar { position: fixed; top: 0; left: 0; right: 0; min-height: 56px; background: rgba(24, 25, 26, 0.96); border-bottom: 1px solid #3A3B3C; display: flex; align-items: center; justify-content: space-between; padding: 6px 12px; z-index: 1500; gap: 6px; flex-wrap: wrap; }
@@ -80,7 +84,7 @@
     </style>
 </head>
 <body>
-    <!-- 1. НҮҮР ХУУДАС (4 ТӨРЛИЙН СОНГОЛТ + НУУЦ ҮГ СЭРГЭЭХ + ТАНИЛЦУУЛГА, ГАРЫН АВЛАГА) -->
+    <!-- 1. НҮҮР ХУУДАС -->
     <div id="landingPage">
         <div class="auth-box">
             <div class="brand-logo">Oirhon.mn</div>
@@ -113,1017 +117,965 @@
 
             <!-- Бүртгүүлэх форм -->
             <form id="registerForm" onsubmit="handleRegister(event)" style="display:none;">
-                <div style="font-size:12px; color:#4ade80; font-weight:bold; margin-bottom:8px;" id="regModeLabel">✨ Шинэ үйлчлүүлэгч бүртгүүлэх (+1,000 койн бэлэгтэй)</div>
-                <div class="inp-group">
-                    <label id="regNameLabel">Таны нэр</label>
-                    <input type="text" id="regName" class="inp-field" placeholder="Нэрээ оруулна уу" required>
-                </div>
-                <div class="inp-group">
-                    <label>Утасны дугаар (8 оронтой)</label>
-                    <input type="text" id="regPhone" class="inp-field" placeholder="99112233" required>
-                </div>
-                <div class="inp-group">
-                    <label>Gmail хаяг (Нууц үг сэргээхэд заавал хэрэгтэй)</label>
-                    <input type="email" id="regGmail" class="inp-field" placeholder="example@gmail.com" required>
-                </div>
-                <div class="inp-group">
-                    <label>Нууц үг зохиох</label>
-                    <input type="password" id="regPass" class="inp-field" placeholder="Нууц үгээ бичнэ үү" required>
-                    <button type="button" class="eye-btn" onclick="togglePass('regPass')">👁️</button>
-                </div>
-                <div class="inp-group">
-                    <label style="color:#FFD814;">Найзын 6 оронтой урилгын код (заавал биш — +50 койн)</label>
-                    <input type="text" id="regInviteCode" class="inp-field" maxlength="6" placeholder="Жишээ: A7X9K2" style="text-transform:uppercase;">
-                </div>
-                <button type="submit" class="btn-main">Бүртгүүлэх</button>
-            </form>
-        </div>
-
-        <!-- Нүүр хуудасны Танилцуулга, Гарын авлага & Сайт ашиглах заавар -->
-        <div class="guide-box">
-            <h2 style="color:#FF9900; font-size:20px;">📖 Oirhon.mn — Сайтын Танилцуулга, Гарын Авлага & Ашиглах Заавар</h2>
-            <p style="color:#D1D5DB; font-size:13px; line-height:1.6; margin-top:6px;">
-                <b>Oirhon.mn</b> нь хэрэглэгч танд өөрийн байршилд хамгийн ойр байрлах гоо сайхан, үсчин, авто угаалга, засвар, эмнэлэг, фитнесс зэрэг бүх үйлчилгээг <b>хиймэл дагуулын газрын зураг</b> дээрээс шууд харж, дугаар аван хүлээлгүйгээр яг цагаа захиалах ухаалаг платформ юм.
-            </p>
-            <div class="guide-grid">
-                <div class="guide-card">
-                    <b style="color:#4ade80; font-size:14px;">👤 1. Үйлчлүүлэгч ашиглах заавар</b>
-                    <ul>
-                        <li>Шинээр бүртгүүлэхэд <b>+1,000 койн</b> үнэгүй орно.</li>
-                        <li>Газрын зураг дээрх <b>шар тойрог</b> бүр дээр үйл ажиллагааны чиглэл, үнэ, үнэлгээ байнга харагдана.</li>
-                        <li>Шар тойрог дээр шууд дарахад том карт нээгдэж <b>Даваа (M) – Ням (Su)</b> гаригаас сонгон сул цагаа <b>1,000 койноор</b> захиална.</li>
-                        <li>Цаг захиалмагц байгууллагын <b>утас болон яг нарийн байршил</b> нээгдэнэ.</li>
-                    </ul>
-                </div>
-                <div class="guide-card">
-                    <b style="color:#FFD814; font-size:14px;">🏪 2. Үйлчилгээ үзүүлэгч ашиглах заавар</b>
-                    <ul>
-                        <li>«Үйлчилгээ үзүүлэгч бүртгүүлэх» сонговол <b>+30,000 койн</b> урамшуулал авна.</li>
-                        <li>Галлерейгаас дор хаяж <b>3 зураг</b> оруулж, гариг бүрээр <b>Open / Close</b> эсвэл <b>Амрана</b> хуваариа тохируулна.</li>
-                        <li><b>Энгийн зар 29,900 койн</b> (14 хоног), <b>PRO зар 50,000 койн</b> (жагсаалтын хамгийн дээр гарна).</li>
-                        <li>«Миний бүртгэл» хэсгээс ирсэн захиалгаа хянаж, зарын хугацаагаа сунгана.</li>
-                    </ul>
-                </div>
-                <div class="guide-card">
-                    <b style="color:#60a5fa; font-size:14px;">⚖️ 3. Цагийн хариуцлага & Койн урамшуулал</b>
-                    <ul>
-                        <li>Үйлчилгээ авсан бол хоёр тал <b>«✅ Цаг баталгаажсан»</b> товчийг дарна.</li>
-                        <li>Цаг цуцлах бол <b>шалтгаанаа илгээнэ</b>; нөгөө тал зөвшөөрвөл <b>1,000 койн торгуульгүй</b>.</li>
-                        <li>Хэл сураггүй цагтаа ирээгүй талд <b>1,000 койн торгууль</b> ногдуулж, цагтаа ирсэн талд шилжүүлнэ.</li>
-                        <li>Урилгын кодоор найзаа урихад болон FB/IG Share хийхэд тус бүр <b>+50 койн</b> орно.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- НУУЦ ҮГ СЭРГЭЭХ ЦОНХ -->
-    <div id="forgotModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:4000; padding:20px;">
-        <div style="max-width:400px; margin:60px auto; background:#18191A; border:1px solid #3A3B3C; border-radius:14px; padding:20px;">
-            <h3 style="color:#FF9900; margin-bottom:10px;">🔑 Gmail-ээр нууц үг сэргээх</h3>
-            <div class="inp-group"><label>Бүртгэлтэй утасны дугаар</label><input type="text" id="recPhone" class="inp-field"></div>
-            <div class="inp-group"><label>Бүртгэлтэй Gmail хаяг</label><input type="email" id="recGmail" class="inp-field"></div>
-            <div class="inp-group"><label>Шинэ нууц үг</label><input type="text" id="recNewPass" class="inp-field"></div>
-            <div style="display:flex; gap:8px;">
-                <button type="button" onclick="recoverPasswordByGmail()" class="btn-main" style="flex:1;">Солих</button>
-                <button type="button" onclick="document.getElementById('forgotModal').style.display='none'" class="btn-main" style="flex:1; background:#3A3B3C; color:#fff;">Хаах</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- 2. ҮЙЛЧИЛГЭЭ ҮЗҮҮЛЭГЧ ЗАР БАЙРШУУЛАХ ХУУДАС -->
-    <div id="providerSetupPage" style="display:none; min-height:100vh; padding:18px; background:#121314;">
-        <div style="max-width:640px; margin:0 auto; background:#18191A; border:1px solid #3A3B3C; border-radius:16px; padding:20px;">
-            <h2 style="color:#FF9900; margin-bottom:6px;">🏪 Үйлчилгээний зар байршуулах</h2>
-            <p style="font-size:12px; color:#B0B3B8; margin-bottom:14px;">Энгийн зар 29,900 койн (14 хоног) | PRO зар 50,000 койн (14 хоног — хамгийн дээр онцгой харагдана).</p>
-
-            <div class="inp-group"><label>Байгууллага / Үйлчилгээний нэр</label><input type="text" id="setupName" class="inp-field" placeholder="Жишээ: Ану Гоо Сайхны Салон"></div>
-            <div class="inp-group">
-                <label>Үйл ажиллагааны чиглэл</label>
-                <select id="setupCategory" class="inp-field">
-                    <option value="Гоо сайхан & Үсчин">Гоо сайхан & Үсчин</option>
-                    <option value="Авто угаалга & Засвар">Авто угаалга & Засвар</option>
-                    <option value="Эмнэлэг & Шүдний эмнэлэг">Эмнэлэг & Шүдний эмнэлэг</option>
-                    <option value="Фитнесс & Иог">Фитнесс & Иог</option>
-                    <option value="Гэр ахуй & Цэвэрлэгээ">Гэр ахуй & Цэвэрлэгээ</option>
-                    <option value="Бусад үйлчилгээ">Бусад үйлчилгээ</option>
-                </select>
-            </div>
-            <div class="inp-group"><label>Үйлчилгээний үнэ ханш (₮)</label><input type="number" id="setupPrice" class="inp-field" value="30000"></div>
-            <div class="inp-group"><label>Утасны дугаар (Зөвхөн цаг захиалсан хүнд нээгдэнэ)</label><input type="text" id="setupPhone" class="inp-field"></div>
-            <div class="inp-group"><label>Хийдэг үйлчилгээний дэлгэрэнгүй тайлбар ба Хаяг</label><textarea id="setupDesc" class="inp-field" rows="2"></textarea></div>
-
-            <div class="inp-group">
-    <!-- 3. ҮНДСЭН СИСТЕМ (ГАЗРЫН ЗУРАГ + ДЭЭД ЦЭС + БАРУУН САМБАР) -->
-    <div id="bgSatelliteMap" style="display:none;"></div>
-    <div id="mainApp" style="display:none;">
-        <div id="topNavbar">
-            <div class="nav-left">
-                <span class="nav-brand">Oirhon.mn</span>
-                <button type="button" id="navMapBtn" class="nav-btn active" onclick="showMainView('map')">Газрын зураг</button>
-                <button type="button" id="navProfileBtn" class="nav-btn" onclick="showMainView('profile')">Миний бүртгэл</button>
-                <button type="button" id="navComplaintBtn" class="nav-btn" onclick="showMainView('complaint')">Гомдол</button>
-                <button type="button" id="navAdminBtn" class="nav-btn" onclick="showMainView('admin')" style="display:none; border-color:#FF9900; color:#FF9900;">⚙️ Серверийн удирдлага</button>
-            </div>
-            <div class="nav-left">
-                <button type="button" onclick="locateUserOnMap()" class="nav-btn" title="Миний байршил">🎯 Миний байршил</button>
-                <button type="button" class="coin-pill" onclick="showMainView('coins')"><span id="topCoinDisplay">0</span> Койн +</button>
-                <span id="topUserName" style="font-size:12px; color:#B0B3B8; font-weight:bold;"></span>
-                <button type="button" class="nav-btn" onclick="logoutApp()" style="color:#f87171;">Гарах</button>
-            </div>
-        </div>
-
-        <!-- Баруун талын зарын жагсаалт + Ухаалаг шүүлтүүрүүд -->
-        <div id="rightSidebar">
-            <input type="text" id="searchInput" oninput="renderListings()" placeholder="Хайх..." class="inp-field" style="padding:6px 8px; font-size:12px; margin-bottom:5px;">
-            <select id="categoryFilter" onchange="renderListings()" class="inp-field" style="padding:6px 8px; font-size:11.5px; margin-bottom:5px;">
-                <option value="all">Бүх үйлчилгээ</option>
-                <option value="Гоо сайхан & Үсчин">Гоо сайхан & Үсчин</option>
-                <option value="Авто угаалга & Засвар">Авто угаалга & Засвар</option>
-                <option value="Эмнэлэг & Шүдний эмнэлэг">Эмнэлэг & Шүдний эмнэлэг</option>
-                <option value="Фитнесс & Иог">Фитнесс & Иог</option>
-                <option value="Гэр ахуй & Цэвэрлэгээ">Гэр ахуй & Цэвэрлэгээ</option>
-                <option value="Бусад үйлчилгээ">Бусад үйлчилгээ</option>
-            </select>
-            <div class="filter-pills">
-                <button type="button" id="pillNear" class="f-pill" onclick="toggleQuickFilter('near')">📍 2км дотор</button>
-                <button type="button" id="pillFav" class="f-pill" onclick="toggleQuickFilter('fav')">❤️ Хадгалсан</button>
-                <button type="button" id="pillCheap" class="f-pill" onclick="toggleQuickFilter('cheap')">💰 Хямд нь</button>
-            </div>
-            <div id="listingsContainer"></div>
-        </div>
-
-        <!-- МИНИЙ БҮРТГЭЛ ЦОНХ -->
-        <div id="panelProfile" class="modal-panel">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                <h3>👤 Миний бүртгэл</h3>
-                <button type="button" class="nav-btn" onclick="showMainView('map')">✕ Хаах</button>
-            </div>
-            <div id="profileContentBox"></div>
-        </div>
-
-        <!-- КОЙН ЦЭНЭГЛЭХ (ДООД ДҮН 5,000₮) & УРИЛГЫН КОД & SHARE -->
-        <div id="panelCoins" class="modal-panel">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                <h3>🪙 Койн худалдан авах & Урамшуулал</h3>
-                <button type="button" class="nav-btn" onclick="showMainView('map')">✕ Хаах</button>
-            </div>
-
-            <div class="box-item">
-                <div style="font-size:13px; color:#B0B3B8;">Таны одоогийн үлдэгдэл: <b id="coinPanelBalance" style="color:#FFD814; font-size:16px;">0 Койн</b></div>
-                <div style="font-size:12px; color:#B0B3B8; margin:6px 0 10px 0;">Худалдан авах дүн (1₮ = 1 Койн | <b>Доод дүн 5,000₮</b>)</div>
-                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
-                    <button type="button" class="nav-btn" onclick="document.getElementById('coinAmountInput').value=5000">5,000₮</button>
-                    <button type="button" class="nav-btn" onclick="document.getElementById('coinAmountInput').value=10000">10,000₮</button>
-                    <button type="button" class="nav-btn" onclick="document.getElementById('coinAmountInput').value=30000">30,000₮</button>
-                    <button type="button" class="nav-btn" onclick="document.getElementById('coinAmountInput').value=50000">50,000₮ (PRO)</button>
-                </div>
-                <div style="display:flex; gap:8px;">
-                    <input type="number" id="coinAmountInput" class="inp-field" placeholder="5000" value="5000">
-                    <button type="button" onclick="showBankAccountBox()" class="btn-main" style="width:auto; padding:0 18px; margin:0;">Худалдан авах</button>
-                </div>
-                <div id="bankTransferInfoBox" style="display:none; background:#143622; border:1px solid #22c55e; border-radius:10px; padding:14px; margin-top:12px; font-size:13px;"></div>
-            </div>
-
-            <div class="box-item">
-                <h4 style="color:#60a5fa; margin-bottom:6px;">🎁 Найзаа урих (+50 койн танд +50 койн найзад тань)</h4>
-                <p style="font-size:12px; color:#B0B3B8; margin-bottom:10px;">Доорх 6 оронтой урилгын кодыг хуулж найз руугаа илгээнэ үү. Шинээр бүртгүүлэхдээ кодыг хиймэгц хоёуланд нь +50 койн орно. Өнөөдөр урьсан: <b id="todayInvitesCount">0</b>/10</p>
-                <div style="display:flex; justify-content:space-between; align-items:center; background:#121314; padding:10px 14px; border-radius:10px; border:1px dashed #FFD814;">
-                    <b id="myInviteCodeText" style="font-size:20px; color:#FFD814; letter-spacing:2px;">------</b>
-                    <button type="button" onclick="copyTextDirect(document.getElementById('myInviteCodeText').textContent, 'Урилгын код')" class="btn-main" style="width:auto; padding:7px 14px; margin:0;">Код хуулах (Copy)</button>
-                </div>
-            </div>
-
-            <div class="box-item">
-                <div style="font-size:13px; margin-bottom:8px;">Сошиал хуудсан дээрээ Share хийх (Өдөрт тус бүр 1 удаа — <b>+50 койн</b>):</div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                    <button type="button" onclick="claimSocialShare('facebook')" style="flex:1; background:#1877F2; color:#fff; border:none; padding:10px; border-radius:8px; font-weight:bold;">Facebook Share (+50 койн)</button>
-                    <button type="button" onclick="claimSocialShare('instagram')" style="flex:1; background:#E1306C; color:#fff; border:none; padding:10px; border-radius:8px; font-weight:bold;">Instagram Share (+50 койн)</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- ГОМДОЛ МЭДЭЭЛЭХ -->
-        <div id="panelComplaint" class="modal-panel">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                <h3>📢 Гомдол мэдээлэх</h3>
-                <button type="button" class="nav-btn" onclick="showMainView('map')">✕ Хаах</button>
-            </div>
-            <form onsubmit="submitComplaint(event)" class="box-item">
-                <div class="inp-group"><label>Хэний / Аль байгууллагын талаар</label><input type="text" id="compTargetInput" class="inp-field" required></div>
-                <div class="inp-group"><label>Гомдлын дэлгэрэнгүй</label><textarea id="compTextInput" class="inp-field" rows="3" required></textarea></div>
-                <button type="submit" class="btn-main">Илгээх</button>
-            </form>
-            <div id="myComplaintsList"></div>
-        </div>
-
-        <!-- СЕРВЕРИЙН УДИРДЛАГА (АДМИН) -->
-        <div id="panelAdmin" class="modal-panel" style="border-color:#FF9900;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                <h3 style="color:#FF9900;">⚙️ Серверийн удирдлага (Бүх хяналт)</h3>
-                <button type="button" class="nav-btn" onclick="showMainView('map')">✕ Хаах</button>
-            </div>
-
-            <div class="box-item">
-                <h4 style="color:#4ade80; margin-bottom:8px;">🤖 Telegram Bot & Firebase Холболт (Автомат койн цэнэглэгч)</h4>
-                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:8px; margin-bottom:8px;">
-                    <input type="text" id="srvAdminPhone" class="inp-field" placeholder="Админ утас">
-                    <input type="text" id="srvTgToken" class="inp-field" placeholder="Telegram Bot Token">
-                    <input type="text" id="srvTgChat" class="inp-field" placeholder="Telegram Chat ID">
-                    <input type="text" id="srvFbUrl" class="inp-field" placeholder="Firebase Realtime DB URL">
-                </div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                    <button type="button" onclick="saveServerConfig()" class="btn-main" style="width:auto; padding:8px 16px; margin:0;">💾 Тохиргоо хадгалах</button>
-                    <button type="button" onclick="checkTelegramBankDeposits(true)" class="nav-btn" style="background:#2D88FF; color:#fff; border:none; padding:8px 14px;">🔄 Telegram орлого шалгах</button>
-                    <span id="tgStatusText" style="font-size:12px; color:#4ade80;"></span>
-                </div>
-            </div>
-
-<script>
-    var DAYS_META = [
-        { key: 'mon', short: 'M', name: 'Даваа' },
-        { key: 'tue', short: 'T', name: 'Мягмар' },
-        { key: 'wed', short: 'W', name: 'Лхагва' },
-        { key: 'thu', short: 'Thu', name: 'Пүрэв' },
-        { key: 'fri', short: 'F', name: 'Баасан' },
-        { key: 'sat', short: 'Sa', name: 'Бямба' },
-        { key: 'sun', short: 'Su', name: 'Ням' }
-    ];
-
-    var defaultImg = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='400' height='200'><rect width='400' height='200' fill='%231e293b'/><text x='50%' y='50%' fill='%23FF9900' font-size='22' font-weight='bold' text-anchor='middle' dominant-baseline='middle'>OIRHON.MN</text></svg>";
-    var satUrl = 'https://arcgisonline.com{z}/{y}/{x}';
-
-    var sysSecret = JSON.parse(localStorage.getItem('oirhon_v20_secret') || '{"adminPhone":"99999999","adminPass":"admin123","tgToken":"","tgChat":"","fbProj":""}');
-    var dbUsers = JSON.parse(localStorage.getItem('oirhon_v20_users') || '[]');
-    var dbServices = JSON.parse(localStorage.getItem('oirhon_v20_services') || 'null');
-    var dbBookings = JSON.parse(localStorage.getItem('oirhon_v20_bookings') || '[]');
-    var dbPayments = JSON.parse(localStorage.getItem('oirhon_v20_payments') || '[]');
-    var dbComplaints = JSON.parse(localStorage.getItem('oirhon_v20_complaints') || '[]');
-
-    if (!dbServices) {
-        dbServices = [{
-            id: 'srv_demo_1', ownerPhone: '99110011', name: 'Ану Гоо Сайхны Салон', category: 'Гоо сайхан & Үсчин',
-            price: 35000, phone: '99110011', desc: 'Үс засалт, будалт, маникюр, педикюр. Чингэлтэй дүүрэг, 1-р хороо.',
-            lat: 47.9215, lng: 106.9155, isPro: true, closedToday: false, expiresAt: Date.now() + 14 * 86400000,
-            images: [defaultImg],
-            weekSchedule: {
-                mon: { rest: false, open: '09:00', close: '19:00' }, tue: { rest: false, open: '09:00', close: '19:00' },
-                wed: { rest: false, open: '09:00', close: '19:00' }, thu: { rest: false, open: '09:00', close: '19:00' },
-                fri: { rest: false, open: '09:00', close: '20:00' }, sat: { rest: false, open: '10:00', close: '18:00' },
-                sun: { rest: true, open: '', close: '' }
-            },
-            comments: [{ author: 'Болормаа', rating: 5, text: 'Маш цэвэрхэн, үйлчилгээ сайтай газар байна.' }]
-        }];
-    }
-
-    var currentUser = JSON.parse(localStorage.getItem('oirhon_v20_current') || 'null');
-    var isAdminMode = false;
-    var selectedAuthMode = 'cust_login';
-    var bgMap = null, bgMarkers = null, detMap = null, setupMap = null, setupMarker = null;
-    var activeDetailId = null, chosenTimeStr = null;
-    var setupSchedule = {}, editingDayKey = 'mon', setupPhotos = [null, null, null], activeSlotIdx = 0;
-    var setupLat = 47.9184, setupLng = 106.9177;
-    var userLat = 47.9184, userLng = 106.9177;
-    var quickFilters = { near: false, fav: false, cheap: false };
-
-    function saveAllData() {
-        localStorage.setItem('oirhon_v20_users', JSON.stringify(dbUsers));
-        localStorage.setItem('oirhon_v20_services', JSON.stringify(dbServices));
-        localStorage.setItem('oirhon_v20_bookings', JSON.stringify(dbBookings));
-        localStorage.setItem('oirhon_v20_payments', JSON.stringify(dbPayments));
-        localStorage.setItem('oirhon_v20_complaints', JSON.stringify(dbComplaints));
-        if (currentUser) localStorage.setItem('oirhon_v20_current', JSON.stringify(currentUser));
-
-        if (sysSecret.fbProj && sysSecret.fbProj.startsWith('http')) {
-            var baseUrl = sysSecret.fbProj.replace(/\/$/, '');
-            fetch(baseUrl + '/oirhon_backup.json', {
-                method: 'PUT',
-                body: JSON.stringify({ users: dbUsers, services: dbServices, bookings: dbBookings, payments: dbPayments, complaints: dbComplaints })
-            }).catch(function() {});
-        }
-    }
-
-    function notifyTelegram(msg) {
-        if (!sysSecret.tgToken || !sysSecret.tgChat) return;
-        fetch('https://telegram.org' + sysSecret.tgToken + '/sendMessage', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ chat_id: sysSecret.tgChat, text: msg })
-        }).catch(function() {});
-    }
-
-    function generateInviteCode() {
-        var c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = '';
-        for (var i = 0; i < 6; i++) r += c.charAt(Math.floor(Math.random() * c.length));
-        return r;
-    }
-
-    function togglePass(id) {
-        var el = document.getElementById(id);
-        if (el) el.type = (el.type === 'password') ? 'text' : 'password';
-    }
-
-    function setAuthMode(mode) {
-        selectedAuthMode = mode;
-        document.getElementById('tabCustLogin').classList.toggle('active', mode === 'cust_login');
-        document.getElementById('tabCustReg').classList.toggle('active', mode === 'cust_reg');
-        document.getElementById('tabProvLogin').classList.toggle('active', mode === 'prov_login');
-        document.getElementById('tabProvReg').classList.toggle('active', mode === 'prov_reg');
-
-        var isLogin = (mode === 'cust_login' || mode === 'prov_login');
-        document.getElementById('loginForm').style.display = isLogin ? 'block' : 'none';
-        document.getElementById('registerForm').style.display = isLogin ? 'none' : 'block';
-
-        if (mode === 'cust_login') document.getElementById('loginModeLabel').textContent = '👤 Үйлчлүүлэгчээр нэвтрэх';
-        if (mode === 'prov_login') document.getElementById('loginModeLabel').textContent = '🏪 Үйлчилгээ үзүүлэгчээр нэвтрэх';
-        if (mode === 'cust_reg') {
-            document.getElementById('regModeLabel').textContent = '✨ Шинэ үйлчлүүлэгч бүртгүүлэх (+1,000 койн бэлэгтэй)';
-            document.getElementById('regNameLabel').textContent = 'Таны нэр';
-        }
-        if (mode === 'prov_reg') {
-            document.getElementById('regModeLabel').textContent = '🚀 Шинэ үйлчилгээ үзүүлэгч бүртгүүлэх (+30,000 койн бэлэгтэй)';
-            document.getElementById('regNameLabel').textContent = 'Байгууллагын / Үйлчилгээний нэр';
-        }
-    }
-
-    function handleLogin(e) {
-        e.preventDefault();
-        var ph = document.getElementById('loginPhone').value.trim();
-        var pw = document.getElementById('loginPass').value.trim();
-
-        if (ph === sysSecret.adminPhone && pw === sysSecret.adminPass) {
-            isAdminMode = true;
-            currentUser = { name: 'Сервер Админ', phone: ph, role: 'admin', coins: 999999, inviteCode: 'ADMIN1', favorites: [] };
-            enterMainSystem();
-            return;
-        }
-
-        var usr = dbUsers.find(function(u) { return u.phone === ph && u.pass === pw; });
-        if (!usr) { alert("Утасны дугаар эсвэл нууц үг буруу байна!"); return; }
-        if (usr.deleted) { alert("Таны бүртгэл устгагдсан байна. Админтай холбогдоно уу!"); return; }
-        if (usr.blocked) { alert("Таны эрх түр блоклогдсон байна!"); return; }
-
-        isAdminMode = false;
-        currentUser = usr;
-        if (!currentUser.favorites) currentUser.favorites = [];
-        saveAllData();
-        enterMainSystem();
-    }
-
-    function handleRegister(e) {
-        e.preventDefault();
-        var name = document.getElementById('regName').value.trim();
-        var phone = document.getElementById('regPhone').value.trim();
-        var gmail = document.getElementById('regGmail').value.trim();
-        var pass = document.getElementById('regPass').value.trim();
-        var role = (selectedAuthMode === 'prov_reg') ? 'provider' : 'customer';
-        var refCode = document.getElementById('regInviteCode').value.trim().toUpperCase();
-
-        if (dbUsers.some(function(u) { return u.phone === phone; })) {
-            alert("Энэ утасны дугаар аль хэдийн бүртгэлтэй байна!");
-            return;
-        }
-
-        var startCoins = (role === 'provider') ? 30000 : 1000;
-        var bonusText = '';
-
-        if (refCode.length === 6) {
-            var inviter = dbUsers.find(function(u) { return u.inviteCode === refCode; });
-            if (inviter) {
-                var today = new Date().toISOString().slice(0, 10);
-                if (inviter.lastInviteDate !== today) { inviter.lastInviteDate = today; inviter.invitesToday = 0; }
-                if ((inviter.invitesToday || 0) < 10) {
-                    inviter.invitesToday = (inviter.invitesToday || 0) + 1;
-                    inviter.coins = Number(inviter.coins || 0) + 50;
-                    startCoins += 50;
-                    bonusText = ' Найзын урилгын кодоор +50 койн танд болон найзад тань орлоо!';
-                }
-            }
-        }
-
-        var newUser = {
-            name: name, phone: phone, gmail: gmail, pass: pass, role: role,
-            coins: startCoins, inviteCode: generateInviteCode(), invitesToday: 0,
-            favorites: [], blocked: false, deleted: false
-        };
-        dbUsers.unshift(newUser);
-        currentUser = newUser;
-        saveAllData();
-        notifyTelegram("ШИНЭ БҮРТГЭЛ: " + name + " (" + phone + ") [" + role + "]");
-        alert("Амжилттай бүртгэгдлээ! Танд " + startCoins.toLocaleString() + " койн орлоо." + bonusText);
-
-        if (role === 'provider') openProviderSetup();
-        else enterMainSystem();
-    }
-
-    function openForgotModal() { document.getElementById('forgotModal').style.display = 'block'; }
-    function recoverPasswordByGmail() {
-        var ph = document.getElementById('recPhone').value.trim();
-        var gm = document.getElementById('recGmail').value.trim().toLowerCase();
-        var np = document.getElementById('recNewPass').value.trim();
-        var usr = dbUsers.find(function(u) { return u.phone === ph && (u.gmail || '').toLowerCase() === gm; });
-    function completeProviderSetup() {
-        var name = document.getElementById('setupName').value.trim();
-        var phone = document.getElementById('setupPhone').value.trim();
-        var desc = document.getElementById('setupDesc').value.trim();
-        if (!name || !phone || !desc) { alert("Нэр, утас, тайлбараа бүрэн оруулна уу!"); return; }
-
-        var validImgs = setupPhotos.filter(function(x) { return x !== null; });
-        if (validImgs.length < 3) { alert("Дор хаяж 3 зураг сонгож оруулна уу! (Одоо " + validImgs.length + " байна)"); return; }
-
-        var plan = document.getElementById('setupPlanType').value;
-        var cost = (plan === 'pro') ? 50000 : 29900;
-        if (currentUser.coins < cost) {
-            alert("PRO зар (50,000 койн) авахад койн хүрэлцэхгүй тул Энгийн зар (29,900 койн)-аар нийтэллээ.");
-            plan = 'normal'; cost = 29900;
-        }
-        if (currentUser.coins < cost) { alert("Койн хүрэлцэхгүй байна!"); return; }
-
-        currentUser.coins -= cost;
-        var uDb = dbUsers.find(function(u) { return u.phone === currentUser.phone; });
-        if (uDb) uDb.coins = currentUser.coins;
-
-        if (Object.keys(setupSchedule).length === 0) {
-            DAYS_META.forEach(function(d) { setupSchedule[d.key] = { rest: false, open: '09:00', close: '18:00' }; });
-        }
-
-        dbServices.unshift({
-            id: 'srv_' + Date.now(), ownerPhone: currentUser.phone, name: name,
-            category: document.getElementById('setupCategory').value,
-            price: Number(document.getElementById('setupPrice').value) || 30000,
-            phone: phone, desc: desc, images: validImgs,
-            lat: setupLat, lng: setupLng, isPro: plan === 'pro', closedToday: false,
-            expiresAt: Date.now() + 14 * 86400000, weekSchedule: setupSchedule, comments: []
-        });
-        saveAllData();
-        notifyTelegram("ШИНЭ ЗАР: " + name + " (" + phone + ") [" + plan.toUpperCase() + "]");
-        alert("Таны зар амжилттай нийтлэгдлээ!");
-        enterMainSystem();
-    }
-
-    function enterMainSystem() {
-        document.getElementById('landingPage').style.display = 'none';
-        document.getElementById('providerSetupPage').style.display = 'none';
-        document.getElementById('bgSatelliteMap').style.display = 'block';
-        document.getElementById('mainApp').style.display = 'block';
-
-        document.getElementById('topUserName').textContent = currentUser.name;
-        document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
-        document.getElementById('navAdminBtn').style.display = isAdminMode ? 'inline-block' : 'none';
-
-        initMap();
-        renderListings();
-    }
-
-    function logoutApp() {
-        currentUser = null; isAdminMode = false;
-        localStorage.removeItem('oirhon_v20_current');
-        document.getElementById('mainApp').style.display = 'none';
-        document.getElementById('bgSatelliteMap').style.display = 'none';
-        document.getElementById('landingPage').style.display = 'flex';
-    }
-
-    function showMainView(view) {
-        document.getElementById('rightSidebar').style.display = view === 'map' ? 'block' : 'none';
-        document.getElementById('panelProfile').style.display = view === 'profile' ? 'block' : 'none';
-        document.getElementById('panelCoins').style.display = view === 'coins' ? 'block' : 'none';
-        document.getElementById('panelComplaint').style.display = view === 'complaint' ? 'block' : 'none';
-        document.getElementById('panelAdmin').style.display = view === 'admin' ? 'block' : 'none';
-
-        if (view === 'profile') renderProfilePanel();
-        if (view === 'coins') renderCoinsPanel();
-        if (view === 'complaint') renderComplaintsPanel();
-        if (view === 'admin') renderAdminPanel();
-    }
-
-    function calcDist(lat1, lng1, lat2, lng2) {
-        var R = 6371000, dLat = (lat2 - lat1) * Math.PI / 180, dLng = (lng2 - lng1) * Math.PI / 180;
-        var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
-        return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
-    }
-    function fmtDist(m) { return m < 1000 ? m + 'м' : (m / 1000).toFixed(1) + 'км'; }
-    function getAvgStar(srv) {
-        if (!srv.comments || srv.comments.length === 0) return '5.0';
-        var s = 0; srv.comments.forEach(function(c) { s += Number(c.rating || 5); });
-        return (s / srv.comments.length).toFixed(1);
-    }
-
-    function initMap() {
-        if (typeof L === 'undefined') return;
-        if (!bgMap) {
-            bgMap = L.map('bgSatelliteMap', { zoomControl: false }).setView([userLat, userLng], 14);
-            L.tileLayer(satUrl, { attribution: 'Хиймэл дагуул' }).addTo(bgMap);
-            L.control.zoom({ position: 'bottomleft' }).addTo(bgMap);
-            bgMarkers = L.layerGroup().addTo(bgMap);
-            locateUserOnMap();
-        }
-        setTimeout(function() { bgMap.invalidateSize(); refreshMapMarkers(); }, 250);
-    }
-
-    function locateUserOnMap() {
-        if (!navigator.geolocation || !bgMap) return;
-        navigator.geolocation.getCurrentPosition(function(pos) {
-            userLat = pos.coords.latitude;
-            userLng = pos.coords.longitude;
-            bgMap.setView([userLat, userLng], 15);
-            L.circleMarker([userLat, userLng], { radius: 8, fillColor: '#2D88FF', color: '#fff', weight: 3, fillOpacity: 1 }).addTo(bgMap).bindPopup('Таны одоогийн байршил');
-            renderListings();
-            refreshMapMarkers();
-        });
-    }
-
-    function refreshMapMarkers() {
-        if (!bgMap || !bgMarkers) return;
-        bgMarkers.clearLayers();
-        var now = Date.now();
-        dbServices.forEach(function(srv) {
-            if (srv.expiresAt && now > srv.expiresAt) return;
-            var isUnlocked = isAdminMode || (currentUser && srv.ownerPhone === currentUser.phone) ||
-                dbBookings.some(function(b) { return b.serviceId === srv.id && currentUser && b.custPhone === currentUser.phone && b.status === 'active'; });
-
-            var pt = [srv.lat, srv.lng];
-            var layerObj = isUnlocked
-                ? L.marker(pt).addTo(bgMarkers)
-                : L.circle(pt, { radius: 500, color: '#FF9900', fillColor: '#FF9900', fillOpacity: 0.25, weight: 2 }).addTo(bgMarkers);
-
-            var dist = fmtDist(calcDist(userLat, userLng, srv.lat, srv.lng));
-            var badgeHtml =
-                '<div style="color:#FF9900; font-weight:bold;">' + srv.category + '</div>' +
-                '<div style="color:#FFD814; font-weight:bold;">' + Number(srv.price).toLocaleString() + '₮ • ⭐' + getAvgStar(srv) + ' • ' + dist + '</div>';
-
-            layerObj.bindTooltip(badgeHtml, { permanent: true, direction: 'top', className: 'oirhon-map-label', offset: [0, -6] });
-            layerObj.on('click', function() { openServiceDetail(srv.id); });
-        });
-    }
-
-    function toggleQuickFilter(key) {
-        quickFilters[key] = !quickFilters[key];
-        document.getElementById('pillNear').classList.toggle('active', quickFilters.near);
-        document.getElementById('pillFav').classList.toggle('active', quickFilters.fav);
-        document.getElementById('pillCheap').classList.toggle('active', quickFilters.cheap);
-        renderListings();
-    }
-
-    function renderListings() {
-        var box = document.getElementById('listingsContainer');
-        box.innerHTML = '';
-        var q = document.getElementById('searchInput').value.toLowerCase();
-        var cat = document.getElementById('categoryFilter').value;
-        var now = Date.now();
-        var favs = (currentUser && currentUser.favorites) ? currentUser.favorites : [];
-
-        var list = dbServices.filter(function(s) {
-            if (s.expiresAt && now > s.expiresAt) return false;
-            if (cat !== 'all' && s.category !== cat) return false;
-            if (q && !s.name.toLowerCase().includes(q) && !s.desc.toLowerCase().includes(q)) return false;
-            var d = calcDist(userLat, userLng, s.lat, s.lng);
-            if (quickFilters.near && d > 2000) return false;
-            if (quickFilters.fav && favs.indexOf(s.id) === -1) return false;
-            s._d = d;
-            return true;
-        });
-
-        list.sort(function(a, b) {
-            if (a.isPro !== b.isPro) return b.isPro ? 1 : -1;
-            if (quickFilters.cheap) return a.price - b.price;
-            return a._d - b._d;
-        });
-
-        list.forEach(function(srv) {
-            var cover = (srv.images && srv.images[0]) ? srv.images[0] : defaultImg;
-            var card = document.createElement('div');
-            card.className = srv.isPro ? 'card pro-card' : 'card';
-            card.onclick = function() { openServiceDetail(srv.id); };
-            card.innerHTML =
-                '<div class="card-top"><img src="' + cover + '" onerror="this.style.display=\'none\'">' +
-                '<span class="badge-slot">' + (srv.closedToday ? '🔴 Өнөөдөр хаалттай' : fmtDist(srv._d)) + '</span>' +
-                (srv.isPro ? '<span class="badge-pro">PRO</span>' : '') + '</div>' +
-                '<div class="card-body"><div class="card-cat">' + srv.category + '</div>' +
-                '<div class="card-title">' + srv.name + '</div>' +
-                '<div class="card-bottom"><b>' + Number(srv.price).toLocaleString() + '₮</b><span>⭐ ' + getAvgStar(srv) + '</span></div></div>';
-            box.appendChild(card);
-        });
-    }
-
-    function openServiceDetail(id) {
-        var srv = dbServices.find(function(s) { return s.id === id; });
-        if (!srv) return;
-        activeDetailId = id; chosenTimeStr = null;
-
-        var gal = document.getElementById('detGallery'); gal.innerHTML = '';
-        (srv.images || [defaultImg]).forEach(function(src) {
-        var slotsDiv = document.getElementById('detSlots');
-        if (srv.closedToday) {
-            slotsDiv.innerHTML = '<div style="background:#3f1d1d; color:#f87171; padding:10px; border-radius:8px; font-size:13px;">🔴 Энэ байгууллага өнөөдөр түр хаалттай тул захиалга авахгүй байна.</div>';
-        } else {
-            slotsDiv.innerHTML = '<div style="font-size:12px; color:#FFD814; margin-bottom:6px;">1️⃣ Эхлээд өдөр (гариг) дээр дарж доторх цагуудыг задална уу:</div>';
-            var daysRow = document.createElement('div');
-            daysRow.style.cssText = 'display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;';
-            var hoursRow = document.createElement('div');
-            hoursRow.style.cssText = 'display:none; flex-wrap:wrap; gap:6px; padding:10px; background:#111827; border-radius:8px;';
-
-            DAYS_META.forEach(function(d) {
-                var info = (srv.weekSchedule && srv.weekSchedule[d.key]) ? srv.weekSchedule[d.key] : { rest: false, open: '09:00', close: '18:00' };
-                var btn = document.createElement('button');
-                btn.type = 'button';
-                btn.disabled = !!info.rest;
-                btn.textContent = d.name + ' (' + d.short + ')' + (info.rest ? ' — Амрана' : '');
-                btn.style.cssText = info.rest
-                    ? 'background:#27272a; color:#71717a; border:1px solid #3f3f46; padding:7px 10px; border-radius:8px; font-size:12px;'
-                    : 'background:#1e3a8a; color:#93c5fd; border:1px solid #3b82f6; padding:7px 10px; border-radius:8px; font-weight:bold; font-size:12px;';
-
-                if (!info.rest) {
-                    btn.onclick = function() {
-                        Array.from(daysRow.children).forEach(function(b) { if (!b.disabled) b.style.background = '#1e3a8a'; });
-                        btn.style.background = '#2563eb';
-                        var sH = parseInt((info.open || '09:00').split(':')[0], 10) || 9;
-                        var eH = parseInt((info.close || '18:00').split(':')[0], 10) || 18;
-                        hoursRow.style.display = 'flex';
-                        hoursRow.innerHTML = '<div style="width:100%; font-size:12px; color:#4ade80; margin-bottom:4px;">2️⃣ ' + d.name + ' (' + info.open + ' - ' + info.close + ') — Сул цагаа сонгоно уу:</div>';
-
-                        for (var h = sH; h < eH; h++) {
-                            (function(hr) {
-                                var tStr = (hr < 10 ? '0' : '') + hr + ':00 - ' + (hr + 1 < 10 ? '0' : '') + (hr + 1) + ':00';
-                                var fullVal = d.name + ' (' + d.short + ') | ' + tStr;
-                                var taken = dbBookings.some(function(b) { return b.serviceId === srv.id && b.time === fullVal && b.status === 'active'; });
-
-                                var hBtn = document.createElement('button');
-                                hBtn.type = 'button';
-                                hBtn.disabled = taken;
-                                hBtn.textContent = tStr + (taken ? ' (Захиалгатай)' : ' (Сул)');
-                                hBtn.style.cssText = taken
-                                    ? 'background:#3f1d1d; color:#f87171; border:1px solid #ef4444; padding:6px 10px; border-radius:7px; font-size:12px; opacity:0.65;'
-                                    : 'background:#14532d; color:#4ade80; border:1px solid #22c55e; padding:6px 10px; border-radius:7px; font-weight:bold; font-size:12px;';
-                                if (!taken) {
-                                    hBtn.onclick = function() {
-                                        Array.from(hoursRow.querySelectorAll('button')).forEach(function(x) { x.style.boxShadow = 'none'; });
-                                        hBtn.style.boxShadow = '0 0 0 2px #FFD814';
-                                        chosenTimeStr = fullVal;
-                                    };
-                                }
-                                hoursRow.appendChild(hBtn);
-                            })(h);
-                        }
-                    };
-                }
-                daysRow.appendChild(btn);
-            });
-            slotsDiv.appendChild(daysRow);
-            slotsDiv.appendChild(hoursRow);
-        }
-
-        renderComments(srv.comments || []);
-        document.getElementById('detailModal').style.display = 'block';
-
-        setTimeout(function() {
-            if (typeof L === 'undefined') return;
-            if (detMap) detMap.remove();
-            var pt = [srv.lat, srv.lng];
-            detMap = L.map('detailMap').setView(pt, isUnlocked ? 16 : 14);
-            L.tileLayer(satUrl, { attribution: 'Хиймэл дагуул' }).addTo(detMap);
-            if (isUnlocked) L.marker(pt).addTo(detMap).bindPopup(srv.name).openPopup();
-            else L.circle(pt, { radius: 500, color: '#FF9900', fillColor: '#FF9900', fillOpacity: 0.25 }).addTo(detMap);
-        }, 250);
+✨ Шинэ үйлчлүүлэгч бүртгүүлэх (+1,000 койн бэлэгтэй)
+Таны нэр
+Утасны дугаар (8 оронтой)
+Gmail хаяг (Нууц үг сэргээхэд заавал хэрэгтэй)
+Нууц үг зохиох
+👁️
+
+Найзын 6 оронтой урилгын код (заавал биш — +50 койн)
+Бүртгүүлэх
+
+📖 Oirhon.mn — Сайтын Танилцуулга, Гарын Авлага & Ашиглах Заавар
+нь хэрэглэгч танд өөрийн байршилд хамгийн ойр байрлах гоо сайхан, үсчин, авто угаалга, засвар, эмнэлэг, фитнесс зэрэг бүх үйлчилгээг хиймэл дагуулын газрын зураг дээрээс шууд харж, дугаар аван хүлээлгүйгээр яг цагаа захиалах ухаалаг платформ юм.
+👤 1. Үйлчлүүлэгч ашиглах заавар
+• Шинээр бүртгүүлэхэд +1,000 койн үнэгүй орно.
+• Газрын зураг дээрх шар тойрог бүр дээр үйл ажиллагааны чиглэл, үнэ, үнэлгээ байнга харагдана.
+• Шар тойрог дээр шууд дарахад том карт нээгдэж Даваа (M) – Ням (Su) гаригаас сонгон сул цагаа 1,000 койноор захиална.
+• Цаг захиалмагц байгууллагын утас болон яг нарийн байршил нээгдэнэ.
+🏪 2. Үйлчилгээ үзүүлэгч ашиглах заавар
+• «Үйлчилгээ үзүүлэгч бүртгүүлэх» сонговол +30,000 койн урамшуулал авна.
+• Галлерейгаас дор хаяж 3 зураг оруулж, гариг бүрээр Open / Close эсвэл Амрана хуваариа тохируулна.
+• Энгийн зар 29,900 койн (14 хоног), PRO зар 50,000 койн (жагсаалтын хамгийн дээр гарна).
+• «Миний бүртгэл» хэсгээс ирсэн захиалгаа хянаж, зарын хугацаагаа сунгана.
+⚖️ 3. Цагийн хариуцлага & Койн урамшуулал
+• Үйлчилгээ авсан бол хоёр тал «✅ Цаг баталгаажсан» товчийг дарна.
+• Цаг цуцлах бол шалтгаанаа илгээнэ; нөгөө тал зөвшөөрвөл 1,000 койн торгуульгүй.
+• Хэл сураггүй цагтаа ирээгүй талд 1,000 койн торгууль ногдуулж, цагтаа ирсэн талд шилжүүлнэ.
+• Урилгын кодоор найзаа урихад болон FB/IG Share хийхэд тус бүр +50 койн орно.
+🔑 Gmail-ээр нууц үг сэргээх
+Бүртгэлтэй утасны дугаар
+Бүртгэлтэй Gmail хаяг
+Шинэ нууц үг
+
+Солих
+Хаах
+
+
+🏪 Үйлчилгээний зар байршуулах
+Газрын зураг руу буцах
+Энгийн зар 29,900 койн (14 хоног) | PRO зар 50,000 койн (14 хоног — хамгийн дээр онцгой харагдана).
+Байгууллага / Үйлчилгээний нэр
+Үйл ажиллагааны чиглэл
+Гоо сайхан & Үсчин
+Авто угаалга & Засвар
+Эмнэлэг & Шүдний эмнэлэг
+Фитнесс & Иог
+Гэр ахуй & Цэвэрлэгээ
+Бусад үйлчилгээ
+
+
+Үйлчилгээний үнэ ханш (₮)
+Утасны дугаар (Зөвхөн цаг захиалсан хүнд нээгдэнэ)
+Хийдэг үйлчилгээний дэлгэрэнгүй тайлбар ба Хаяг
+Зураг оруулах (Дор хаяж 3 зураг сонгоно уу)
++ Зураг 1
++ Зураг 2
++ Зураг 3
+
+7 хоногийн ажиллах цагийн хуваарь
+Газрын зураг дээр дарж яг байршлаа сонгоно уу
+Зарын төрөл сонгох
+Энгийн зар — 29,900 койн (14 хоног)
+PRO онцгой зар — 50,000 койн (14 хоног, жагсаалтын эхэнд)
+
+🚀 Зар нийтлэх
+
+Oirhon.mn
+Газрын зураг
+Миний бүртгэл
+Гомдол
+⚙️ Серверийн удирдлага
+
+
+🎯 Миний байршил
+0 Койн +
+
+Гарах
+
+Бүх үйлчилгээ
+Гоо сайхан & Үсчин
+Авто угаалга & Засвар
+Эмнэлэг & Шүдний эмнэлэг
+Фитнесс & Иог
+Гэр ахуй & Цэвэрлэгээ
+Бусад үйлчилгээ
+
+
+📍 2км дотор
+❤️ Хадгалсан
+💰 Хямд нь
+
+
+❤️
+🔗 Хуваалцах
+✕ Хаах
+
+🕒 Цаг захиалах (1,000 койн)
+
+✅ Сонгосон цагийг баталгаажуулах (1,000 койн)
+📍 Байршил (Цаг захиалсны дараа яг цэг нээгдэнэ)
+
+💬 Сэтгэгдэл & Үнэлгээ
+
+
+⭐ 5
+⭐ 4
+⭐ 3
+⭐ 2
+⭐ 1
+
+
+Илгээх
+
+
+
+👤 Миний бүртгэл
+✕ Хаах
+
+
+🪙 Койн худалдан авах & Урамшуулал
+✕ Хаах
+Таны одоогийн үлдэгдэл: 0 Койн
+Худалдан авах дүн (1₮ = 1 Койн | Доод дүн 5,000₮)
+
+5,000₮
+10,000₮
+30,000₮
+50,000₮ (PRO)
+
+
+
+Худалдан авах
+
+
+🎁 Найзаа урих (+50 койн танд +50 койн найзад тань)
+Доорх 6 оронтой урилгын кодыг хуулж найз руугаа илгээнэ үү. Шинээр бүртгүүлэхдээ кодыг хиймэгц хоёуланд нь +50 койн орно. Өнөөдөр урьсан: 0/10
+------
+Код хуулах (Copy)
+
+Сошиал хуудсан дээрээ Share хийх (Өдөрт тус бүр 1 удаа — +50 койн):
+
+Facebook Share (+50 койн)
+Instagram Share (+50 койн)
+
+
+📢 Гомдол мэдээлэх
+✕ Хаах
+
+
+Хэний / Аль байгууллагын талаар
+Гомдлын дэлгэрэнгүй
+Илгээх
+
+
+⚙️ Серверийн удирдлага (Бүх хяналт)
+✕ Хаах
+🤖 Telegram Bot & Firebase Холболт (Автомат койн цэнэглэгч)
+
+
+
+
+
+
+
+💾 Тохиргоо хадгалах
+🔄 Telegram орлого шалгах
+
+
+💳 Хүлээгдэж буй төлбөрүүд
+
+👥 Бүртгэлтэй хэрэглэгчид
+
+🏪 Нийтлэгдсэн зарууд
+
+📢 Ирсэн гомдлууд
+
+
+
+var DAYS_META = [
+{ key: 'mon', short: 'M', name: 'Даваа' },
+{ key: 'tue', short: 'T', name: 'Мягмар' },
+{ key: 'wed', short: 'W', name: 'Лхагва' },
+{ key: 'thu', short: 'Thu', name: 'Пүрэв' },
+{ key: 'fri', short: 'F', name: 'Баасан' },
+{ key: 'sat', short: 'Sa', name: 'Бямба' },
+{ key: 'sun', short: 'Su', name: 'Ням' }
+];
+var defaultImg = "data:image/svg+xml;utf8,OIRHON.MN";
+var satUrl = 'arcgisonline.com{z}/{y}/{x}';
+var sysSecret = JSON.parse(localStorage.getItem('oirhon_v20_secret') || '{"adminPhone":"99999999","adminPass":"admin123","tgToken":"","tgChat":"","fbProj":""}');
+var dbUsers = JSON.parse(localStorage.getItem('oirhon_v20_users') || '[]');
+var dbServices = JSON.parse(localStorage.getItem('oirhon_v20_services') || 'null');
+var dbBookings = JSON.parse(localStorage.getItem('oirhon_v20_bookings') || '[]');
+var dbPayments = JSON.parse(localStorage.getItem('oirhon_v20_payments') || '[]');
+var dbComplaints = JSON.parse(localStorage.getItem('oirhon_v20_complaints') || '[]');
+if (!dbServices) {
+dbServices = [{
+id: 'srv_demo_1', ownerPhone: '99110011', name: 'Ану Гоо Сайхны Салон', category: 'Гоо сайхан & Үсчин',
+price: 35000, phone: '99110011', desc: 'Үс засалт, будалт, маникюр, педикюр. Чингэлтэй дүүрэг, 1-р хороо.',
+lat: 47.9215, lng: 106.9155, isPro: true, closedToday: false, expiresAt: Date.now() + 14 * 86400000,
+images: [defaultImg],
+weekSchedule: {
+mon: { rest: false, open: '09:00', close: '19:00' }, tue: { rest: false, open: '09:00', close: '19:00' },
+wed: { rest: false, open: '09:00', close: '19:00' }, thu: { rest: false, open: '09:00', close: '19:00' },
+fri: { rest: false, open: '09:00', close: '20:00' }, sat: { rest: false, open: '10:00', close: '18:00' },
+sun: { rest: true, open: '', close: '' }
+},
+comments: [{ author: 'Болормаа', rating: 5, text: 'Маш цэвэрхэн, үйлчилгээ сайтай газар байна.' }]
+}];
 }
-    function toggleFavoriteCurrent() {
-        if (!currentUser || !activeDetailId) return;
-        if (!currentUser.favorites) currentUser.favorites = [];
-        var idx = currentUser.favorites.indexOf(activeDetailId);
-        if (idx === -1) { currentUser.favorites.push(activeDetailId); alert("❤️ Дуртай газарт хадгалагдлаа!"); }
-        else { currentUser.favorites.splice(idx, 1); alert("Хадгалсан жагсаалтаас хаслаа."); }
-        saveAllData(); renderListings();
-    }
+var currentUser = JSON.parse(localStorage.getItem('oirhon_v20_current') || 'null');
+var isAdminMode = false;
+var selectedAuthMode = 'cust_login';
+var bgMap = null, bgMarkers = null, detMap = null, setupMap = null, setupMarker = null;
+var activeDetailId = null, chosenTimeStr = null;
+var setupSchedule = {}, setupPhotos = [null, null, null], activeSlotIdx = 0;
+var setupLat = 47.9184, setupLng = 106.9177;
+var userLat = 47.9184, userLng = 106.9177;
+var quickFilters = { near: false, fav: false, cheap: false };
+function saveAllData() {
+localStorage.setItem('oirhon_v20_users', JSON.stringify(dbUsers));
+localStorage.setItem('oirhon_v20_services', JSON.stringify(dbServices));
+localStorage.setItem('oirhon_v20_bookings', JSON.stringify(dbBookings));
+localStorage.setItem('oirhon_v20_payments', JSON.stringify(dbPayments));
+localStorage.setItem('oirhon_v20_complaints', JSON.stringify(dbComplaints));
+if (currentUser) localStorage.setItem('oirhon_v20_current', JSON.stringify(currentUser));
+if (sysSecret.fbProj && sysSecret.fbProj.startsWith('http')) {
+var baseUrl = sysSecret.fbProj.replace(//$/, '');
+fetch(baseUrl + '/oirhon_backup.json', {
+method: 'PUT',
+body: JSON.stringify({ users: dbUsers, services: dbServices, bookings: dbBookings, payments: dbPayments, complaints: dbComplaints })
+}).catch(function() {});
+}
+}
+function notifyTelegram(msg) {
+if (!sysSecret.tgToken || !sysSecret.tgChat) return;
+fetch('telegram.org' + sysSecret.tgToken + '/sendMessage', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ chat_id: sysSecret.tgChat, text: msg })
+}).catch(function() {});
+}
+function generateInviteCode() {
+var c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = '';
+for (var i = 0; i < 6; i++) r += c.charAt(Math.floor(Math.random() * c.length));
+return r;
+}
+function togglePass(id) {
+var el = document.getElementById(id);
+if (el) el.type = (el.type === 'password') ? 'text' : 'password';
+}
+function setAuthMode(mode) {
+selectedAuthMode = mode;
+document.getElementById('tabCustLogin').classList.toggle('active', mode === 'cust_login');
+document.getElementById('tabCustReg').classList.toggle('active', mode === 'cust_reg');
+document.getElementById('tabProvLogin').classList.toggle('active', mode === 'prov_login');
+document.getElementById('tabProvReg').classList.toggle('active', mode === 'prov_reg');
+var isLogin = (mode === 'cust_login' || mode === 'prov_login');
+document.getElementById('loginForm').style.display = isLogin ? 'block' : 'none';
+document.getElementById('registerForm').style.display = isLogin ? 'none' : 'block';
+if (mode === 'cust_login') document.getElementById('loginModeLabel').textContent = '👤 Үйлчлүүлэгчээр нэвтрэх';
+if (mode === 'prov_login') document.getElementById('loginModeLabel').textContent = '🏪 Үйлчилгээ үзүүлэгчээр нэвтрэх';
+if (mode === 'cust_reg') {
+document.getElementById('regModeLabel').textContent = '✨ Шинэ үйлчлүүлэгч бүртгүүлэх (+1,000 койн бэлэгтэй)';
+document.getElementById('regNameLabel').textContent = 'Таны нэр';
+}
+if (mode === 'prov_reg') {
+document.getElementById('regModeLabel').textContent = '🚀 Шинэ үйлчилгээ үзүүлэгч бүртгүүлэх (+30,000 койн бэлэгтэй)';
+document.getElementById('regNameLabel').textContent = 'Байгууллагын / Үйлчилгээний нэр';
+}
+}
+function handleLogin(e) {
+e.preventDefault();
+var ph = document.getElementById('loginPhone').value.trim();
+var pw = document.getElementById('loginPass').value.trim();
+if (ph === sysSecret.adminPhone && pw === sysSecret.adminPass) {
+isAdminMode = true;
+currentUser = { name: 'Сервер Админ', phone: ph, role: 'admin', coins: 999999, inviteCode: 'ADMIN1', favorites: [] };
+enterMainSystem();
+return;
+}
+var usr = dbUsers.find(function(u) { return u.phone === ph && u.pass === pw; });
+if (!usr) { alert("Утасны дугаар эсвэл нууц үг буруу байна!"); return; }
+if (usr.deleted) { alert("Таны бүртгэл устгагдсан байна. Админтай холбогдоно уу!"); return; }
+if (usr.blocked) { alert("Таны эрх түр блоклогдсон байна!"); return; }
+isAdminMode = false;
+currentUser = usr;
+if (!currentUser.favorites) currentUser.favorites = [];
+saveAllData();
+enterMainSystem();
+}
+function handleRegister(e) {
+e.preventDefault();
+var name = document.getElementById('regName').value.trim();
+var phone = document.getElementById('regPhone').value.trim();
+var gmail = document.getElementById('regGmail').value.trim();
+var pass = document.getElementById('regPass').value.trim();
+var role = (selectedAuthMode === 'prov_reg') ? 'provider' : 'customer';
+var refCode = document.getElementById('regInviteCode').value.trim().toUpperCase();
+if (dbUsers.some(function(u) { return u.phone === phone; })) {
+alert("Энэ утасны дугаар аль хэдийн бүртгэлтэй байна!");
+return;
+}
+var startCoins = (role === 'provider') ? 30000 : 1000;
+var bonusText = '';
+if (refCode.length === 6) {
+var inviter = dbUsers.find(function(u) { return u.inviteCode === refCode; });
+if (inviter) {
+var today = new Date().toISOString().slice(0, 10);
+if (inviter.lastInviteDate !== today) { inviter.lastInviteDate = today; inviter.invitesToday = 0; }
+if ((inviter.invitesToday || 0) < 10) {
+inviter.invitesToday = (inviter.invitesToday || 0) + 1;
+inviter.coins = Number(inviter.coins || 0) + 50;
+startCoins += 50;
+bonusText = ' Найзын урилгын кодоор +50 койн танд болон найзад тань орлоо!';
+}
+}
+}
+var newUser = {
+name: name, phone: phone, gmail: gmail, pass: pass, role: role,
+coins: startCoins, inviteCode: generateInviteCode(), invitesToday: 0,
+favorites: [], blocked: false, deleted: false
+};
+dbUsers.unshift(newUser);
+currentUser = newUser;
+saveAllData();
+notifyTelegram("ШИНЭ БҮРТГЭЛ: " + name + " (" + phone + ") [" + role + "]");
+alert("Амжилттай бүртгэгдлээ! Танд " + startCoins.toLocaleString() + " койн орлоо." + bonusText);
+if (role === 'provider') openProviderSetup();
+else enterMainSystem();
+}
+function openForgotModal() { document.getElementById('forgotModal').style.display = 'block'; }
+function recoverPasswordByGmail() {
+var ph = document.getElementById('recPhone').value.trim();
+var gm = document.getElementById('recGmail').value.trim().toLowerCase();
+var np = document.getElementById('recNewPass').value.trim();
+var usr = dbUsers.find(function(u) { return u.phone === ph && (u.gmail || '').toLowerCase() === gm; });
+if (!usr) { alert("Утасны дугаар эсвэл Gmail хаяг таарахгүй байна!"); return; }
+if (!np) { alert("Шинэ нууц үгээ бичнэ үү!"); return; }
+usr.pass = np;
+saveAllData();
+document.getElementById('forgotModal').style.display = 'none';
+alert("Нууц үг амжилттай солигдлоо! Одоо нэвтэрнэ үү.");
+}
+function triggerPhotoSlot(idx) {
+activeSlotIdx = idx;
+document.getElementById('photoFileInput').click();
+}
+function handlePhotoFile(e) {
+var file = e.target.files[0];
+if (!file) return;
+var reader = new FileReader();
+reader.onload = function(ev) {
+setupPhotos[activeSlotIdx] = ev.target.result;
+var el = document.getElementById('slot' + activeSlotIdx);
+if (el) el.innerHTML = '';
+};
+reader.readAsDataURL(file);
+e.target.value = '';
+}
+function renderScheduleEditor() {
+var box = document.getElementById('scheduleEditorBox');
+if (!box) return;
+box.innerHTML = '';
+DAYS_META.forEach(function(d) {
+if (!setupSchedule[d.key]) setupSchedule[d.key] = { rest: false, open: '09:00', close: '18:00' };
+var info = setupSchedule[d.key];
+var row = document.createElement('div');
+row.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px; font-size:12px; flex-wrap:wrap;';
+row.innerHTML =
+'' + d.name + ' (' + d.short + ')' +
+'<input type="checkbox" ' + (info.rest ? 'checked' : '') + ' onchange="setupSchedule['' + d.key + ''].rest=this.checked;renderScheduleEditor();"> Амрана' +
+(!info.rest
+? ' - ' +
+''
+: 'Амралтын өдөр');
+box.appendChild(row);
+});
+}
+function openProviderSetup() {
+document.getElementById('landingPage').style.display = 'none';
+document.getElementById('mainApp').style.display = 'none';
+document.getElementById('bgSatelliteMap').style.display = 'none';
+document.getElementById('providerSetupPage').style.display = 'block';
+setupPhotos = [null, null, null];
+for (var i = 0; i < 3; i++) {
+var sl = document.getElementById('slot' + i);
+if (sl) sl.innerHTML = '+ Зураг ' + (i + 1);
+}
+if (currentUser) {
+document.getElementById('setupName').value = currentUser.name || '';
+document.getElementById('setupPhone').value = currentUser.phone || '';
+}
+renderScheduleEditor();
+setTimeout(function() {
+if (typeof L === 'undefined') return;
+if (setupMap) setupMap.remove();
+setupMap = L.map('setupMapBox').setView([setupLat, setupLng], 14);
+L.tileLayer(satUrl, { attribution: 'Хиймэл дагуул' }).addTo(setupMap);
+setupMarker = L.marker([setupLat, setupLng]).addTo(setupMap);
+setupMap.on('click', function(ev) {
+setupLat = ev.latlng.lat;
+setupLng = ev.latlng.lng;
+setupMarker.setLatLng([setupLat, setupLng]);
+});
+}, 250);
+}
+function completeProviderSetup() {
+var name = document.getElementById('setupName').value.trim();
+var phone = document.getElementById('setupPhone').value.trim();
+var desc = document.getElementById('setupDesc').value.trim();
+if (!name || !phone || !desc) { alert("Нэр, утас, тайлбараа бүрэн оруулна уу!"); return; }
+var validImgs = setupPhotos.filter(function(x) { return x !== null; });
+if (validImgs.length < 3) { alert("Дор хаяж 3 зураг сонгож оруулна уу! (Одоо " + validImgs.length + " байна)"); return; }
+var plan = document.getElementById('setupPlanType').value;
+var cost = (plan === 'pro') ? 50000 : 29900;
+if (currentUser.coins < cost) {
+alert("PRO зар (50,000 койн) авахад койн хүрэлцэхгүй тул Энгийн зар (29,900 койн)-аар нийтэллээ.");
+plan = 'normal'; cost = 29900;
+}
+if (currentUser.coins < cost) { alert("Койн хүрэлцэхгүй байна!"); return; }
+currentUser.coins -= cost;
+var uDb = dbUsers.find(function(u) { return u.phone === currentUser.phone; });
+if (uDb) uDb.coins = currentUser.coins;
+if (Object.keys(setupSchedule).length === 0) {
+DAYS_META.forEach(function(d) { setupSchedule[d.key] = { rest: false, open: '09:00', close: '18:00' }; });
+}
+dbServices.unshift({
+id: 'srv_' + Date.now(), ownerPhone: currentUser.phone, name: name,
+category: document.getElementById('setupCategory').value,
+price: Number(document.getElementById('setupPrice').value) || 30000,
+phone: phone, desc: desc, images: validImgs,
+lat: setupLat, lng: setupLng, isPro: plan === 'pro', closedToday: false,
+expiresAt: Date.now() + 14 * 86400000, weekSchedule: JSON.parse(JSON.stringify(setupSchedule)), comments: []
+});
+saveAllData();
+notifyTelegram("ШИНЭ ЗАР: " + name + " (" + phone + ") [" + plan.toUpperCase() + "]");
+alert("Таны зар амжилттай нийтлэгдлээ!");
+enterMainSystem();
+}
+function enterMainSystem() {
+document.getElementById('landingPage').style.display = 'none';
+document.getElementById('providerSetupPage').style.display = 'none';
+document.getElementById('bgSatelliteMap').style.display = 'block';
+document.getElementById('mainApp').style.display = 'block';
+document.getElementById('topUserName').textContent = currentUser.name;
+document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
+document.getElementById('navAdminBtn').style.display = isAdminMode ? 'inline-block' : 'none';
+initMap();
+renderListings();
+}
+function logoutApp() {
+currentUser = null; isAdminMode = false;
+localStorage.removeItem('oirhon_v20_current');
+document.getElementById('mainApp').style.display = 'none';
+document.getElementById('bgSatelliteMap').style.display = 'none';
+document.getElementById('landingPage').style.display = 'flex';
+}
+function showMainView(view) {
+document.getElementById('rightSidebar').style.display = view === 'map' ? 'block' : 'none';
+document.getElementById('panelProfile').style.display = view === 'profile' ? 'block' : 'none';
+document.getElementById('panelCoins').style.display = view === 'coins' ? 'block' : 'none';
+document.getElementById('panelComplaint').style.display = view === 'complaint' ? 'block' : 'none';
+document.getElementById('panelAdmin').style.display = view === 'admin' ? 'block' : 'none';
+if (view === 'profile') renderProfilePanel();
+if (view === 'coins') renderCoinsPanel();
+if (view === 'complaint') renderComplaintsPanel();
+if (view === 'admin') renderAdminPanel();
+}
+function calcDist(lat1, lng1, lat2, lng2) {
+var R = 6371000, dLat = (lat2 - lat1) * Math.PI / 180, dLng = (lng2 - lng1) * Math.PI / 180;
+var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+}
+function fmtDist(m) { return m < 1000 ? m + 'м' : (m / 1000).toFixed(1) + 'км'; }
+function getAvgStar(srv) {
+if (!srv.comments || srv.comments.length === 0) return '5.0';
+var s = 0; srv.comments.forEach(function(c) { s += Number(c.rating || 5); });
+return (s / srv.comments.length).toFixed(1);
+}
+function initMap() {
+if (typeof L === 'undefined') return;
+if (!bgMap) {
+bgMap = L.map('bgSatelliteMap', { zoomControl: false }).setView([userLat, userLng], 14);
+L.tileLayer(satUrl, { attribution: 'Хиймэл дагуул' }).addTo(bgMap);
+L.control.zoom({ position: 'bottomleft' }).addTo(bgMap);
+bgMarkers = L.layerGroup().addTo(bgMap);
+locateUserOnMap();
+}
+setTimeout(function() { bgMap.invalidateSize(); refreshMapMarkers(); }, 250);
+}
+function locateUserOnMap() {
+if (!navigator.geolocation || !bgMap) return;
+navigator.geolocation.getCurrentPosition(function(pos) {
+userLat = pos.coords.latitude;
+userLng = pos.coords.longitude;
+bgMap.setView([userLat, userLng], 15);
+L.circleMarker([userLat, userLng], { radius: 8, fillColor: '#2D88FF', color: '#fff', weight: 3, fillOpacity: 1 }).addTo(bgMap).bindPopup('Таны одоогийн байршил');
+renderListings();
+refreshMapMarkers();
+});
+}
+function refreshMapMarkers() {
+if (!bgMap || !bgMarkers) return;
+bgMarkers.clearLayers();
+var now = Date.now();
+dbServices.forEach(function(srv) {
+if (srv.expiresAt && now > srv.expiresAt) return;
+var isUnlocked = isAdminMode || (currentUser && srv.ownerPhone === currentUser.phone) ||
+dbBookings.some(function(b) { return b.serviceId === srv.id && currentUser && b.custPhone === currentUser.phone && b.status === 'active'; });
+var pt = [srv.lat, srv.lng];
+var layerObj = isUnlocked
+? L.marker(pt).addTo(bgMarkers)
+: L.circle(pt, { radius: 500, color: '#FF9900', fillColor: '#FF9900', fillOpacity: 0.25, weight: 2 }).addTo(bgMarkers);
+var dist = fmtDist(calcDist(userLat, userLng, srv.lat, srv.lng));
+var badgeHtml =
+'' + srv.category + '' +
+'' + Number(srv.price).toLocaleString() + '₮ • ⭐' + getAvgStar(srv) + ' • ' + dist + '';
+layerObj.bindTooltip(badgeHtml, { permanent: true, direction: 'top', className: 'oirhon-map-label', offset: [0, -6] });
+layerObj.on('click', function() { openServiceDetail(srv.id); });
+});
+}
+function toggleQuickFilter(key) {
+quickFilters[key] = !quickFilters[key];
+document.getElementById('pillNear').classList.toggle('active', quickFilters.near);
+document.getElementById('pillFav').classList.toggle('active', quickFilters.fav);
+document.getElementById('pillCheap').classList.toggle('active', quickFilters.cheap);
+renderListings();
+}
+function renderListings() {
+var box = document.getElementById('listingsContainer');
+box.innerHTML = '';
+var q = document.getElementById('searchInput').value.toLowerCase();
+var cat = document.getElementById('categoryFilter').value;
+var now = Date.now();
+var favs = (currentUser && currentUser.favorites) ? currentUser.favorites : [];
+var list = dbServices.filter(function(s) {
+if (s.expiresAt && now > s.expiresAt) return false;
+if (cat !== 'all' && s.category !== cat) return false;
+if (q && !s.name.toLowerCase().includes(q) && !s.desc.toLowerCase().includes(q)) return false;
+var d = calcDist(userLat, userLng, s.lat, s.lng);
+if (quickFilters.near && d > 2000) return false;
+if (quickFilters.fav && favs.indexOf(s.id) === -1) return false;
+s._d = d;
+return true;
+});
+list.sort(function(a, b) {
+if (a.isPro !== b.isPro) return b.isPro ? 1 : -1;
+if (quickFilters.cheap) return a.price - b.price;
+return a._d - b._d;
+});
+list.forEach(function(srv) {
+var cover = (srv.images && srv.images[0]) ? srv.images[0] : defaultImg;
+var card = document.createElement('div');
+card.className = srv.isPro ? 'card pro-card' : 'card';
+card.onclick = function() { openServiceDetail(srv.id); };
+card.innerHTML =
+'' +
+'' + (srv.closedToday ? '🔴 Өнөөдөр хаалттай' : fmtDist(srv._d)) + '' +
+(srv.isPro ? 'PRO' : '') + '' +
+'' + srv.category + '' +
+'' + srv.name + '' +
+'' + Number(srv.price).toLocaleString() + '₮⭐ ' + getAvgStar(srv) + '';
+box.appendChild(card);
+});
+}
+function openServiceDetail(id) {
+var srv = dbServices.find(function(s) { return s.id === id; });
+if (!srv) return;
+activeDetailId = id; chosenTimeStr = null;
+var isUnlocked = isAdminMode || (currentUser && srv.ownerPhone === currentUser.phone) ||
+dbBookings.some(function(b) { return b.serviceId === srv.id && currentUser && b.custPhone === currentUser.phone && b.status === 'active'; });
+document.getElementById('detCat').textContent = srv.category + (srv.isPro ? ' • PRO' : '');
+document.getElementById('detTitle').textContent = srv.name;
+document.getElementById('detPrice').textContent = Number(srv.price).toLocaleString() + '₮';
+document.getElementById('detDesc').textContent = srv.desc;
+document.getElementById('detPhone').textContent = isUnlocked ? ('📞 Утас: ' + srv.phone) : '🔒 Цаг захиалмагц утас нээгдэнэ';
+var gal = document.getElementById('detGallery'); gal.innerHTML = '';
+(srv.images || [defaultImg]).forEach(function(src) {
+var img = document.createElement('img');
+img.src = src;
+img.style.cssText = 'height:140px; border-radius:10px; object-fit:cover; border:1px solid #3A3B3C;';
+gal.appendChild(img);
+});
+var slotsDiv = document.getElementById('detSlots');
+if (srv.closedToday) {
+slotsDiv.innerHTML = '🔴 Энэ байгууллага өнөөдөр түр хаалттай тул захиалга авахгүй байна.';
+} else {
+slotsDiv.innerHTML = '1️⃣ Эхлээд өдөр (гариг) дээр дарж доторх цагуудыг задална уу:';
+var daysRow = document.createElement('div');
+daysRow.style.cssText = 'display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;';
+var hoursRow = document.createElement('div');
+hoursRow.style.cssText = 'display:none; flex-wrap:wrap; gap:6px; padding:10px; background:#111827; border-radius:8px;';
+DAYS_META.forEach(function(d) {
+var info = (srv.weekSchedule && srv.weekSchedule[d.key]) ? srv.weekSchedule[d.key] : { rest: false, open: '09:00', close: '18:00' };
+var btn = document.createElement('button');
+btn.type = 'button';
+btn.disabled = !!info.rest;
+btn.textContent = d.name + ' (' + d.short + ')' + (info.rest ? ' — Амрана' : '');
+btn.style.cssText = info.rest
+? 'background:#27272a; color:#71717a; border:1px solid #3f3f46; padding:7px 10px; border-radius:8px; font-size:12px;'
+: 'background:#1e3a8a; color:#93c5fd; border:1px solid #3b82f6; padding:7px 10px; border-radius:8px; font-weight:bold; font-size:12px;';
+if (!info.rest) {
+btn.onclick = function() {
+Array.from(daysRow.children).forEach(function(b) { if (!b.disabled) b.style.background = '#1e3a8a'; });
+btn.style.background = '#2563eb';
+var sH = parseInt((info.open || '09:00').split(':')[0], 10) || 9;
+var eH = parseInt((info.close || '18:00').split(':')[0], 10) || 18;
+hoursRow.style.display = 'flex';
+hoursRow.innerHTML = '2️⃣ ' + d.name + ' (' + info.open + ' - ' + info.close + ') — Сул цагаа сонгоно уу:';
+for (var h = sH; h < eH; h++) {
+(function(hr) {
+var tStr = (hr < 10 ? '0' : '') + hr + ':00 - ' + (hr + 1 < 10 ? '0' : '') + (hr + 1) + ':00';
+var fullVal = d.name + ' (' + d.short + ') | ' + tStr;
+var taken = dbBookings.some(function(b) { return b.serviceId === srv.id && b.time === fullVal && b.status === 'active'; });
+var hBtn = document.createElement('button');
+hBtn.type = 'button';
+hBtn.disabled = taken;
+hBtn.textContent = tStr + (taken ? ' (Захиалгатай)' : ' (Сул)');
+hBtn.style.cssText = taken
+? 'background:#3f1d1d; color:#f87171; border:1px solid #ef4444; padding:6px 10px; border-radius:7px; font-size:12px; opacity:0.65;'
+: 'background:#14532d; color:#4ade80; border:1px solid #22c55e; padding:6px 10px; border-radius:7px; font-weight:bold; font-size:12px;';
+if (!taken) {
+hBtn.onclick = function() {
+Array.from(hoursRow.querySelectorAll('button')).forEach(function(x) { x.style.boxShadow = 'none'; });
+hBtn.style.boxShadow = '0 0 0 2px #FFD814';
+chosenTimeStr = fullVal;
+};
+}
+hoursRow.appendChild(hBtn);
+})(h);
+}
+};
+}
+daysRow.appendChild(btn);
+});
+slotsDiv.appendChild(daysRow);
+slotsDiv.appendChild(hoursRow);
+}
+renderComments(srv.comments || []);
+document.getElementById('detailModal').style.display = 'block';
+setTimeout(function() {
+if (typeof L === 'undefined') return;
+if (detMap) detMap.remove();
+var pt = [srv.lat, srv.lng];
+detMap = L.map('detailMap').setView(pt, isUnlocked ? 16 : 14);
+L.tileLayer(satUrl, { attribution: 'Хиймэл дагуул' }).addTo(detMap);
+if (isUnlocked) L.marker(pt).addTo(detMap).bindPopup(srv.name).openPopup();
+else L.circle(pt, { radius: 500, color: '#FF9900', fillColor: '#FF9900', fillOpacity: 0.25 }).addTo(detMap);
+}, 250);
+}
+function toggleFavoriteCurrent() {
+if (!currentUser || !activeDetailId) return;
+if (!currentUser.favorites) currentUser.favorites = [];
+var idx = currentUser.favorites.indexOf(activeDetailId);
+if (idx === -1) { currentUser.favorites.push(activeDetailId); alert("❤️ Дуртай газарт хадгалагдлаа!"); }
+else { currentUser.favorites.splice(idx, 1); alert("Хадгалсан жагсаалтаас хаслаа."); }
+saveAllData(); renderListings();
+}
+function shareCurrentService() {
+var srv = dbServices.find(function(s) { return s.id === activeDetailId; });
+if (!srv) return;
+copyTextDirect("Oirhon.mn дээрх " + srv.name + " (" + srv.category + " - " + srv.price + "₮) үйлчилгээг үзээрэй!", "Үйлчилгээний мэдээлэл");
+}
+function confirmBooking() {
+if (!chosenTimeStr) { alert("Эхлээд өдөр (гариг) дээр дарж, дотроос нь ногоон сул цагаа сонгоно уу!"); return; }
+if (currentUser.coins < 1000) { alert("Койн хүрэлцэхгүй байна (1,000 койн шаардлагатай)."); document.getElementById('detailModal').style.display = 'none'; showMainView('coins'); return; }
+var srv = dbServices.find(function(s) { return s.id === activeDetailId; });
+if (!srv) return;
+currentUser.coins -= 1000;
+var uDb = dbUsers.find(function(u) { return u.phone === currentUser.phone; });
+if (uDb) uDb.coins = currentUser.coins;
+dbBookings.unshift({
+id: 'bk_' + Date.now(), serviceId: srv.id, serviceName: srv.name,
+provPhone: srv.ownerPhone, custName: currentUser.name, custPhone: currentUser.phone,
+time: chosenTimeStr, status: 'active'
+});
+saveAllData();
+document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
+notifyTelegram("ШИНЭ ЗАХИАЛГА: " + currentUser.name + " (" + currentUser.phone + ") -> " + srv.name + " [" + chosenTimeStr + "]");
+alert("Цаг амжилттай захиалагдлаа! Утас болон яг нарийн байршил нээгдлээ.");
+refreshMapMarkers();
+openServiceDetail(srv.id);
+}
+function renderComments(list) {
+var box = document.getElementById('detComments'); box.innerHTML = '';
+list.forEach(function(c) {
+box.innerHTML += '' + c.author + ' ⭐' + (c.rating || 5) + '' + c.text + '';
+});
+}
+function addServiceComment(e) {
+e.preventDefault();
+var inp = document.getElementById('newCommentInput');
+if (!inp.value.trim() || !activeDetailId) return;
+var srv = dbServices.find(function(s) { return s.id === activeDetailId; });
+if (!srv) return;
+srv.comments.unshift({ author: currentUser.name, rating: Number(document.getElementById('commentStarSelect').value), text: inp.value.trim() });
+inp.value = ''; saveAllData(); renderComments(srv.comments); renderListings(); refreshMapMarkers();
+}
+function confirmAttendance(bkId, role) {
+var bk = dbBookings.find(function(b) { return b.id === bkId; });
+if (!bk) return;
+if (role === 'cust') bk.custConfirmed = true;
+if (role === 'prov') bk.provConfirmed = true;
+if (bk.custConfirmed && bk.provConfirmed) bk.status = 'completed';
+saveAllData(); alert("Цаг баталгаажлаа!"); renderProfilePanel();
+}
+function requestCancelBooking(bkId, role) {
+var bk = dbBookings.find(function(b) { return b.id === bkId; });
+if (!bk) return;
+var r = prompt("Цаг цуцлах шалтгаанаа бичнэ үү (Нөгөө тал зөвшөөрвөл 1,000 койн торгууль төлөхгүй):");
+if (!r || !r.trim()) return;
+bk.cancelRequestedBy = role; bk.cancelReason = r.trim(); bk.status = 'cancel_pending';
+saveAllData(); alert("Шалтгаан илгээгдлээ!"); renderProfilePanel();
+}
+function respondCancelRequest(bkId, approve) {
+var bk = dbBookings.find(function(b) { return b.id === bkId; });
+if (!bk) return;
+var offPh = (bk.cancelRequestedBy === 'cust') ? bk.custPhone : bk.provPhone;
+var offU = dbUsers.find(function(u) { return u.phone === offPh; });
+if (approve) { bk.status = 'cancelled_excused'; alert("Зөвшөөрсөн тул торгуульгүй цуцлагдлаа."); }
+else {
+bk.status = 'cancelled_fined';
+if (offU) { offU.coins = Math.max(0, Number(offU.coins) - 1000); if (currentUser.phone === offU.phone) { currentUser.coins = offU.coins; document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString(); } }
+alert("Зөвшөөрөөгүй тул цуцалсан талаас 1,000 койн торгууль хасагдлаа!");
+}
+saveAllData(); renderProfilePanel();
+}
+function reportNoShowViolation(bkId, role) {
+var bk = dbBookings.find(function(b) { return b.id === bkId; });
+if (!bk || bk.status !== 'active') return;
+if (!confirm("Нөгөө тал хэл сураггүй цагтаа ирээгүй нь үнэн үү? Ирээгүй талаас 1,000 койн хасагдаж танд орно.")) return;
+var badPh = (role === 'cust') ? bk.provPhone : bk.custPhone;
+var goodPh = (role === 'cust') ? bk.custPhone : bk.provPhone;
+var badU = dbUsers.find(function(u) { return u.phone === badPh; });
+var goodU = dbUsers.find(function(u) { return u.phone === goodPh; });
+if (badU) badU.coins = Math.max(0, Number(badU.coins) - 1000);
+if (goodU) {
+goodU.coins = Number(goodU.coins) + 1000;
+if (currentUser.phone === goodU.phone) {
+currentUser.coins = goodU.coins;
+document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
+}
+}
+bk.status = 'no_show_fined';
+saveAllData();
+alert("Цагийн зөрчил бүртгэгдэж 1,000 койн танд шилжлээ!");
+renderProfilePanel();
+}
+function toggleServiceClosed(id) {
+var s = dbServices.find(function(x) { return x.id === id; });
+if (!s) return;
+s.closedToday = !s.closedToday;
+saveAllData();
+renderProfilePanel();
+renderListings();
+}
+function renewSrv(id, isPro) {
+var cost = isPro ? 50000 : 29900;
+if (currentUser.coins < cost) { alert("Койн хүрэлцэхгүй байна (" + cost.toLocaleString() + " койн)."); return; }
+var s = dbServices.find(function(x) { return x.id === id; });
+if (!s) return;
+currentUser.coins -= cost;
+if (isPro) s.isPro = true;
+s.expiresAt = Date.now() + 14 * 86400000;
+saveAllData();
+document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
+renderProfilePanel();
+}
+function renderProfilePanel() {
+var box = document.getElementById('profileContentBox');
+box.innerHTML = '' + currentUser.name + ' | Утас: ' + currentUser.phone + ' | Gmail: ' + (currentUser.gmail || '') + ' | Койн: ' + Number(currentUser.coins).toLocaleString() + '';
+if (currentUser.role === 'provider') {
+box.innerHTML += '🏪 Миний зарууд+ Шинэ зар';
+dbServices.filter(function(s) { return s.ownerPhone === currentUser.phone; }).forEach(function(srv) {
+var days = Math.max(0, Math.ceil((srv.expiresAt - Date.now()) / 86400000));
+box.innerHTML += '' +
+'' + srv.name + ' (' + days + ' хоног)' +
+'' +
+'' + (srv.closedToday ? '🟢 Нээх' : '🔴 Өнөөдөр хаах') + '' +
+'Сунгах (29,900)' +
+(!srv.isPro ? 'PRO (50,000)' : '') +
+'';
+});
+}
+var bks = dbBookings.filter(function(b) { return b.custPhone === currentUser.phone || b.provPhone === currentUser.phone; });
+box.innerHTML += '🕒 Цаг захиалгууд (' + bks.length + ')';
+bks.forEach(function(b) {
+var myR = (b.custPhone === currentUser.phone) ? 'cust' : 'prov';
+var ctrl = '';
+if (b.status === 'active') {
+ctrl = '' +
+'✅ Цаг баталгаажсан' +
+'📝 Цаг цуцлах (Шалтгаан)' +
+'⚠️ Цагийн зөрчил (-1,000)';
+} else if (b.status === 'cancel_pending') {
+ctrl = (b.cancelRequestedBy === myR)
+? '⏳ Таны шалтгаан илгээгдсэн: «' + b.cancelReason + '»'
+: '📩 Шалтгаан: «' + b.cancelReason + '»
 
-    function shareCurrentService() {
-        var srv = dbServices.find(function(s) { return s.id === activeDetailId; });
-        if (!srv) return;
-        copyTextDirect("Oirhon.mn дээрх " + srv.name + " (" + srv.category + " - " + srv.price + "₮) үйлчилгээг үзээрэй!", "Үйлчилгээний мэдээлэл");
-    }
-
-    function confirmBooking() {
-        if (!chosenTimeStr) { alert("Эхлээд өдөр (гариг) дээр дарж, дотроос нь ногоон сул цагаа сонгоно уу!"); return; }
-        if (currentUser.coins < 1000) { alert("Койн хүрэлцэхгүй байна (1,000 койн шаардлагатай)."); document.getElementById('detailModal').style.display = 'none'; showMainView('coins'); return; }
-        var srv = dbServices.find(function(s) { return s.id === activeDetailId; });
-        if (!srv) return;
-
-        currentUser.coins -= 1000;
-        var uDb = dbUsers.find(function(u) { return u.phone === currentUser.phone; });
-        if (uDb) uDb.coins = currentUser.coins;
-
-        dbBookings.unshift({
-            id: 'bk_' + Date.now(), serviceId: srv.id, serviceName: srv.name,
-            provPhone: srv.ownerPhone, custName: currentUser.name, custPhone: currentUser.phone,
-            time: chosenTimeStr, status: 'active'
-        });
-        saveAllData();
-        document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
-        notifyTelegram("ШИНЭ ЗАХИАЛГА: " + currentUser.name + " (" + currentUser.phone + ") -> " + srv.name + " [" + chosenTimeStr + "]");
-        alert("Цаг амжилттай захиалагдлаа! Утас болон яг нарийн байршил нээгдлээ.");
-        refreshMapMarkers();
-        openServiceDetail(srv.id);
-    }
-
-    function renderComments(list) {
-        var box = document.getElementById('detComments'); box.innerHTML = '';
-        list.forEach(function(c) {
-            box.innerHTML += '<div class="box-item"><b style="color:#60a5fa;">' + c.author + '</b> ⭐' + (c.rating || 5) + '<p style="font-size:13px; margin-top:3px;">' + c.text + '</p></div>';
-        });
-    }
-
-    function addServiceComment(e) {
-        e.preventDefault();
-        var inp = document.getElementById('newCommentInput');
-        if (!inp.value.trim() || !activeDetailId) return;
-        var srv = dbServices.find(function(s) { return s.id === activeDetailId; });
-        if (!srv) return;
-        srv.comments.unshift({ author: currentUser.name, rating: Number(document.getElementById('commentStarSelect').value), text: inp.value.trim() });
-        inp.value = ''; saveAllData(); renderComments(srv.comments); renderListings(); refreshMapMarkers();
-    }
-
-    // МИНИЙ БҮРТГЭЛ & 2 ТАЛЫН 3 ТОВЧ
-    function confirmAttendance(bkId, role) {
-        var bk = dbBookings.find(function(b) { return b.id === bkId; });
-        if (!bk) return;
-        if (role === 'cust') bk.custConfirmed = true;
-        if (role === 'prov') bk.provConfirmed = true;
-        if (bk.custConfirmed && bk.provConfirmed) bk.status = 'completed';
-        saveAllData(); alert("Цаг баталгаажлаа!"); renderProfilePanel();
-    }
-
-    function requestCancelBooking(bkId, role) {
-        var bk = dbBookings.find(function(b) { return b.id === bkId; });
-        if (!bk) return;
-        var r = prompt("Цаг цуцлах шалтгаанаа бичнэ үү (Нөгөө тал зөвшөөрвөл 1,000 койн торгууль төлөхгүй):");
-        if (!r || !r.trim()) return;
-        bk.cancelRequestedBy = role; bk.cancelReason = r.trim(); bk.status = 'cancel_pending';
-        saveAllData(); alert("Шалтгаан илгээгдлээ!"); renderProfilePanel();
-    }
-
-    function respondCancelRequest(bkId, approve) {
-        var bk = dbBookings.find(function(b) { return b.id === bkId; });
-        if (!bk) return;
-        var offPh = (bk.cancelRequestedBy === 'cust') ? bk.custPhone : bk.provPhone;
-        var offU = dbUsers.find(function(u) { return u.phone === offPh; });
-        if (approve) { bk.status = 'cancelled_excused'; alert("Зөвшөөрсөн тул торгуульгүй цуцлагдлаа."); }
-        else {
-            bk.status = 'cancelled_fined';
-            if (offU) { offU.coins = Math.max(0, Number(offU.coins) - 1000); if (currentUser.phone === offU.phone) { currentUser.coins = offU.coins; document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString(); } }
-            alert("Зөвшөөрөөгүй тул цуцалсан талаас 1,000 койн торгууль хасагдлаа!");
-        }
-        saveAllData(); renderProfilePanel();
-    }
-
-    function reportNoShowViolation(bkId, role) {
-        var bk = dbBookings.find(function(b) { return b.id === bkId; });
-        if (!bk || bk.status !== 'active') return;
-        if (!confirm("Нөгөө тал хэл сураггүй цагтаа ирээгүй нь үнэн үү? Ирээгүй талаас 1,000 койн хасагдаж танд орно.")) return;
-        var badPh = (role === 'cust') ? bk.provPhone : bk.custPhone;
-        var goodPh = (role === 'cust') ? bk.custPhone : bk.provPhone;
-        var badU = dbUsers.find(function(u) { return u.phone === badPh; });
-        var goodU = dbUsers.find(function(u) { return u.phone === goodPh; });
-        if (badU) badU.coins = Math.max(0, Number(badU.coins) - 1000);
-        if (goodU) {
-            goodU.coins = Number(goodU.coins) + 1000;
-            if (currentUser.phone === goodU.phone) {
-                currentUser.coins = goodU.coins;
-                document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
-            }
-        }
-        bk.status = 'no_show_fined';
-        saveAllData();
-        alert("Цагийн зөрчил бүртгэгдэж 1,000 койн танд шилжлээ!");
-        renderProfilePanel();
-    }
-
-    function toggleServiceClosed(id) {
-        var s = dbServices.find(function(x) { return x.id === id; });
-        if (!s) return;
-        s.closedToday = !s.closedToday;
-        saveAllData();
-        renderProfilePanel();
-        renderListings();
-    }
-
-    function renewSrv(id, isPro) {
-        var cost = isPro ? 50000 : 29900;
-        if (currentUser.coins < cost) { alert("Койн хүрэлцэхгүй байна (" + cost.toLocaleString() + " койн)."); return; }
-        var s = dbServices.find(function(x) { return x.id === id; });
-        if (!s) return;
-        currentUser.coins -= cost;
-        if (isPro) s.isPro = true;
-        s.expiresAt = Date.now() + 14 * 86400000;
-        saveAllData();
-        document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
-        renderProfilePanel();
-    }
-
-    function renderProfilePanel() {
-        var box = document.getElementById('profileContentBox');
-        box.innerHTML = '<div class="box-item"><b>' + currentUser.name + '</b> | Утас: <b>' + currentUser.phone + '</b> | Gmail: <b>' + (currentUser.gmail || '') + '</b> | Койн: <b style="color:#FFD814;">' + Number(currentUser.coins).toLocaleString() + '</b></div>';
-
-        if (currentUser.role === 'provider') {
-            box.innerHTML += '<div style="display:flex; justify-content:space-between; align-items:center; margin:10px 0;"><h4>🏪 Миний зарууд</h4><button type="button" class="nav-btn" style="background:#22c55e; color:#000;" onclick="openProviderSetup()">+ Шинэ зар</button></div>';
-            dbServices.filter(function(s) { return s.ownerPhone === currentUser.phone; }).forEach(function(srv) {
-                var days = Math.max(0, Math.ceil((srv.expiresAt - Date.now()) / 86400000));
-                box.innerHTML += '<div class="box-item" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">' +
-                    '<div><b>' + srv.name + '</b> (' + days + ' хоног)</div>' +
-                    '<div style="display:flex; gap:5px;">' +
-                    '<button type="button" class="nav-btn" style="background:#3A3B3C;" onclick="toggleServiceClosed(\'' + srv.id + '\')">' + (srv.closedToday ? '🟢 Нээх' : '🔴 Өнөөдөр хаах') + '</button>' +
-                    '<button type="button" class="nav-btn" style="background:#FF9900; color:#000;" onclick="renewSrv(\'' + srv.id + '\',false)">Сунгах (29,900)</button>' +
-                    (!srv.isPro ? '<button type="button" class="nav-btn" style="background:#2D88FF; color:#fff;" onclick="renewSrv(\'' + srv.id + '\',true)">PRO (50,000)</button>' : '') +
-                    '</div></div>';
-            });
-        }
-
-        var bks = dbBookings.filter(function(b) { return b.custPhone === currentUser.phone || b.provPhone === currentUser.phone; });
-        box.innerHTML += '<h4 style="margin:12px 0 8px 0;">🕒 Цаг захиалгууд (' + bks.length + ')</h4>';
-        bks.forEach(function(b) {
-            var myR = (b.custPhone === currentUser.phone) ? 'cust' : 'prov';
-            var ctrl = '';
-            if (b.status === 'active') {
-                ctrl = '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">' +
-                    '<button type="button" class="nav-btn" style="background:#22c55e; color:#000;" onclick="confirmAttendance(\'' + b.id + '\',\'' + myR + '\')">✅ Цаг баталгаажсан</button>' +
-                    '<button type="button" class="nav-btn" style="background:#f59e0b; color:#000;" onclick="requestCancelBooking(\'' + b.id + '\',\'' + myR + '\')">📝 Цаг цуцлах (Шалтгаан)</button>' +
-                    '<button type="button" class="nav-btn" style="background:#ef4444; color:#fff;" onclick="reportNoShowViolation(\'' + b.id + '\',\'' + myR + '\')">⚠️ Цагийн зөрчил (-1,000)</button></div>';
-            } else if (b.status === 'cancel_pending') {
-                ctrl = (b.cancelRequestedBy === myR)
-                    ? '<div style="color:#f59e0b; font-size:12px; margin-top:6px;">⏳ Таны шалтгаан илгээгдсэн: «' + b.cancelReason + '»</div>'
-                    : '<div style="background:#3f2e10; padding:8px; border-radius:8px; margin-top:6px; font-size:12px;">📩 Шалтгаан: «' + b.cancelReason + '»<br><br>' +
-                      '<button type="button" class="nav-btn" style="background:#22c55e; color:#000; margin-right:6px;" onclick="respondCancelRequest(\'' + b.id + '\',true)">✅ Зөвшөөрөх</button>' +
-                      '<button type="button" class="nav-btn" style="background:#ef4444; color:#fff;" onclick="respondCancelRequest(\'' + b.id + '\',false)">❌ Зөвшөөрөхгүй (-1,000)</button></div>';
-            } else {
-                ctrl = '<div style="font-size:12px; color:#4ade80; margin-top:6px;">Төлөв: ' + b.status + ' <button type="button" class="nav-btn" style="margin-left:8px;" onclick="showMainView(\'map\');openServiceDetail(\'' + b.serviceId + '\')">🔁 Дахин захиалах</button></div>';
-            }
-            box.innerHTML += '<div class="box-item"><b>' + b.serviceName + '</b> — <span style="color:#FFD814;">' + b.time + '</span><div style="font-size:12px; color:#B0B3B8;">Үйлчлүүлэгч: ' + b.custName + ' (' + b.custPhone + ')</div>' + ctrl + '</div>';
-        });
-    }
-
-    function copyTextDirect(txt, label) {
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt);
-        alert(label + " хуулагдлаа: " + txt);
-    }
-
-    function renderCoinsPanel() {
-        document.getElementById('coinPanelBalance').textContent = Number(currentUser.coins).toLocaleString() + ' Койн';
-        document.getElementById('myInviteCodeText').textContent = currentUser.inviteCode || '------';
-        document.getElementById('todayInvitesCount').textContent = currentUser.invitesToday || 0;
-    }
-
-    function showBankAccountBox() {
-        var amt = Number(document.getElementById('coinAmountInput').value);
-        if (!amt || amt < 5000) { alert("Хамгийн багадаа 5,000 койн авна уу!"); return; }
-        var box = document.getElementById('bankTransferInfoBox');
-        box.style.display = 'block';
-        box.innerHTML =
-            '<div style="color:#4ade80; font-weight:bold; margin-bottom:6px;">🏦 Хаан Банкаар шилжүүлэх мэдээлэл:</div>' +
-            '<div style="display:flex; justify-content:space-between; align-items:center; background:#0d2416; padding:8px; border-radius:8px; margin-bottom:6px;">' +
-            '<span>Данс: <b style="color:#FFD814; font-size:15px;">5751341520</b> (Эрдэнэцог Нууцхантуяа)</span>' +
-            '<button type="button" class="nav-btn" style="background:#FFD814; color:#000;" onclick="copyTextDirect(\'5751341520\',\'Дансны дугаар\')">📋 Данс хуулах</button></div>' +
-            '<div style="display:flex; justify-content:space-between; align-items:center; background:#0d2416; padding:8px; border-radius:8px;">' +
-            '<span>Гүйлгээний утга: <b style="color:#4ade80;">' + currentUser.phone + '</b> | Дүн: <b>' + amt.toLocaleString() + '₮</b></span>' +
-            '<button type="button" class="nav-btn" style="background:#22c55e; color:#000;" onclick="copyTextDirect(\'' + currentUser.phone + '\',\'Гүйлгээний утга\')">📋 Утга хуулах</button></div>';
-        dbPayments.unshift({ id: 'pay_' + Date.now(), userName: currentUser.name, userPhone: currentUser.phone, amount: amt, status: 'pending' });
-        saveAllData();
-        notifyTelegram("КОЙН ХҮСЭЛТ: " + currentUser.name + " (" + currentUser.phone + ") - " + amt + "₮");
-    }
-
-    function claimSocialShare(plat) {
-        if (isAdminMode) return;
-        var today = new Date().toISOString().slice(0, 10);
-        if (plat === 'facebook') {
-            if (currentUser.lastFb === today) { alert("Өнөөдөр Facebook шэйр урамшууллаа авсан!"); return; }
-            currentUser.lastFb = today; currentUser.coins += 50;
-            window.open('https://facebook.com', '_blank');
-        } else {
-            if (currentUser.lastIg === today) { alert("Өнөөдөр Instagram шэйр урамшууллаа авсан!"); return; }
-            currentUser.lastIg = today; currentUser.coins += 50;
-            window.open('https://instagram.com', '_blank');
-        }
-        saveAllData();
-        document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
-        renderCoinsPanel();
-        alert("+50 койн орлоо!");
-    }
-
-    function submitComplaint(e) {
-        e.preventDefault();
-        dbComplaints.unshift({ fromName: currentUser.name, fromPhone: currentUser.phone, target: document.getElementById('compTargetInput').value, text: document.getElementById('compTextInput').value });
-        saveAllData();
-        document.getElementById('compTargetInput').value = '';
-        document.getElementById('compTextInput').value = '';
-        renderComplaintsPanel();
-        alert("Гомдол илгээгдлээ!");
-    }
-
-    function renderComplaintsPanel() {
-        var box = document.getElementById('myComplaintsList');
-        box.innerHTML = '';
-        dbComplaints.filter(function(c) { return c.fromPhone === currentUser.phone; }).forEach(function(c) {
-            box.innerHTML += '<div class="box-item"><b>' + c.target + ':</b> ' + c.text + '</div>';
-        });
-    }
-
-    function saveServerConfig() {
-        sysSecret.adminPhone = document.getElementById('srvAdminPhone').value.trim();
-        sysSecret.tgToken = document.getElementById('srvTgToken').value.trim();
-        sysSecret.tgChat = document.getElementById('srvTgChat').value.trim();
-        sysSecret.fbProj = document.getElementById('srvFbUrl').value.trim();
-        localStorage.setItem('oirhon_v20_secret', JSON.stringify(sysSecret));
-        document.getElementById('tgStatusText').textContent = '✅ Холбогдлоо!';
-        saveAllData();
-        alert("Хадгалагдлаа!");
-    }
-
-    var lastTgId = Number(localStorage.getItem('oirhon_v20_tgid') || 0);
-    function checkTelegramBankDeposits(manual) {
-        if (!sysSecret.tgToken) { if (manual) alert("Telegram Bot Token оруулна уу!"); return; }
-        fetch('https://telegram.org' + sysSecret.tgToken + '/getUpdates?offset=' + (lastTgId + 1))
-            .then(function(r) { return r.json(); })
-            .then(function(data) {
-                if (!data.ok || !data.result) return;
-                var cnt = 0;
-                data.result.forEach(function(u) {
-                    if (u.update_id > lastTgId) { lastTgId = u.update_id; localStorage.setItem('oirhon_v20_tgid', String(lastTgId)); }
-                    var txt = (u.message && u.message.text) || (u.channel_post && u.channel_post.text) || '';
-                    var phM = txt.match(/\b(\d{8})\b/), amM = txt.replace(/,/g, '').match(/(\d{4,8})/);
-                    if (phM && amM) {
-                        var usr = dbUsers.find(function(x) { return x.phone === phM[1]; });
-                        var val = Number(amM[1]);
-                        if (usr && val >= 5000 && val !== Number(phM[1])) {
-                            usr.coins = Number(usr.coins) + val;
-                            if (currentUser && currentUser.phone === usr.phone) {
-                                currentUser.coins = usr.coins;
-                                document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
-                            }
-                            cnt++; saveAllData();
-                            notifyTelegram("✅ АВТОМАТ КОЙН: " + usr.name + " (" + usr.phone + ") +" + val);
-                        }
-                    }
-                });
-                if (manual) { alert(cnt > 0 ? cnt + " хэрэглэгчийн койн нэмэгдлээ!" : "Шинэ банкны орлого олдсонгүй."); renderAdminPanel(); }
-            }).catch(function() {});
-    }
-    setInterval(function() { checkTelegramBankDeposits(false); }, 15000);
-
-    function adminUserAct(phone, act) {
-        var u = dbUsers.find(function(x) { return x.phone === phone; });
-        if (!u) return;
-        if (act === 'block') u.blocked = !u.blocked;
-        if (act === 'del') { u.deleted = true; u.blocked = true; }
-        if (act === 'res') { u.deleted = false; u.blocked = false; }
-        if (act === 'coin') { var v = Number(prompt("Нэмэх койн:", "5000")); if (v > 0) u.coins = Number(u.coins) + v; }
-        saveAllData(); renderAdminPanel();
-    }
-
-    function deleteServiceByAdmin(id) {
-        if (!confirm("Энэ зарыг устгах уу?")) return;
-        dbServices = dbServices.filter(function(s) { return s.id !== id; });
-        saveAllData(); renderAdminPanel(); renderListings(); refreshMapMarkers();
-    }
-
-    function approvePay(id) {
-        var p = dbPayments.find(function(x) { return x.id === id; });
-        if (!p) return;
-        p.status = 'approved';
-        var u = dbUsers.find(function(x) { return x.phone === p.userPhone; });
-        if (u) u.coins = Number(u.coins) + Number(p.amount);
-        saveAllData(); renderAdminPanel();
-    }
-
-    function renderAdminPanel() {
-        document.getElementById('srvAdminPhone').value = sysSecret.adminPhone || '';
-        document.getElementById('srvTgToken').value = sysSecret.tgToken || '';
-        document.getElementById('srvTgChat').value = sysSecret.tgChat || '';
-        document.getElementById('srvFbUrl').value = sysSecret.fbProj || '';
-
-        var pb = document.getElementById('srvPaymentsBox'); pb.innerHTML = '';
-        dbPayments.filter(function(p) { return p.status === 'pending'; }).forEach(function(p) {
-            pb.innerHTML += '<div class="box-item" style="display:flex; justify-content:space-between; align-items:center;"><span>' + p.userName + ' (' + p.userPhone + ') — ' + p.amount + ' койн</span><button type="button" class="nav-btn" style="background:#22c55e; color:#000;" onclick="approvePay(\'' + p.id + '\')">Батлах</button></div>';
-        });
-
-        var ub = document.getElementById('srvUsersBox'); ub.innerHTML = '';
-        dbUsers.forEach(function(u) {
-            ub.innerHTML += '<div class="box-item" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-size:12px;">' +
-                '<div><b>' + u.name + '</b> | ' + u.phone + ' | Нууц үг: <b>' + u.pass + '</b> | Койн: <b style="color:#FFD814;">' + u.coins + '</b> ' + (u.deleted ? '<span style="color:#ef4444;">[УСТГАСАН]</span>' : (u.blocked ? '<span style="color:#f59e0b;">[БЛОК]</span>' : '')) + '</div>' +
-                '<div style="display:flex; gap:4px;">' +
-                '<button type="button" class="nav-btn" style="background:#2D88FF; color:#fff;" onclick="adminUserAct(\'' + u.phone + '\',\'coin\')">+Койн</button>' +
-                '<button type="button" class="nav-btn" style="background:#f59e0b; color:#000;" onclick="adminUserAct(\'' + u.phone + '\',\'block\')">' + (u.blocked ? 'Нээх' : 'Блок') + '</button>' +
-                (!u.deleted ? '<button type="button" class="nav-btn" style="background:#ef4444; color:#fff;" onclick="adminUserAct(\'' + u.phone + '\',\'del\')">Устгах</button>' : '<button type="button" class="nav-btn" style="background:#22c55e; color:#000;" onclick="adminUserAct(\'' + u.phone + '\',\'res\')">Сэргээх</button>') +
-                '</div></div>';
-        });
-
-        var sb = document.getElementById('srvServicesBox'); sb.innerHTML = '';
-        dbServices.forEach(function(s) {
-            sb.innerHTML += '<div class="box-item" style="display:flex; justify-content:space-between; align-items:center;"><span><b>' + s.name + '</b> (' + s.ownerPhone + ')</span><button type="button" class="nav-btn" style="background:#ef4444; color:#fff;" onclick="deleteServiceByAdmin(\'' + s.id + '\')">Устгах</button></div>';
-        });
-
-        var cb = document.getElementById('srvComplaintsBox'); cb.innerHTML = '';
-        dbComplaints.forEach(function(c) {
-            cb.innerHTML += '<div class="box-item"><b>' + c.fromName + ' -> ' + c.target + ':</b> ' + c.text + '</div>';
-        });
-    }
-
-    if (currentUser) enterMainSystem();
+' +
+'✅ Зөвшөөрөх' +
+'❌ Зөвшөөрөхгүй (-1,000)';
+} else {
+ctrl = 'Төлөв: ' + b.status + ' 🔁 Дахин захиалах';
+}
+box.innerHTML += '' + b.serviceName + ' — ' + b.time + 'Үйлчлүүлэгч: ' + b.custName + ' (' + b.custPhone + ')' + ctrl + '';
+});
+}
+function copyTextDirect(txt, label) {
+if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt);
+alert(label + " хуулагдлаа: " + txt);
+}
+function renderCoinsPanel() {
+document.getElementById('coinPanelBalance').textContent = Number(currentUser.coins).toLocaleString() + ' Койн';
+document.getElementById('myInviteCodeText').textContent = currentUser.inviteCode || '------';
+document.getElementById('todayInvitesCount').textContent = currentUser.invitesToday || 0;
+}
+function showBankAccountBox() {
+var amt = Number(document.getElementById('coinAmountInput').value);
+if (!amt || amt < 5000) { alert("Хамгийн багадаа 5,000 койн авна уу!"); return; }
+var box = document.getElementById('bankTransferInfoBox');
+box.style.display = 'block';
+box.innerHTML =
+'🏦 Хаан Банкаар шилжүүлэх мэдээлэл:' +
+'' +
+'Данс: 5751341520 (Эрдэнэцог Нууцхантуяа)' +
+'📋 Данс хуулах' +
+'' +
+'Гүйлгээний утга: ' + currentUser.phone + ' | Дүн: ' + amt.toLocaleString() + '₮' +
+'📋 Утга хуулах';
+dbPayments.unshift({ id: 'pay_' + Date.now(), userName: currentUser.name, userPhone: currentUser.phone, amount: amt, status: 'pending' });
+saveAllData();
+notifyTelegram("КОЙН ХҮСЭЛТ: " + currentUser.name + " (" + currentUser.phone + ") - " + amt + "₮");
+}
+function claimSocialShare(plat) {
+if (isAdminMode) return;
+var today = new Date().toISOString().slice(0, 10);
+if (plat === 'facebook') {
+if (currentUser.lastFb === today) { alert("Өнөөдөр Facebook шэйр урамшууллаа авсан!"); return; }
+currentUser.lastFb = today; currentUser.coins += 50;
+window.open('facebook.com', '_blank');
+} else {
+if (currentUser.lastIg === today) { alert("Өнөөдөр Instagram шэйр урамшууллаа авсан!"); return; }
+currentUser.lastIg = today; currentUser.coins += 50;
+window.open('instagram.com', '_blank');
+}
+saveAllData();
+document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
+renderCoinsPanel();
+alert("+50 койн орлоо!");
+}
+function submitComplaint(e) {
+e.preventDefault();
+dbComplaints.unshift({ fromName: currentUser.name, fromPhone: currentUser.phone, target: document.getElementById('compTargetInput').value, text: document.getElementById('compTextInput').value });
+saveAllData();
+document.getElementById('compTargetInput').value = '';
+document.getElementById('compTextInput').value = '';
+renderComplaintsPanel();
+alert("Гомдол илгээгдлээ!");
+}
+function renderComplaintsPanel() {
+var box = document.getElementById('myComplaintsList');
+box.innerHTML = '';
+dbComplaints.filter(function(c) { return c.fromPhone === currentUser.phone; }).forEach(function(c) {
+box.innerHTML += '' + c.target + ': ' + c.text + '';
+});
+}
+function saveServerConfig() {
+sysSecret.adminPhone = document.getElementById('srvAdminPhone').value.trim();
+sysSecret.tgToken = document.getElementById('srvTgToken').value.trim();
+sysSecret.tgChat = document.getElementById('srvTgChat').value.trim();
+sysSecret.fbProj = document.getElementById('srvFbUrl').value.trim();
+localStorage.setItem('oirhon_v20_secret', JSON.stringify(sysSecret));
+document.getElementById('tgStatusText').textContent = '✅ Холбогдлоо!';
+saveAllData();
+alert("Хадгалагдлаа!");
+}
+var lastTgId = Number(localStorage.getItem('oirhon_v20_tgid') || 0);
+function checkTelegramBankDeposits(manual) {
+if (!sysSecret.tgToken) { if (manual) alert("Telegram Bot Token оруулна уу!"); return; }
+fetch('telegram.org' + sysSecret.tgToken + '/getUpdates?offset=' + (lastTgId + 1))
+.then(function(r) { return r.json(); })
+.then(function(data) {
+if (!data.ok || !data.result) return;
+var cnt = 0;
+data.result.forEach(function(u) {
+if (u.update_id > lastTgId) { lastTgId = u.update_id; localStorage.setItem('oirhon_v20_tgid', String(lastTgId)); }
+var txt = (u.message && u.message.text) || (u.channel_post && u.channel_post.text) || '';
+var phM = txt.match(/\b(\d{8})\b/), amM = txt.replace(/,/g, '').match(/(\d{4,8})/);
+if (phM && amM) {
+var usr = dbUsers.find(function(x) { return x.phone === phM[1]; });
+var val = Number(amM[1]);
+if (usr && val >= 5000 && val !== Number(phM[1])) {
+usr.coins = Number(usr.coins) + val;
+if (currentUser && currentUser.phone === usr.phone) {
+currentUser.coins = usr.coins;
+document.getElementById('topCoinDisplay').textContent = Number(currentUser.coins).toLocaleString();
+}
+cnt++; saveAllData();
+notifyTelegram("✅ АВТОМАТ КОЙН: " + usr.name + " (" + usr.phone + ") +" + val);
+}
+}
+});
+if (manual) { alert(cnt > 0 ? cnt + " хэрэглэгчийн койн нэмэгдлээ!" : "Шинэ банкны орлого олдсонгүй."); renderAdminPanel(); }
+}).catch(function() {});
+}
+setInterval(function() { checkTelegramBankDeposits(false); }, 15000);
+function adminUserAct(phone, act) {
+var u = dbUsers.find(function(x) { return x.phone === phone; });
+if (!u) return;
+if (act === 'block') u.blocked = !u.blocked;
+if (act === 'del') { u.deleted = true; u.blocked = true; }
+if (act === 'res') { u.deleted = false; u.blocked = false; }
+if (act === 'coin') { var v = Number(prompt("Нэмэх койн:", "5000")); if (v > 0) u.coins = Number(u.coins) + v; }
+saveAllData(); renderAdminPanel();
+}
+function deleteServiceByAdmin(id) {
+if (!confirm("Энэ зарыг устгах уу?")) return;
+dbServices = dbServices.filter(function(s) { return s.id !== id; });
+saveAllData(); renderAdminPanel(); renderListings(); refreshMapMarkers();
+}
+function approvePay(id) {
+var p = dbPayments.find(function(x) { return x.id === id; });
+if (!p) return;
+p.status = 'approved';
+var u = dbUsers.find(function(x) { return x.phone === p.userPhone; });
+if (u) u.coins = Number(u.coins) + Number(p.amount);
+saveAllData(); renderAdminPanel();
+}
+function renderAdminPanel() {
+document.getElementById('srvAdminPhone').value = sysSecret.adminPhone || '';
+document.getElementById('srvTgToken').value = sysSecret.tgToken || '';
+document.getElementById('srvTgChat').value = sysSecret.tgChat || '';
+document.getElementById('srvFbUrl').value = sysSecret.fbProj || '';
+var pb = document.getElementById('srvPaymentsBox'); pb.innerHTML = '';
+dbPayments.filter(function(p) { return p.status === 'pending'; }).forEach(function(p) {
+pb.innerHTML += '' + p.userName + ' (' + p.userPhone + ') — ' + p.amount + ' койнБатлах';
+});
+var ub = document.getElementById('srvUsersBox'); ub.innerHTML = '';
+dbUsers.forEach(function(u) {
+ub.innerHTML += '' +
+'' + u.name + ' | ' + u.phone + ' | Нууц үг: ' + u.pass + ' | Койн: ' + u.coins + ' ' + (u.deleted ? '[УСТГАСАН]' : (u.blocked ? '[БЛОК]' : '')) + '' +
+'' +
+'+Койн' +
+'' + (u.blocked ? 'Нээх' : 'Блок') + '' +
+(!u.deleted ? 'Устгах' : 'Сэргээх') +
+'';
+});
+var sb = document.getElementById('srvServicesBox'); sb.innerHTML = '';
+dbServices.forEach(function(s) {
+sb.innerHTML += '' + s.name + ' (' + s.ownerPhone + ')Устгах';
+});
+var cb = document.getElementById('srvComplaintsBox'); cb.innerHTML = '';
+dbComplaints.forEach(function(c) {
+cb.innerHTML += '' + c.fromName + ' -> ' + c.target + ': ' + c.text + '';
+});
+}
+if (currentUser) enterMainSystem();
+if (currentUser) enterMainSystem();
 </script>
 </body>
 </html>
